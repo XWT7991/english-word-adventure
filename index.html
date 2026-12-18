@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>七年级英语单词大冒险</title>
+<style>
+:root{--bg:#0b1020;--panel:#161f3d;--panel2:#1c2750;--line:#2b3a6e;--ink:#eef2ff;--muted:#9fb0d8;
+--cyan:#38e1ff;--amber:#ffb020;--red:#ff4757;--green:#2ee6a8;--violet:#9b7bff;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(56,225,255,.14),transparent 60%),
+radial-gradient(800px 500px at -10% 30%,rgba(155,123,255,.12),transparent 60%),
+linear-gradient(180deg,#0b1020,#0d1430 60%,#0b1020);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.hidden{display:none!important}
+.hero{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+background:linear-gradient(135deg,#16224d,#101736 55%,#1a1440);padding:22px 20px 18px}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+background-image:linear-gradient(rgba(120,160,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.07) 1px,transparent 1px);
+background-size:34px 34px;mask-image:linear-gradient(180deg,black,transparent 85%)}
+.hero h1{position:relative;z-index:1;margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:900;
+font-size:clamp(30px,6vw,52px);letter-spacing:2px;line-height:1.15;font-weight:400}
+.hero h1 .hl{color:var(--cyan)}.hero h1 .hl2{color:var(--amber)}
+.hero p{position:relative;z-index:1;color:var(--muted);margin:10px 0 0;font-size:15px;line-height:1.7;max-width:640px}
+.hero-art{position:absolute;right:6px;bottom:0;width:min(300px,44vw);z-index:0}
+@media(max-width:640px){.hero-art{display:none}}
+.statbar{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{background:rgba(10,16,38,.72);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.stat b{font-size:18px;line-height:1.1}.stat span{font-size:11px;color:var(--muted)}
+.stat .coin{color:var(--amber)}.stat .rank{color:var(--cyan)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:10px 16px;font-size:14px;min-height:42px;font-weight:500}
+.chip small{color:var(--muted);margin-left:5px;font-size:12px}
+.chip.on{background:var(--cyan);color:#06222c;border-color:var(--cyan);font-weight:700}
+.chip.on small{color:#0a4a5c}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.roles{grid-template-columns:1fr}}
+.role{border:2px solid var(--line);background:var(--panel2);border-radius:16px;padding:14px;text-align:left;color:var(--ink);min-height:96px}
+.role b{font-size:18px;display:block;margin-bottom:6px}
+.role span{color:var(--muted);font-size:13px;line-height:1.6;display:block}
+.role.on{border-color:var(--cyan);background:#17304f}
+.role.on.shadow{border-color:var(--violet);background:#241a4d}
+.bigbtn{display:block;width:100%;margin-top:14px;border:none;border-radius:16px;padding:18px;font-size:21px;font-weight:900;letter-spacing:2px;color:#231400;
+background:linear-gradient(180deg,#ffc94d,#ff9d0a);box-shadow:0 6px 0 #b96a00,0 14px 28px rgba(255,157,10,.25)}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #b96a00}
+.btnrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:640px){.btnrow{grid-template-columns:repeat(2,1fr)}}
+.menubtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 8px;font-size:15px;font-weight:700;min-height:64px;line-height:1.35}
+.menubtn small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:3px}
+.menubtn .badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;margin-left:4px;vertical-align:2px}
+.daily-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.daily-item:last-child{border-bottom:none}
+.daily-item .grow{flex:1}.daily-item b{font-size:15px}
+.daily-item .prog{color:var(--muted);font-size:12px;margin-top:2px}
+.bar{height:8px;background:#0d1531;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:99px;transition:width .4s}
+.claim{border:none;border-radius:10px;padding:10px 16px;font-weight:700;min-height:42px;background:var(--amber);color:#231400}
+.claim:disabled{background:#26315c;color:var(--muted);cursor:default}
+.howto{color:var(--muted);font-size:14px;line-height:1.9;margin:0;padding-left:20px}
+.howto b{color:var(--ink)}
+.foot{color:#5f6f9c;font-size:12px;text-align:center;margin-top:18px;line-height:1.8}
+.foot a{color:#7f93c4}
+#gameScreen{max-width:1060px;margin:0 auto;padding:10px 10px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.hud{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-bottom:8px}
+.hud .cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 12px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.hud .cell b{font-size:16px;line-height:1.15}.hud .cell span{font-size:10px;color:var(--muted)}
+.hud .spacer{flex:1}
+.hudbtn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 16px;font-size:14px;font-weight:700;min-height:44px}
+#hearts{color:var(--red);letter-spacing:2px}
+#comboCell b{color:var(--amber)}
+.mapbox{position:relative;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#0d1531}
+canvas#map{display:block;width:100%;height:auto;touch-action:none}
+#vignette{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 42%,rgba(255,30,50,.55) 100%)}
+#vignette.pulse{animation:pulse .55s ease-in-out infinite alternate}
+@keyframes pulse{from{filter:brightness(.75)}to{filter:brightness(1.25)}}
+#banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(160,10,30,.92);color:#fff;font-weight:900;padding:10px 22px;border-radius:999px;font-size:16px;letter-spacing:1px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;z-index:3}
+#banner.show{opacity:1}
+.controls{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:4px}
+.dpad button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:14px;font-size:20px;touch-action:none;user-select:none}
+.dpad button:active{background:var(--cyan);color:#06222c}
+.dpad .empty{background:transparent;border:none}
+#taskBtn{flex:1;max-width:420px;border:none;border-radius:16px;padding:16px 12px;font-size:18px;font-weight:900;
+background:linear-gradient(180deg,#3ee6c4,#12b886);color:#04352a;box-shadow:0 5px 0 #0a7a5c;min-height:72px;line-height:1.4}
+#taskBtn:disabled{background:#26315c;color:var(--muted);box-shadow:none}
+#taskBtn small{display:block;font-size:12px;font-weight:500;opacity:.85}
+.tip{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
+.overlay{position:fixed;inset:0;background:rgba(4,8,22,.78);backdrop-filter:blur(3px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;padding:20px;position:relative}
+.modal.wide{max-width:680px}
+.modal h2{margin:0 0 6px;font-size:21px}
+.modal .sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 14px}
+.xbtn{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:17px}
+.qtype{display:inline-block;background:#17304f;color:var(--cyan);border:1px solid #24507e;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;margin-bottom:10px}
+.qtype.danger{background:#4d1420;color:#ff8b98;border-color:#7e2436}
+.qword{font-size:clamp(30px,7vw,44px);font-weight:900;text-align:center;margin:8px 0 2px;letter-spacing:.5px;word-break:break-word}
+.qhint{text-align:center;color:var(--muted);font-size:14px;margin:0 0 14px}
+.speakbtn{display:block;margin:0 auto 16px;background:var(--panel2);border:1px solid var(--line);color:var(--cyan);border-radius:999px;padding:11px 24px;font-size:15px;font-weight:700;min-height:46px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--panel2);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:15px 16px;font-size:17px;text-align:left;min-height:56px;font-weight:500}
+.opt:active{border-color:var(--cyan)}
+.opt.right{background:#0d3d2e;border-color:var(--green);color:#b8ffe4}
+.opt.wrong{background:#471520;border-color:var(--red);color:#ffc4cb}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.7;display:none}
+.feedback.ok{display:block;background:#0d3d2e;color:#b8ffe4}
+.feedback.no{display:block;background:#471520;color:#ffc4cb}
+.nextbtn{display:none;width:100%;margin-top:14px;border:none;border-radius:14px;padding:15px;font-size:17px;font-weight:900;background:var(--cyan);color:#06222c;min-height:54px}
+.nextbtn.show{display:block}
+.countbar{height:10px;background:#0d1531;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.countbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--amber));width:100%}
+.spellrow{display:flex;gap:8px}
+.spellrow input{flex:1;background:#0d1531;border:2px solid var(--line);border-radius:14px;color:var(--ink);font-size:22px;padding:13px 16px;min-height:56px;min-width:0;font-family:inherit;letter-spacing:1px}
+.spellrow input:focus{outline:none;border-color:var(--cyan)}
+.spellrow button{border:none;border-radius:14px;padding:0 24px;font-size:16px;font-weight:900;background:var(--amber);color:#231400;min-height:56px}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.matchcol{display:grid;gap:10px;align-content:start}
+.mitem{background:var(--panel2);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 10px;font-size:16px;min-height:54px;font-weight:600;word-break:break-word}
+.mitem.sel{border-color:var(--amber);background:#3d2f0d}
+.mitem.done{background:#0d3d2e;border-color:var(--green);color:#b8ffe4;opacity:.75}
+.mitem.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.listrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.listrow:last-child{border-bottom:none}
+.listrow .grow{flex:1;min-width:0}
+.listrow b{font-size:16px}.listrow .zh{color:var(--muted);font-size:13px}
+.smallbtn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;min-height:40px}
+.smallbtn.amber{background:var(--amber);color:#231400;border:none}
+.smallbtn:disabled{opacity:.45}
+textarea,input[type=text],input[type=number],input[type=password]{width:100%;background:#0d1531;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;font-size:15px;font-family:inherit}
+textarea{min-height:150px;line-height:1.7;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--cyan)}
+label.flabel{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+.primarybtn{width:100%;margin-top:16px;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:900;background:linear-gradient(180deg,#ffc94d,#ff9d0a);color:#231400;min-height:54px}
+.ghostbtn{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:15px;font-weight:700;background:var(--panel2);color:var(--ink);min-height:50px}
+.suspects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.suspect{background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);text-align:left;min-height:104px}
+.suspect .face{font-size:30px;line-height:1}
+.suspect b{display:block;font-size:17px;margin:6px 0 3px}
+.suspect span{color:var(--muted);font-size:12.5px;line-height:1.6;display:block}
+.suspect:active{border-color:var(--amber)}
+.suspect.elim{opacity:.4}
+.cluebox{background:#0d1531;border:1px solid var(--line);border-radius:14px;padding:13px 16px;line-height:1.9;font-size:14.5px}
+.cluebox b{color:var(--amber)}
+.result-num{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.result-num div{background:#0d1531;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.result-num b{font-size:22px;display:block}.result-num span{font-size:11px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translateX(-50%) translateY(20px);background:#1e2a55;border:1px solid var(--cyan);color:var(--ink);
+padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reward-edit{display:grid;grid-template-columns:1fr 92px 44px;gap:8px;margin-bottom:8px}
+.reward-edit input{min-height:46px}
+.delbtn{background:#471520;border:1px solid #7e2436;color:#ffc4cb;border-radius:12px;font-size:16px;min-height:46px}
+
+/* 微信内置浏览器 / 纯触控优化 */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none;-webkit-touch-callout:none}
+button,.chip,.role,.menubtn,.opt,.mitem,.suspect{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gameScreen{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#gameScreen .tip{user-select:none}
+body.playing{overflow:hidden;position:fixed;inset:0;width:100%}
+.modal{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+input,textarea{user-select:text;-webkit-user-select:text}
+.dpad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px)}
+#rotateTip{display:none}
+@media (orientation:portrait) and (max-width:640px){
+  #rotateTip{display:block;color:var(--amber);font-size:12px;text-align:center;margin-top:6px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #gameScreen{padding-top:6px}
+  .hud{margin-bottom:5px}.hud .cell{min-height:38px;padding:3px 10px}.hudbtn{min-height:38px}
+  .mapbox{max-width:calc((100vh - 190px)*1.6);margin:0 auto}
+  .controls{margin-top:6px}
+  .dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px)}
+  #taskBtn{min-height:58px;padding:10px}
+  .tip{display:none}
+}
+@media (min-width:768px){
+  .wrap{padding-left:22px;padding-right:22px}
+  #gameScreen{max-width:1120px}
+  .dpad{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(3,62px)}
+}
+@media (prefers-reduced-motion:reduce){#vignette.pulse{animation:none}.mitem.shake{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="homeScreen">
+  <div class="hero">
+    <svg class="hero-art" viewBox="0 0 300 190" aria-hidden="true">
+      <rect x="30" y="60" width="240" height="120" rx="10" fill="#1c2750" stroke="#2b3a6e"/>
+      <rect x="30" y="60" width="240" height="26" rx="10" fill="#24336b"/>
+      <g fill="#38e1ff" opacity=".85"><rect x="48" y="100" width="34" height="26" rx="4"/><rect x="96" y="100" width="34" height="26" rx="4"/>
+      <rect x="144" y="100" width="34" height="26" rx="4" fill="#ffb020"/><rect x="192" y="100" width="34" height="26" rx="4"/></g>
+      <rect x="132" y="138" width="36" height="42" rx="4" fill="#0d1531"/>
+      <circle cx="252" cy="42" r="20" fill="#f4f0d8"/><circle cx="244" cy="36" r="17" fill="#16224d"/>
+      <g fill="#eef2ff"><circle cx="60" cy="30" r="2.4"/><circle cx="110" cy="18" r="1.8"/><circle cx="170" cy="34" r="2.2"/><circle cx="205" cy="14" r="1.6"/></g>
+      <g><circle cx="86" cy="162" r="11" fill="#ffd9a0"/><rect x="76" y="150" width="20" height="7" rx="3.5" fill="#38e1ff"/>
+      <rect x="77" y="172" width="18" height="14" rx="5" fill="#12b886"/></g>
+      <g><circle cx="222" cy="158" r="12" fill="#2a2150"/><path d="M208 158 a14 14 0 0 1 28 0 l3 26 h-34 z" fill="#241a4d" stroke="#9b7bff"/>
+      <circle cx="217" cy="156" r="2.6" fill="#ff4757"/><circle cx="228" cy="156" r="2.6" fill="#ff4757"/></g>
+    </svg>
+    <h1>七年级英语<br><span class="hl">单词</span><span class="hl2">大冒险</span></h1>
+    <p>夜幕降临的校园里藏着一个「影子」。在各个房间完成英语小机关、躲开追逐、开会投票揪出影子——单词背得越熟，跑得越快。人教版七年级上册全册词表，Starter Unit 1–3 + Unit 1–7，共 329 个词条。</p>
+    <div class="statbar">
+      <div class="stat"><b class="coin" id="stCoins">0</b><span>金币（小卖部兑换）</span></div>
+      <div class="stat"><b class="rank" id="stRank">青铜侦探</b><span id="stXp">经验 0</span></div>
+      <div class="stat"><b id="stWins">0 / 0</b><span>胜场 / 总局数</span></div>
+      <div class="stat"><b id="stAcc">—</b><span>累计答对率</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. 选练习范围</h2>
+    <p class="sub">选一个单元专练，或选「全册混合」随机抽。答错的词会自动进错词本。</p>
+    <div class="chips" id="unitChips"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. 选身份</h2>
+    <p class="sub">两种玩法，练的都是同一套单词。</p>
+    <div class="roles">
+      <button class="role on" id="roleDetective"><b>🔦 好蛋侦探</b>
+        <span>进房间做英语机关，躲开影子追逐。机关做完开紧急会议，看线索投票，把影子投出去就赢。</span></button>
+      <button class="role shadow" id="roleShadow"><b>🌑 隐藏影子</b>
+        <span>你就是影子。偷偷做潜伏机关，躲开巡逻员。开会时答对单词混淆视听，蒙混过关就赢。</span></button>
+    </div>
+    <button class="bigbtn" id="startBtn">开始大冒险 ▶</button>
+  </div>
+
+  <div class="btnrow">
+    <button class="menubtn" id="wrongBtn">📕 错词本<span class="badge hidden" id="wrongBadge">0</span><small>复习重练答错的词</small></button>
+    <button class="menubtn" id="shopBtn">🏪 家长小卖部<small>金币换真实奖励</small></button>
+    <button class="menubtn" id="importBtn">📥 导入词表<small>粘贴自家课本单词</small></button>
+    <button class="menubtn" id="parentBtn">🔐 家长设置<small>改奖励 / 改密码</small></button>
+  </div>
+
+  <div class="card">
+    <h2>🎯 每日悬赏</h2>
+    <p class="sub">每天刷新，完成领金币。</p>
+    <div id="dailyList"></div>
+  </div>
+
+  <div class="card">
+    <h2>玩法说明</h2>
+    <ol class="howto">
+      <li><b>移动：</b>手机点地图任意位置自动走过去，也可用左下方向键；电脑用 WASD / 方向键。</li>
+      <li><b>做机关：</b>走进亮着「!」的房间，点绿色大按钮答题。题目有看英文选中文、听音选词、拼写补全、配对四种。</li>
+      <li><b>躲追逐：</b>红屏心跳说明影子（或巡逻员）靠近了，快跑！被抓到要限时答一题，答对逃脱，答错扣一颗心。</li>
+      <li><b>开会议：</b>做完 6 个机关自动开会。侦探看线索投票揪影子；影子答题混淆视听。</li>
+      <li><b>赚金币：</b>答对、连对、获胜都有金币，去家长小卖部换爸妈设好的真实奖励。</li>
+    </ol>
+  </div>
+
+  <p class="foot">词表来源：2024 新版人教版七年级上册英语（Starter Unit 1–3、Unit 1–7），公开词表核对整理，见
+  <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">初中英语单词一站通</a>。
+  进度保存在这台设备的浏览器里。发音使用设备自带英文语音。</p>
+</div>
+
+<div id="gameScreen" class="hidden">
+  <div class="hud">
+    <div class="cell"><b id="hudTime">5:00</b><span>剩余时间</span></div>
+    <div class="cell"><b id="hudTasks">0 / 6</b><span>机关进度</span></div>
+    <div class="cell"><b id="hearts">♥♥♥</b><span>生命</span></div>
+    <div class="cell"><b id="hudScore">0</b><span>得分</span></div>
+    <div class="cell" id="comboCell"><b id="hudCombo">×0</b><span>连对</span></div>
+    <div class="cell"><b id="hudCoins" style="color:var(--amber)">0</b><span>本局金币</span></div>
+    <div class="spacer"></div>
+    <button class="hudbtn" id="pauseBtn">⏸ 暂停</button>
+    <button class="hudbtn" id="quitBtn">退出</button>
+  </div>
+  <div class="mapbox">
+    <canvas id="map" width="960" height="600"></canvas>
+    <div id="vignette"></div>
+    <div id="banner">⚠ 影子出没，快跑！</div>
+  </div>
+  <div class="controls">
+    <div class="dpad" id="dpad">
+      <span class="empty"></span><button data-dir="up" aria-label="上">▲</button><span class="empty"></span>
+      <button data-dir="left" aria-label="左">◀</button><span class="empty"></span><button data-dir="right" aria-label="右">▶</button>
+      <span class="empty"></span><button data-dir="down" aria-label="下">▼</button><span class="empty"></span>
+    </div>
+    <button id="taskBtn" disabled>走进亮「!」的房间<small>到房间里才能做机关</small></button>
+  </div>
+  <p id="rotateTip">📱 手机横过来玩，地图更大更清楚</p>
+  <p class="tip">点地图任意位置也能走过去 · 电脑可用 WASD / 方向键移动，空格或 E 做机关</p>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<script>
+/* ===== 2024新版人教版七年级上册词表（Starter Unit 1-3, Unit 1-7）===== */
+var UNITS=[
+{id:"s1",name:"Starter 1",sub:"Hello!",words:"unit|单元;starter unit|过渡单元;section|部分；地区;greet|招呼；问候;Helen|海伦;Ella|埃拉;Emma|埃玛;Peter|彼得;oh|哦；啊;everyone|每人；所有人;Brown|布朗;PRC|中华人民共和国;PLA|中国人民解放军;VR|虚拟现实;WHO|世界卫生组织;UN|联合国;start|开始；着手;conversation|谈话；交谈;spell|用字母拼；拼写;bell|铃（声）；钟（声）;Miller|米勒"},
+{id:"s2",name:"Starter 2",sub:"Keep Tidy!",words:"bottle|瓶子;eraser|橡皮;key|钥匙；关键;thing|东西；事情;You're welcome|别客气；不用谢"},
+{id:"s3",name:"Starter 3",sub:"Welcome!",words:"fun|乐趣；快乐；有趣的;yard|院子；园圃;carrot|胡萝卜;goose|鹅;count|数数;another|另一；又一（人或事物）;else|其他的；别的;circle|圈出；圆形;look at|看；瞧"},
+{id:"u1",name:"Unit 1",sub:"You and Me",words:"make friends|交朋友;get to know|认识；了解;each|每个；各自;other|另外的人（或物）；其他的;each other|互相；彼此;full|完整的；满的;full name|全名;grade|年级；等级;last name|姓氏;Green|格林;UK|英国;US|美国;Smith|史密斯;classmate|同班同学;class teacher|班主任;first name|名字;mistake|错误；失误;country|国家;same|相同的;twin|双胞胎之一;pot|锅;tofu|豆腐;Lisa|莉萨;Tom|汤姆;hot pot|火锅;Sally|萨莉;Wood|伍德;Sydney|悉尼（澳大利亚城市）;Australia|澳大利亚;Mapo tofu|麻婆豆腐;need|需要;parrot|鹦鹉;guitar|吉他;tennis|网球；网球运动;play the guitar|弹吉他;Beijing roast duck|北京烤鸭;Singapore|新加坡;the Great Wall|长城;Pauline|保利娜;Lee|李;Coco|可可;London|伦敦（英国首都）;would|想；将会;would like to|愿意；喜欢;information|信息；消息;hobby|业余爱好;re|关于；事由"},
+{id:"u2",name:"Unit 2",sub:"We're Family!",words:"mean|意思是；打算;David|戴维;Jim|吉姆;husband|丈夫;bat|球棒；球拍;ping-pong bat|乒乓球拍;play ping-pong|打乒乓球;together|在一起；共同;every day|每天;spend|花（时间、钱等）;a lot of|大量；许多;hey|嘿；喂;really|非常；确实；真正地;member|成员；会员;activity|活动;chess|国际象棋;Chinese chess|中国象棋;a lot|很；非常;Kate|凯特;grandparent|祖父（母）；外祖父（母）;funny|好笑的；奇怪的;laugh|笑；发笑;different|不同的;have fun|玩得高兴;hat|帽子;handsome|英俊的;knee|膝；膝盖;at night|在夜晚;grandchild|（外）孙子；（外）孙女;Lily|莉莉;Ireland|爱尔兰;Fred|弗雷德;Sam|萨姆;Jane|简;Jack|杰克;Sarah|萨拉;Oscar|奥斯卡;Lucy|露西;son|儿子;listen to|听；倾听;next to|紧邻；在……近旁"},
+{id:"u3",name:"Unit 3",sub:"My School",words:"hall|礼堂；大厅;dining hall|餐厅;in front of|在……前面;building|建筑物；房子;in the middle of|在……中间;across|在对面；横过;across from|在对面;centre|中心；中央;gym|体育馆；健身房;field|场地；田地;sports field|运动场;office|办公室;large|大的；大号的;special|特别的；特殊的;smart|智能的；聪明的;whiteboard|白板；白色书写板;put up|张贴；搭建；举起;important|重要的;notice|通知；注意；注意到;locker|有锁存物柜；寄物柜;drawer|抽屉;at the back of|在（……）后面;corner|角；墙角；街角;bookcase|书架；书柜;screen|屏幕；银幕;at school|在学校;different from|与……不一样;modern|现代的；当代的;do exercises|做体操;amazing|令人惊奇的;raise|使升高；提高;flag|旗；旗帜;most|大多数；最多;change|改变；变化;seat|座位;delicious|美味的；可口的;How about|……怎么样？;yours|你的；您的;send|发送；邮寄;Flora|弗洛拉;similar|类似的；相像的;similar to|和……相似;sound|听起来；好像；声音;bye for now|再见"},
+{id:"u4",name:"Unit 4",sub:"My Favourite Subject",words:"biology|生物学;IT|信息技术;geography|地理（学）;history|历史；历史课;boring|乏味的；令人生厌的;useful|有用的；有益的;exciting|令人激动的；使人兴奋的;past|过去；过去的;good with|善于应付……的;number|数字；号码;help with|帮助做（某事）;reason|原因；理由;Baker|贝克;good at|擅长;remember|记住；记起;as|如同；作为;Mike|迈克;Davis|戴维斯;Canada|加拿大;AM|上午;PM|下午；午后;French|法语；法国的;excellent|优秀的；极好的;instrument|乐器；器械；工具;singer|歌手;future|将来；未来;in the future|将来；未来;term|学期;work out|计算出；解决;problem|难题；困难;in class|在课堂上;magic|魔法；魔力；魔术;life|生活；生命;scientist|科学家;both|两个；两个都"},
+{id:"u5",name:"Unit 5",sub:"Fun Clubs",words:"club|俱乐部；社团;join|参加；加入;choose|选择；挑选;drama|戏剧；戏剧表演;play Chinese chess|下中国象棋;feeling|感觉；情感;news|消息；新闻;musical|音乐的；有音乐天赋的;musical instrument|乐器;exactly|正是如此；准确地;violin|小提琴;drum|鼓;ability|能力；才能;paint|用颜料画；油漆;climb|攀登；爬;even|甚至；连；愈加;Linda|琳达;more|更多（的）;act|扮演；行动;act out|表演;at home|在家里;interested|感兴趣的;interested in|对……感兴趣;nature|自然界；大自然;hike|远足；徒步旅行;beef|牛肉;soon|不久；很快;than|比;more than|多于;mind|头脑；心思;fall|掉落；跌倒；秋天;fall in love with|爱上……;take photos|拍照;collect|收集；采集;insect|昆虫;discover|发现；发觉;wildlife|野生动物；野生生物;Alice|爱丽丝;Bill|比尔;Jenny|珍妮"},
+{id:"u6",name:"Unit 6",sub:"A Day in the Life",words:"make use of|使用……；利用……;quarter|一刻钟；四等份之一;shower|淋浴；淋浴器;take a shower|淋浴;get dressed|穿衣服;brush|刷；刷子；画笔;tooth|牙齿;duty|值班；职责;on duty|值班;usually|通常地；一般地;get up|起床；站起;reporter|记者;around|大约；环绕；到处;homework|家庭作业;go to bed|上床睡觉;saying|谚语；格言;rise|起床；升起；增长;stay|停留；保持;routine|常规;restaurant|餐馆；餐厅;housework|家务劳动;while|一段时间；一会儿;weekend|周末;at weekends|在周末;daily|每日的；日常的;daily routine|日常生活;only|只；仅;break|休息；间断;Finnish|芬兰语；芬兰的;finish|结束；完成;hockey|曲棍球;ice hockey|冰球运动;already|已经；早已;dark|昏暗的；深色的;outside|在外面；外面的;part|部分;everyday|每天的；日常的;prepare|把……预备好；准备;prepare for|为……做准备;Timo|蒂莫;Halla|哈拉;Helsinki|赫尔辛基（芬兰首都）;Finland|芬兰;home economics|家政学；家庭经济学"},
+{id:"u7",name:"Unit 7",sub:"Happy Birthday!",words:"celebrate|庆祝；庆贺;William Shakespeare|威廉·莎士比亚;Florence Nightingale|弗洛伦斯·南丁格尔;National Day|国庆节;CPC Founding Day|中国共产党建党纪念日;PLA Day|中国人民解放军建军节;surprise|惊奇；惊讶;something|某事；某物;sale|出售；销售;kilo|千克；公斤;yogurt|酸奶;total|总数；合计;price|价格;balloon|气球;chocolate|巧克力;pizza|比萨饼;list|名单；清单;own|自己的；本人的;example|例子；范例;for example|例如;language|语言;international|国际的;mark|做记号；纪念；打分;national|国家的；民族的;found|创建；创立;meaningful|有意义的；重要的;make a wish|许愿;celebration|庆典；庆祝（活动）;post|帖子；邮政；发布;contact|联系；接触;symbol|象征；符号;take a photo|拍照;village|村庄；村镇;grow|成长；长大；增长;blow|吹；刮;blow out|吹灭;Judy|朱迪;Clark|克拉克;enjoy|享受……的乐趣；喜欢;height|身高；高度;later|以后（的）；后来（的）;next time|下次;whom|谁；什么人"}
+];
+UNITS.forEach(function(u){u.list=u.words.split(";").map(function(s){var p=s.split("|");return{en:p[0],zh:p[1],unit:u.id};});});
+var ALL_WORDS=[];UNITS.forEach(function(u){ALL_WORDS=ALL_WORDS.concat(u.list);});
+</script>
+<script>
+/* ================= 基础工具与存档 ================= */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+
+var LS_KEY="wordAdventureV1";
+var DEFAULT_REWARDS=[
+ {name:"玩游戏 30 分钟",cost:120},{name:"周末看一部电影",cost:200},
+ {name:"一杯奶茶 / 一份零食",cost:150},{name:"免做一次家务",cost:100},
+ {name:"新文具 / 一本书",cost:300}];
+var save=null;
+function freshSave(){return{coins:0,xp:0,wrong:{},custom:[],rewards:JSON.parse(JSON.stringify(DEFAULT_REWARDS)),
+  redeemed:[],pin:null,stats:{games:0,wins:0,answered:0,correct:0,bestCombo:0},
+  daily:{date:todayStr(),answered:0,correct:0,wins:0,claimed:{}}};}
+function loadSave(){
+  try{var raw=localStorage.getItem(LS_KEY);save=raw?JSON.parse(raw):freshSave();}
+  catch(e){save=freshSave();}
+  var f=freshSave();for(var k in f){if(save[k]===undefined)save[k]=f[k];}
+  if(!save.daily||save.daily.date!==todayStr())
+    save.daily={date:todayStr(),answered:0,correct:0,wins:0,claimed:{}};
+  persist();
+}
+function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify(save));}catch(e){}}
+function rankOf(xp){
+  var ranks=[[0,"青铜侦探"],[300,"白银侦探"],[800,"黄金侦探"],[1600,"铂金侦探"],[2800,"钻石侦探"],[4500,"传奇侦探"],[7000,"单词之王"]];
+  var cur=ranks[0][1],next=null;
+  for(var i=0;i<ranks.length;i++){if(xp>=ranks[i][0])cur=ranks[i][1];else{next=ranks[i];break;}}
+  return{name:cur,next:next};
+}
+
+/* ================= 发音与音效 ================= */
+function speak(text){
+  try{
+    if(!window.speechSynthesis)return;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(String(text).replace(/\([^)]*\)/g,""));
+    u.lang="en-US";u.rate=0.88;
+    var vs=speechSynthesis.getVoices();
+    for(var i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang)){u.voice=vs[i];break;}}
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+var audioCtx=null;
+function beep(freq,dur,type,vol){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.12,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(dur||0.15));
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(dur||0.15));
+  }catch(e){}
+}
+function sndRight(){beep(660,.12,"sine",.12);setTimeout(function(){beep(990,.16,"sine",.12);},90);}
+function sndWrong(){beep(220,.25,"sawtooth",.07);}
+function sndCoin(){beep(1320,.1,"square",.05);setTimeout(function(){beep(1760,.14,"square",.05);},70);}
+function sndHeart(){beep(58,.16,"sine",.5);setTimeout(function(){beep(52,.13,"sine",.38);},170);}
+
+/* ================= 首页 ================= */
+var selUnit="all", selRole="detective";
+function unitPool(id){
+  if(id==="all")return ALL_WORDS.slice();
+  if(id==="custom")return save.custom.map(function(w){return{en:w.en,zh:w.zh,unit:"custom"};});
+  if(id==="wrong")return Object.keys(save.wrong).map(function(k){return save.wrong[k];});
+  for(var i=0;i<UNITS.length;i++)if(UNITS[i].id===id)return UNITS[i].list.slice();
+  return ALL_WORDS.slice();
+}
+function renderChips(){
+  var html='<button class="chip'+(selUnit==="all"?" on":"")+'" data-unit="all">全册混合<small>'+ALL_WORDS.length+'词</small></button>';
+  UNITS.forEach(function(u){
+    html+='<button class="chip'+(selUnit===u.id?" on":"")+'" data-unit="'+u.id+'">'+u.name+'<small>'+u.sub+' · '+u.list.length+'词</small></button>';
+  });
+  html+='<button class="chip'+(selUnit==="custom"?" on":"")+'" data-unit="custom">我的词表<small>'+save.custom.length+'词</small></button>';
+  $("unitChips").innerHTML=html;
+  Array.prototype.forEach.call($("unitChips").querySelectorAll(".chip"),function(b){
+    b.onclick=function(){
+      if(b.dataset.unit==="custom"&&save.custom.length<4){toast("我的词表还空着，先点下面「导入词表」粘贴单词");openImport();return;}
+      selUnit=b.dataset.unit;renderChips();
+    };
+  });
+}
+var DAILY_DEFS=[
+ {id:"ans20",name:"答完 20 道题",goal:20,key:"answered",reward:30},
+ {id:"right15",name:"答对 15 道题",goal:15,key:"correct",reward:40},
+ {id:"win1",name:"赢下 1 局大冒险",goal:1,key:"wins",reward:60}];
+function renderHome(){
+  $("stCoins").textContent=save.coins;
+  var r=rankOf(save.xp);
+  $("stRank").textContent=r.name;
+  $("stXp").textContent="经验 "+save.xp+(r.next?" · 距"+r.next[1]+"还差 "+(r.next[0]-save.xp):" · 已满级");
+  $("stWins").textContent=save.stats.wins+" / "+save.stats.games;
+  $("stAcc").textContent=save.stats.answered?Math.round(save.stats.correct/save.stats.answered*100)+"%":"—";
+  var wn=Object.keys(save.wrong).length;
+  $("wrongBadge").textContent=wn;$("wrongBadge").classList.toggle("hidden",wn===0);
+  renderChips();
+  $("dailyList").innerHTML=DAILY_DEFS.map(function(d){
+    var cur=Math.min(save.daily[d.key],d.goal),done=cur>=d.goal,claimed=!!save.daily.claimed[d.id];
+    return '<div class="daily-item"><div class="grow"><b>'+d.name+'</b> <span style="color:var(--amber)">+'+d.reward+' 金币</span>'+
+      '<div class="prog">'+cur+" / "+d.goal+'</div><div class="bar"><i style="width:'+(cur/d.goal*100)+'%"></i></div></div>'+
+      '<button class="claim" data-daily="'+d.id+'" '+((!done||claimed)?"disabled":"")+'>'+(claimed?"已领取":done?"领取":"未完成")+'</button></div>';
+  }).join("");
+  Array.prototype.forEach.call($("dailyList").querySelectorAll("[data-daily]"),function(b){
+    b.onclick=function(){
+      var d=DAILY_DEFS.filter(function(x){return x.id===b.dataset.daily;})[0];
+      if(!d||save.daily.claimed[d.id]||save.daily[d.key]<d.goal)return;
+      save.daily.claimed[d.id]=true;save.coins+=d.reward;persist();sndCoin();
+      toast("悬赏完成，+"+d.reward+" 金币！");renderHome();
+    };
+  });
+}
+
+/* ================= 通用弹窗 ================= */
+function openModal(html,wide){
+  $("modalRoot").innerHTML='<div class="overlay" id="overlay"><div class="modal'+(wide?" wide":"")+'">'+html+'</div></div>';
+  return $("modalRoot").querySelector(".modal");
+}
+function closeModal(){$("modalRoot").innerHTML="";}
+function modalOpen(){return !!$("overlay");}
+
+/* ================= 错词本 ================= */
+function openWrong(){
+  var list=Object.keys(save.wrong).map(function(k){return save.wrong[k];})
+    .sort(function(a,b){return b.count-a.count;});
+  var body=list.length?list.map(function(w,i){
+    return '<div class="listrow"><div class="grow"><b>'+esc(w.en)+'</b> <span class="zh">'+esc(w.zh)+'</span>'+
+      '<div class="zh">错了 '+w.count+' 次</div></div>'+
+      '<button class="smallbtn" data-speak="'+i+'">🔊 发音</button>'+
+      '<button class="smallbtn" data-del="'+i+'">已掌握</button></div>';
+  }).join(""):'<p class="sub">错词本是空的，太棒了！答错的单词会自动收进来，复习答对后会自动划掉。</p>';
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>📕 错词本（'+list.length+' 个）</h2>'+
+    '<p class="sub">按答错次数排序。点「复习重练」用这些词开一局，答对的词会自动从错词本划掉。</p>'+body+
+    (list.length>=4?'<button class="primarybtn" id="wrongPlay">用错词复习重练 ▶</button>':
+      list.length?'<p class="sub" style="margin-top:12px">错词满 4 个后可以开复习局；现在先点发音跟读几遍。</p>':""));
+  m.querySelector("#mClose").onclick=closeModal;
+  Array.prototype.forEach.call(m.querySelectorAll("[data-speak]"),function(b){
+    b.onclick=function(){speak(list[+b.dataset.speak].en);};});
+  Array.prototype.forEach.call(m.querySelectorAll("[data-del]"),function(b){
+    b.onclick=function(){delete save.wrong[list[+b.dataset.del].en.toLowerCase()];persist();renderHome();openWrong();};});
+  var wp=m.querySelector("#wrongPlay");
+  if(wp)wp.onclick=function(){closeModal();startGame("wrong");};
+}
+
+/* ================= 家长小卖部 ================= */
+function openShop(){
+  var rows=save.rewards.map(function(r,i){
+    var afford=save.coins>=r.cost;
+    return '<div class="listrow"><div class="grow"><b>'+esc(r.name)+'</b>'+
+      '<div class="zh">'+r.cost+' 金币'+(afford?"":" · 还差 "+(r.cost-save.coins))+'</div></div>'+
+      '<button class="smallbtn amber" data-buy="'+i+'" '+(afford?"":"disabled")+'>兑换</button></div>';
+  }).join("");
+  var hist=save.redeemed.slice(-5).reverse().map(function(r){
+    return '<div class="listrow"><div class="grow"><b style="font-size:14px">'+esc(r.name)+'</b>'+
+      '<div class="zh">'+esc(r.date)+' · '+r.cost+' 金币</div></div><span style="color:var(--green);font-size:13px">待家长兑现</span></div>';
+  }).join("");
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🏪 家长小卖部</h2>'+
+    '<p class="sub">你现在有 <b style="color:var(--amber)">'+save.coins+' 金币</b>。兑换后拿给爸妈看，让他们兑现奖励。奖励内容爸妈可以在「家长设置」里改。</p>'+
+    rows+(hist?'<h2 style="margin-top:18px;font-size:16px">最近兑换</h2>'+hist:""));
+  m.querySelector("#mClose").onclick=closeModal;
+  Array.prototype.forEach.call(m.querySelectorAll("[data-buy]"),function(b){
+    b.onclick=function(){
+      var r=save.rewards[+b.dataset.buy];
+      if(save.coins<r.cost)return;
+      save.coins-=r.cost;
+      save.redeemed.push({name:r.name,cost:r.cost,date:todayStr()});
+      persist();sndCoin();renderHome();openShop();
+      toast("兑换成功：「"+r.name+"」，快拿给爸妈看！");
+    };
+  });
+}
+
+/* ================= 导入词表 ================= */
+function openImport(){
+  var cur=save.custom.map(function(w){return w.en+" | "+w.zh;}).join("\n");
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>📥 导入我的词表</h2>'+
+    '<p class="sub">把课本或老师发的单词粘贴进来，<b>每行一条</b>，格式：<b>英文 | 中文</b>（竖线、逗号、制表符、冒号分隔都可以）。保存后在首页选「我的词表」就能练。</p>'+
+    '<textarea id="importText" placeholder="例如：\napple | 苹果\nbanana | 香蕉\nlibrary | 图书馆">'+esc(cur)+'</textarea>'+
+    '<button class="primarybtn" id="importSave">保存词表</button>'+
+    (save.custom.length?'<button class="ghostbtn" id="importClear">清空我的词表（'+save.custom.length+' 词）</button>':""));
+  m.querySelector("#mClose").onclick=closeModal;
+  m.querySelector("#importSave").onclick=function(){
+    var lines=m.querySelector("#importText").value.split(/\n+/),out=[],seen={};
+    lines.forEach(function(line){
+      line=line.trim();if(!line)return;
+      var parts=line.split(/\s*[|｜\t,，:：]\s*/);
+      if(parts.length<2){
+        var mm=line.match(/^([A-Za-z][A-Za-z '\-]*?)\s{2,}(.+)$/);
+        if(mm)parts=[mm[1],mm[2]];else return;
+      }
+      var en=parts[0].trim(),zh=parts.slice(1).join(" ").trim();
+      if(!en||!zh||seen[en.toLowerCase()])return;
+      seen[en.toLowerCase()]=1;out.push({en:en,zh:zh});
+    });
+    if(out.length<4){toast("至少要有 4 条「英文 | 中文」才能出题，检查一下格式");return;}
+    save.custom=out;persist();selUnit="custom";renderHome();closeModal();
+    toast("已保存 "+out.length+" 个词，已选中「我的词表」");
+  };
+  var clr=m.querySelector("#importClear");
+  if(clr)clr.onclick=function(){save.custom=[];if(selUnit==="custom")selUnit="all";persist();renderHome();closeModal();toast("我的词表已清空");};
+}
+
+/* ================= 家长设置（密码锁） ================= */
+function openParent(){
+  if(!save.pin){
+    var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🔐 家长设置</h2>'+
+      '<p class="sub">第一次使用：请家长设一个 4 位数字密码。以后改奖励、改密码都要先输密码，防止孩子自己改奖励。</p>'+
+      '<label class="flabel">设置 4 位数字密码</label><input type="password" id="pinNew" inputmode="numeric" maxlength="4" placeholder="例如 2580">'+
+      '<button class="primarybtn" id="pinSet">设好密码，进入设置</button>');
+    m.querySelector("#mClose").onclick=closeModal;
+    m.querySelector("#pinSet").onclick=function(){
+      var v=m.querySelector("#pinNew").value.trim();
+      if(!/^\d{4}$/.test(v)){toast("密码要正好 4 位数字");return;}
+      save.pin=v;persist();openParentEditor();
+    };
+    return;
+  }
+  var m2=openModal('<button class="xbtn" id="mClose">✕</button><h2>🔐 家长设置</h2>'+
+    '<p class="sub">请输入家长密码。</p>'+
+    '<label class="flabel">4 位数字密码</label><input type="password" id="pinIn" inputmode="numeric" maxlength="4" placeholder="输入密码">'+
+    '<button class="primarybtn" id="pinGo">进入设置</button>');
+  m2.querySelector("#mClose").onclick=closeModal;
+  m2.querySelector("#pinGo").onclick=function(){
+    if(m2.querySelector("#pinIn").value.trim()!==save.pin){toast("密码不对，再想想");sndWrong();return;}
+    openParentEditor();
+  };
+}
+function openParentEditor(){
+  var rows=save.rewards.map(function(r,i){
+    return '<div class="reward-edit"><input type="text" data-rname="'+i+'" value="'+esc(r.name)+'" placeholder="奖励名称">'+
+      '<input type="number" data-rcost="'+i+'" value="'+r.cost+'" min="1" placeholder="金币">'+
+      '<button class="delbtn" data-rdel="'+i+'" aria-label="删除">✕</button></div>';
+  }).join("");
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🔐 家长设置</h2>'+
+    '<p class="sub">改小卖部奖励：左边写奖励，右边写需要多少金币。参考：一局全对大约得 80–150 金币。</p>'+
+    '<div id="rewardRows">'+rows+'</div>'+
+    '<button class="ghostbtn" id="rewardAdd">＋ 加一个奖励</button>'+
+    '<button class="primarybtn" id="rewardSave">保存奖励</button>'+
+    '<label class="flabel">修改家长密码（4 位数字，留空不改）</label>'+
+    '<input type="password" id="pinChange" inputmode="numeric" maxlength="4" placeholder="新密码">'+
+    '<button class="ghostbtn" id="pinSave">保存新密码</button>'+
+    '<button class="ghostbtn" id="resetAll" style="color:#ff8b98">清空全部进度（金币/段位/错词本）</button>',true);
+  m.querySelector("#mClose").onclick=closeModal;
+  function collect(){
+    var out=[];
+    Array.prototype.forEach.call(m.querySelectorAll("[data-rname]"),function(inp){
+      var i=inp.dataset.rname,name=inp.value.trim();
+      var cost=parseInt(m.querySelector('[data-rcost="'+i+'"]').value,10);
+      if(name&&cost>0)out.push({name:name,cost:cost});
+    });
+    return out;
+  }
+  m.querySelector("#rewardAdd").onclick=function(){save.rewards=collect();save.rewards.push({name:"",cost:100});openParentEditor();};
+  Array.prototype.forEach.call(m.querySelectorAll("[data-rdel]"),function(b){
+    b.onclick=function(){save.rewards=collect();save.rewards.splice(+b.dataset.rdel,1);openParentEditor();};});
+  m.querySelector("#rewardSave").onclick=function(){
+    var out=collect();
+    if(!out.length){toast("至少留一个奖励");return;}
+    save.rewards=out;persist();toast("奖励已保存");closeModal();renderHome();
+  };
+  m.querySelector("#pinSave").onclick=function(){
+    var v=m.querySelector("#pinChange").value.trim();
+    if(!/^\d{4}$/.test(v)){toast("新密码要正好 4 位数字");return;}
+    save.pin=v;persist();toast("密码已修改");
+  };
+  m.querySelector("#resetAll").onclick=function(){
+    if(this.dataset.arm!=="1"){this.dataset.arm="1";this.textContent="再点一次确认清空（不能恢复）";return;}
+    var pin=save.pin,custom=save.custom,rewards=save.rewards;
+    save=freshSave();save.pin=pin;save.custom=custom;save.rewards=rewards;
+    persist();closeModal();renderHome();toast("进度已清空");
+  };
+}
+</script>
+<script>
+/* ================= 游戏引擎 ================= */
+var ROOMS=[
+ {name:"教室",x:24,y:24,w:208,h:210,color:"#1d2c5c",icon:"📚"},
+ {name:"图书馆",x:256,y:24,w:208,h:210,color:"#173a4d",icon:"📖"},
+ {name:"实验室",x:488,y:24,w:208,h:210,color:"#2c1d5c",icon:"🧪"},
+ {name:"音乐室",x:720,y:24,w:216,h:210,color:"#4d1730",icon:"🎵"},
+ {name:"电脑房",x:24,y:366,w:208,h:210,color:"#123f33",icon:"💻"},
+ {name:"食堂",x:256,y:366,w:208,h:210,color:"#4d3417",icon:"🍜"},
+ {name:"体育馆",x:488,y:366,w:208,h:210,color:"#173d1d",icon:"🏀"},
+ {name:"天台花园",x:720,y:366,w:216,h:210,color:"#1d4d44",icon:"🌿"}];
+var NPC_DEFS=[
+ {name:"阿哲",face:"🧢",color:"#38e1ff"},{name:"小满",face:"🎧",color:"#ffb020"},
+ {name:"大宇",face:"🏀",color:"#2ee6a8"},{name:"可乐",face:"🎸",color:"#ff8fb2"}];
+var G=null, keys={}, rafId=null, lastTs=0;
+
+function startGame(poolId){
+  var pool=unitPool(poolId||selUnit);
+  if(pool.length<4){toast("这个范围词太少，换一个试试");return;}
+  G={pool:pool,poolId:poolId||selUnit,role:selRole,playing:true,busy:false,paused:false,over:false,
+    timeLeft:300,tasksDone:0,tasksNeed:6,lives:3,score:0,combo:0,bestCombo:0,coins:0,
+    answered:0,correct:0,recent:[],banked:false,
+    player:{x:480,y:300,r:16,speed:212},target:null,
+    hunter:{x:80,y:300,r:17,phase:"wait",timer:12,invuln:0},
+    rooms:ROOMS.map(function(r){return{name:r.name,x:r.x,y:r.y,w:r.w,h:r.h,color:r.color,icon:r.icon,done:false};}),
+    npcs:NPC_DEFS.map(function(n,i){
+      var room=ROOMS[(i*2+1)%8];
+      return{name:n.name,face:n.face,color:n.color,x:room.x+60+Math.random()*80,y:room.y+70+Math.random()*70,tx:0,ty:0,wait:Math.random()*2};
+    }),
+    curRoom:null,heartT:0,elapsed:0};
+  G.npcs.forEach(function(n){n.tx=n.x;n.ty=n.y;});
+  $("homeScreen").classList.add("hidden");
+  $("gameScreen").classList.remove("hidden");
+  document.body.classList.add("playing");
+  window.scrollTo(0,0);
+  showBanner(G.role==="detective"?"🔦 做完 6 个机关，揪出影子！":"🌑 潜伏行动开始，别被巡逻员抓到！",3000);
+  updateHUD();updateTaskBtn(true);
+  lastTs=performance.now();
+  cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);
+}
+function endToHome(){
+  G=null;cancelAnimationFrame(rafId);
+  $("vignette").style.opacity=0;$("vignette").classList.remove("pulse");
+  $("gameScreen").classList.add("hidden");
+  $("homeScreen").classList.remove("hidden");
+  document.body.classList.remove("playing");
+  renderHome();window.scrollTo(0,0);
+}
+function showBanner(text,ms){
+  var b=$("banner");b.textContent=text;b.classList.add("show");
+  clearTimeout(showBanner._t);
+  showBanner._t=setTimeout(function(){b.classList.remove("show");},ms||2500);
+}
+function fmtTime(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function updateHUD(){
+  if(!G)return;
+  $("hudTime").textContent=fmtTime(G.timeLeft);
+  $("hudTime").style.color=G.timeLeft<45?"var(--red)":"";
+  $("hudTasks").textContent=G.tasksDone+" / "+G.tasksNeed;
+  $("hearts").textContent="♥".repeat(Math.max(0,G.lives))+"♡".repeat(Math.max(0,3-G.lives));
+  $("hudScore").textContent=G.score;
+  $("hudCombo").textContent="×"+G.combo;
+  $("hudCoins").textContent=G.coins;
+}
+function roomAt(x,y){
+  for(var i=0;i<G.rooms.length;i++){var r=G.rooms[i];
+    if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return r;}
+  return null;
+}
+var lastTaskLabel="";
+function updateTaskBtn(force){
+  if(!G)return;
+  var btn=$("taskBtn"),label,dis;
+  if(G.curRoom&&!G.curRoom.done){
+    label=(G.role==="detective"?"⚙ 做机关：":"🌑 潜伏机关：")+G.curRoom.name+"<small>点这里答题（空格 / E 也可以）</small>";dis=false;
+  }else if(G.curRoom&&G.curRoom.done){
+    label="✓ "+G.curRoom.name+"机关已完成<small>去其他亮「!」的房间</small>";dis=true;
+  }else{
+    label="走进亮「!」的房间<small>到房间里才能做机关 · 已完成 "+G.tasksDone+"/"+G.tasksNeed+"</small>";dis=true;
+  }
+  if(force||label!==lastTaskLabel){btn.innerHTML=label;btn.disabled=dis;lastTaskLabel=label;}
+}
+
+/* ---------- 主循环 ---------- */
+function loop(ts){
+  if(!G)return;
+  var dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+  if(G.playing&&!G.busy&&!G.paused&&!G.over)step(dt);
+  draw();
+  rafId=requestAnimationFrame(loop);
+}
+function step(dt){
+  G.elapsed+=dt;G.timeLeft-=dt;
+  if(G.timeLeft<=0){
+    G.timeLeft=0;updateHUD();
+    if(G.tasksDone>=4){toast("时间到，紧急开会！");openMeeting();}
+    else settle(false,"时间到了，机关还没做够，影子趁乱溜走了。");
+    return;
+  }
+  /* 玩家移动 */
+  var dx=0,dy=0;
+  if(keys.left)dx-=1;if(keys.right)dx+=1;if(keys.up)dy-=1;if(keys.down)dy+=1;
+  var p=G.player;
+  if(dx||dy){G.target=null;var m=Math.hypot(dx,dy);p.x+=dx/m*p.speed*dt;p.y+=dy/m*p.speed*dt;}
+  else if(G.target){
+    var tx=G.target.x-p.x,ty=G.target.y-p.y,d=Math.hypot(tx,ty);
+    if(d<8)G.target=null;else{p.x+=tx/d*p.speed*dt;p.y+=ty/d*p.speed*dt;}
+  }
+  p.x=Math.max(20,Math.min(940,p.x));p.y=Math.max(20,Math.min(580,p.y));
+  G.curRoom=roomAt(p.x,p.y);
+  updateTaskBtn(false);
+  /* NPC 闲逛 */
+  G.npcs.forEach(function(n){
+    var ddx=n.tx-n.x,ddy=n.ty-n.y,d=Math.hypot(ddx,ddy);
+    if(d<6){n.wait-=dt;
+      if(n.wait<=0){var r=pick(G.rooms);n.tx=r.x+40+Math.random()*(r.w-80);n.ty=r.y+50+Math.random()*(r.h-90);n.wait=1+Math.random()*2.5;}
+    }else{n.x+=ddx/d*62*dt;n.y+=ddy/d*62*dt;}
+  });
+  /* 追逐者 */
+  var h=G.hunter;
+  if(h.invuln>0)h.invuln-=dt;
+  h.timer-=dt;
+  if(h.phase==="wait"&&h.timer<=0){
+    h.phase="hunt";h.timer=26;
+    /* 从离玩家远的角落出现 */
+    var corners=[[60,60],[900,60],[60,540],[900,540]];
+    corners.sort(function(a,b){return Math.hypot(b[0]-p.x,b[1]-p.y)-Math.hypot(a[0]-p.x,a[1]-p.y);});
+    h.x=corners[0][0];h.y=corners[0][1];
+    showBanner(G.role==="detective"?"⚠ 影子出没，快跑！":"⚠ 巡逻员来了，快躲！",2600);
+    beep(196,.4,"sawtooth",.08);
+  }else if(h.phase==="hunt"&&h.timer<=0){
+    h.phase="rest";h.timer=12;
+    showBanner(G.role==="detective"?"影子暂时消失了，抓紧做机关":"巡逻员走远了，抓紧行动",2200);
+  }else if(h.phase==="rest"&&h.timer<=0){
+    h.phase="wait";h.timer=0.1;
+  }
+  var dist=Math.hypot(h.x-p.x,h.y-p.y);
+  if(h.phase==="hunt"){
+    var hs=126+G.tasksDone*7+G.elapsed*0.12;
+    if(dist>1){h.x+=(p.x-h.x)/dist*hs*dt;h.y+=(p.y-h.y)/dist*hs*dt;}
+    /* 心跳红屏 */
+    var danger=Math.max(0,1-dist/420);
+    var vig=$("vignette");
+    vig.style.opacity=danger>0.05?(0.25+danger*0.75):0;
+    vig.classList.toggle("pulse",danger>0.45);
+    if(danger>0.3){
+      G.heartT-=dt;
+      if(G.heartT<=0){sndHeart();G.heartT=1.05-danger*0.55;}
+    }
+    if(dist<36&&h.invuln<=0){openCrisis();return;}
+  }else{
+    $("vignette").style.opacity=0;$("vignette").classList.remove("pulse");
+  }
+  updateHUD();
+}
+
+/* ---------- 画地图 ---------- */
+function draw(){
+  var cv=$("map"),ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,960,600);
+  ctx.fillStyle="#0d1531";ctx.fillRect(0,0,960,600);
+  /* 走廊 */
+  ctx.fillStyle="#141f45";ctx.fillRect(0,234,960,132);
+  ctx.strokeStyle="rgba(120,160,255,.14)";ctx.setLineDash([10,10]);ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,300);ctx.lineTo(960,300);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="rgba(159,176,216,.55)";ctx.font="700 18px sans-serif";ctx.textAlign="center";
+  ctx.fillText("— 走 廊 —",480,292);
+  var t=performance.now()/1000;
+  G.rooms.forEach(function(r){
+    ctx.fillStyle=r.color;
+    roundRect(ctx,r.x,r.y,r.w,r.h,14);ctx.fill();
+    ctx.strokeStyle=(G.curRoom===r)?"#38e1ff":"#2b3a6e";ctx.lineWidth=(G.curRoom===r)?3:1.5;
+    roundRect(ctx,r.x,r.y,r.w,r.h,14);ctx.stroke();
+    ctx.fillStyle="#eef2ff";ctx.font="900 25px sans-serif";ctx.textAlign="left";
+    ctx.fillText(r.icon+" "+r.name,r.x+14,r.y+32);
+    if(r.done){
+      ctx.fillStyle="#2ee6a8";ctx.font="900 20px sans-serif";
+      ctx.fillText("✓ 机关完成",r.x+14,r.y+r.h-16);
+    }else{
+      var bob=Math.sin(t*3.2+r.x)*4;
+      ctx.fillStyle="#ffb020";ctx.beginPath();
+      ctx.arc(r.x+r.w-30,r.y+34+bob,15,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#231400";ctx.font="900 20px sans-serif";ctx.textAlign="center";
+      ctx.fillText("!",r.x+r.w-30,r.y+41+bob);ctx.textAlign="left";
+    }
+  });
+  /* NPC */
+  G.npcs.forEach(function(n){drawPerson(ctx,n.x,n.y,n.color,n.face,n.name,false);});
+  /* 追逐者 */
+  var h=G.hunter;
+  if(h.phase==="hunt"){
+    ctx.save();
+    ctx.shadowColor="#ff4757";ctx.shadowBlur=22;
+    ctx.fillStyle="#241a4d";ctx.strokeStyle="#9b7bff";ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(h.x,h.y-24);
+    ctx.quadraticCurveTo(h.x+20,h.y-10,h.x+16,h.y+22);
+    ctx.lineTo(h.x-16,h.y+22);
+    ctx.quadraticCurveTo(h.x-20,h.y-10,h.x,h.y-24);
+    ctx.fill();ctx.stroke();ctx.restore();
+    ctx.fillStyle="#ff4757";
+    ctx.beginPath();ctx.arc(h.x-6,h.y-8,3.2,0,Math.PI*2);ctx.arc(h.x+6,h.y-8,3.2,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#ffb3ba";ctx.font="700 16px sans-serif";ctx.textAlign="center";
+    ctx.fillText(G.role==="detective"?"影子":"巡逻员",h.x,h.y+40);
+  }
+  /* 玩家 */
+  var p=G.player;
+  ctx.save();ctx.shadowColor="#38e1ff";ctx.shadowBlur=16;
+  ctx.fillStyle=G.role==="detective"?"#12b886":"#5b3df0";
+  ctx.beginPath();ctx.arc(p.x,p.y+6,15,0,Math.PI*2);ctx.fill();ctx.restore();
+  ctx.fillStyle="#ffd9a0";ctx.beginPath();ctx.arc(p.x,p.y-10,11,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=G.role==="detective"?"#38e1ff":"#241a4d";
+  ctx.beginPath();ctx.arc(p.x,p.y-13,11,Math.PI,0);ctx.fill();
+  ctx.fillRect(p.x-11,p.y-14,22,4);
+  ctx.fillStyle="#eef2ff";ctx.font="900 16px sans-serif";ctx.textAlign="center";
+  ctx.fillText("你",p.x,p.y+38);
+  /* 追逐时变暗，只剩手电范围 */
+  if(h.phase==="hunt"){
+    var g=ctx.createRadialGradient(p.x,p.y,90,p.x,p.y,340);
+    g.addColorStop(0,"rgba(2,4,14,0)");g.addColorStop(1,"rgba(2,4,14,.62)");
+    ctx.fillStyle=g;ctx.fillRect(0,0,960,600);
+  }
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawPerson(ctx,x,y,color,face,name){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y+5,13,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#ffd9a0";ctx.beginPath();ctx.arc(x,y-9,10,0,Math.PI*2);ctx.fill();
+  ctx.font="15px sans-serif";ctx.textAlign="center";ctx.fillText(face,x,y-16);
+  ctx.fillStyle="rgba(238,242,255,.9)";ctx.font="700 15px sans-serif";
+  ctx.fillText(name,x,y+33);
+}
+
+/* ================= 出题 ================= */
+function nextWord(){
+  var tries=0,w;
+  do{w=pick(G.pool);tries++;}
+  while(G.recent.indexOf(w.en.toLowerCase())>=0&&tries<24&&G.pool.length>10);
+  G.recent.push(w.en.toLowerCase());
+  if(G.recent.length>8)G.recent.shift();
+  return w;
+}
+function distractors(word,n,field){
+  var seen={},out=[];
+  seen[word[field]]=1;
+  var cand=shuffle(G.pool.concat(ALL_WORDS));
+  for(var i=0;i<cand.length&&out.length<n;i++){
+    var v=cand[i][field];
+    if(!seen[v]){seen[v]=1;out.push(cand[i]);}
+  }
+  return out;
+}
+function recordAnswer(word,correct){
+  G.answered++;save.stats.answered++;save.daily.answered++;
+  if(correct){
+    G.correct++;save.stats.correct++;save.daily.correct++;
+    G.combo++;G.bestCombo=Math.max(G.bestCombo,G.combo);
+    var gain=100+G.combo*10;G.score+=gain;
+    G.coins+=6+(G.combo%5===0?10:0);
+    var key=word.en.toLowerCase();
+    if(save.wrong[key]){save.wrong[key].count--;if(save.wrong[key].count<=0)delete save.wrong[key];}
+  }else{
+    G.combo=0;
+    var k=word.en.toLowerCase();
+    if(save.wrong[k])save.wrong[k].count++;
+    else save.wrong[k]={en:word.en,zh:word.zh,unit:word.unit||"",count:1};
+  }
+  persist();updateHUD();
+  return correct;
+}
+function spellable(w){return /^[A-Za-z]{3,}$/.test(w.en);}
+function masked(w){
+  var s=w.en.split(""),idx=[];
+  for(var i=1;i<s.length;i++)idx.push(i);
+  idx=shuffle(idx);
+  var n=w.en.length>=7?2:1;
+  for(var j=0;j<n&&j<idx.length;j++)s[idx[j]]="_";
+  return s.join(" ");
+}
+
+/* 通用答题弹窗：opts {kind:'room'|'crisis'|'meeting', onDone(correct)} */
+function askQuestion(kind,onDone){
+  G.busy=true;
+  var type;
+  if(kind==="room"){
+    var r=Math.random();
+    type=r<0.34?"choice":r<0.58?"listen":r<0.8?"spell":"match";
+  }else{
+    type=Math.random()<0.6?"choice":"listen";
+  }
+  if(type==="match")return askMatch(onDone);
+  var word=nextWord();
+  if(type==="spell"&&!spellable(word))type="choice";
+  var title=kind==="crisis"?"🚨 被抓住了！答对才能逃脱":
+    kind==="meeting"?"🗣 会议发言：答对蒙混过关":
+    (G.role==="detective"?"⚙ 机关题目":"🌑 潜伏机关题目");
+  var typeName=type==="choice"?"看英文选中文":type==="listen"?"听音选词":"拼写补全";
+  var html='<span class="qtype'+(kind==="crisis"?" danger":"")+'">'+title+' · '+typeName+'</span>';
+  if(kind==="crisis")html+='<div class="countbar"><i id="crisisBar"></i></div>';
+  if(type==="choice"){
+    html+='<div class="qword">'+esc(word.en)+'</div><p class="qhint">这个词是什么意思？</p>'+
+      '<button class="speakbtn" id="qSpeak">🔊 听发音</button><div class="opts" id="qOpts"></div>';
+  }else if(type==="listen"){
+    html+='<div class="qword">🎧</div><p class="qhint">听发音，选出你听到的单词</p>'+
+      '<button class="speakbtn" id="qSpeak">🔊 再听一遍</button><div class="opts" id="qOpts"></div>';
+  }else{
+    html+='<div class="qword" style="letter-spacing:3px">'+esc(masked(word))+'</div>'+
+      '<p class="qhint">中文意思：<b style="color:var(--ink)">'+esc(word.zh)+'</b>，把完整单词拼出来</p>'+
+      '<button class="speakbtn" id="qSpeak">🔊 听发音提示</button>'+
+      '<div class="spellrow"><input id="spellIn" type="text" autocomplete="off" autocapitalize="off" placeholder="输入完整单词">'+
+      '<button id="spellGo">提交</button></div>';
+  }
+  html+='<div class="feedback" id="qFb"></div><button class="nextbtn" id="qNext">继续 ▶</button>';
+  var m=openModal(html);
+  var answered=false,crisisTimer=null;
+  function finish(correct,timeout){
+    if(answered)return;answered=true;
+    if(crisisTimer)clearInterval(crisisTimer);
+    recordAnswer(word,correct);
+    if(correct)sndRight();else sndWrong();
+    var fb=m.querySelector("#qFb");
+    fb.className="feedback "+(correct?"ok":"no");
+    fb.innerHTML=correct?
+      "✓ 答对了！<b>"+esc(word.en)+"</b> = "+esc(word.zh)+"　连对 ×"+G.combo:
+      (timeout?"⏰ 超时了！":"✗ 答错了。")+"正确答案：<b>"+esc(word.en)+"</b> = "+esc(word.zh)+"（已收进错词本）";
+    var nb=m.querySelector("#qNext");
+    nb.classList.add("show");
+    nb.textContent=kind==="crisis"?(correct?"逃脱成功，继续跑！":"扣一颗心，继续"):"继续 ▶";
+    nb.onclick=function(){closeModal();G.busy=false;onDone(correct);};
+    if(correct)setTimeout(function(){if(modalOpen()&&answered)nb.click();},1100);
+  }
+  m.querySelector("#qSpeak").onclick=function(){speak(word.en);};
+  if(type==="listen")setTimeout(function(){speak(word.en);},250);
+  if(type==="spell"){
+    var inp=m.querySelector("#spellIn");
+    setTimeout(function(){inp.focus();},60);
+    function submit(){
+      if(answered)return;
+      var v=inp.value.trim().toLowerCase();
+      if(!v){toast("先把单词拼出来");return;}
+      inp.disabled=true;m.querySelector("#spellGo").disabled=true;
+      finish(v===word.en.toLowerCase(),false);
+    }
+    m.querySelector("#spellGo").onclick=submit;
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter")submit();});
+  }else{
+    var field=type==="choice"?"zh":"en";
+    var opts=shuffle([word].concat(distractors(word,3,field)));
+    var box=m.querySelector("#qOpts");
+    opts.forEach(function(o){
+      var b=document.createElement("button");
+      b.className="opt";b.textContent=o[field];
+      b.onclick=function(){
+        if(answered)return;
+        var correct=o===word;
+        Array.prototype.forEach.call(box.children,function(x){x.disabled=true;});
+        b.classList.add(correct?"right":"wrong");
+        if(!correct){
+          Array.prototype.forEach.call(box.children,function(x){
+            if(x.textContent===word[field])x.classList.add("right");});
+        }
+        finish(correct,false);
+      };
+      box.appendChild(b);
+    });
+  }
+  if(kind==="crisis"){
+    var left=12,bar=m.querySelector("#crisisBar");
+    crisisTimer=setInterval(function(){
+      left-=0.1;
+      if(bar)bar.style.width=Math.max(0,left/12*100)+"%";
+      if(left<=0){
+        clearInterval(crisisTimer);
+        Array.prototype.forEach.call(m.querySelectorAll(".opt"),function(x){x.disabled=true;});
+        finish(false,true);
+      }
+    },100);
+  }
+}
+function askMatch(onDone){
+  var words=[],seenZh={},guard=0;
+  while(words.length<3&&guard++<60){
+    var w=nextWord();
+    if(!seenZh[w.zh]){seenZh[w.zh]=1;words.push(w);}
+  }
+  var rights=shuffle(words);
+  var html='<span class="qtype">'+(G.role==="detective"?"⚙ 机关题目":"🌑 潜伏机关题目")+' · 房间配对</span>'+
+    '<p class="sub" style="text-align:center">点左边的英文，再点右边对应的中文，配齐 3 对过关。</p>'+
+    '<div class="matchgrid"><div class="matchcol" id="mLeft"></div><div class="matchcol" id="mRight"></div></div>'+
+    '<div class="feedback" id="qFb"></div><button class="nextbtn" id="qNext">继续 ▶</button>';
+  var m=openModal(html);
+  var sel=null,matched=0,mistakes=0;
+  var leftBox=m.querySelector("#mLeft"),rightBox=m.querySelector("#mRight");
+  words.forEach(function(w){
+    var b=document.createElement("button");b.className="mitem";b.textContent=w.en;b.dataset.en=w.en;
+    b.onclick=function(){
+      if(b.classList.contains("done"))return;
+      speak(w.en);
+      Array.prototype.forEach.call(leftBox.children,function(x){x.classList.remove("sel");});
+      b.classList.add("sel");sel=w;
+    };
+    leftBox.appendChild(b);
+  });
+  rights.forEach(function(w){
+    var b=document.createElement("button");b.className="mitem";b.textContent=w.zh;
+    b.onclick=function(){
+      if(b.classList.contains("done")||!sel)return;
+      if(sel.zh===w.zh){
+        b.classList.add("done");
+        Array.prototype.forEach.call(leftBox.children,function(x){
+          if(x.dataset.en===sel.en){x.classList.add("done");x.classList.remove("sel");}});
+        recordAnswer(sel,true);sndRight();matched++;sel=null;
+        if(matched===words.length){
+          var fb=m.querySelector("#qFb");
+          fb.className="feedback ok";
+          fb.innerHTML="✓ 全部配对成功！"+(mistakes?"（错了 "+mistakes+" 次，错词已进错词本）":"一次没错，漂亮！");
+          var nb=m.querySelector("#qNext");nb.classList.add("show");
+          nb.onclick=function(){closeModal();G.busy=false;onDone(true);};
+          setTimeout(function(){if(modalOpen())nb.click();},1200);
+        }
+      }else{
+        mistakes++;recordAnswer(sel,false);sndWrong();
+        b.classList.add("shake");setTimeout(function(){b.classList.remove("shake");},380);
+        toast("不对哦，「"+sel.en+"」不是这个意思");
+      }
+    };
+    rightBox.appendChild(b);
+  });
+}
+
+/* ---------- 机关 / 危机 / 会议 ---------- */
+function tryTask(){
+  if(!G||G.busy||G.paused||G.over)return;
+  var room=G.curRoom;
+  if(!room||room.done)return;
+  askQuestion("room",function(correct){
+    if(correct){
+      room.done=true;G.tasksDone++;sndCoin();updateHUD();updateTaskBtn(true);
+      if(G.tasksDone>=G.tasksNeed){openMeeting();return;}
+      showBanner("机关完成 "+G.tasksDone+"/"+G.tasksNeed+"，去下一个房间！",2000);
+    }else{
+      showBanner("机关没打开，再试一次（换一道题）",2200);
+    }
+  });
+}
+function openCrisis(){
+  $("vignette").style.opacity=0;$("vignette").classList.remove("pulse");
+  beep(140,.5,"sawtooth",.1);
+  askQuestion("crisis",function(correct){
+    var h=G.hunter;
+    h.phase="rest";h.timer=12;h.invuln=3;
+    if(!correct){
+      G.lives--;updateHUD();
+      if(G.lives<=0){settle(false,G.role==="detective"?"被影子抓住了……单词再练练，下次跑快点！":"被巡逻员逮住了，潜伏行动失败。");return;}
+      showBanner("还剩 "+G.lives+" 颗心，小心！",2400);
+    }else{
+      showBanner("逃脱了！趁现在做机关",2200);
+    }
+  });
+}
+function openMeeting(){
+  if(G.over)return;
+  G.busy=true;
+  $("vignette").style.opacity=0;$("vignette").classList.remove("pulse");
+  if(G.role==="shadow")return shadowMeeting(0,0);
+  /* 侦探会议：4 名嫌疑人，两两同房间，线索=房间+机关状态 */
+  var roomA=pick(G.rooms),roomB=pick(G.rooms.filter(function(r){return r!==roomA;}));
+  var shadowIdx=Math.floor(Math.random()*4);
+  var suspects=NPC_DEFS.map(function(n,i){
+    return{name:n.name,face:n.face,room:(i<2?roomA:roomB),done:Math.random()<0.6,elim:false};
+  });
+  suspects[shadowIdx].done=false;
+  var mate=shadowIdx<2?1-shadowIdx:5-shadowIdx;
+  suspects[mate].done=true;
+  suspects=shuffle(suspects.map(function(s,i){s.isShadow=(i===shadowIdx);return s;}));
+  var shadow=suspects.filter(function(s){return s.isShadow;})[0];
+  function render(msg){
+    var cards=suspects.map(function(s,i){
+      return '<button class="suspect'+(s.elim?" elim":"")+'" data-vote="'+i+'" '+(s.elim?"disabled":"")+'>'+
+        '<span class="face">'+s.face+'</span><b>'+s.name+'</b>'+
+        '<span>最后出现在：'+s.room.name+'<br>机关状态：'+(s.done?"✓ 已做完":"✗ 没做完")+'</span></button>';
+    }).join("");
+    var m=openModal('<span class="qtype danger">🚨 紧急会议</span><h2>谁是影子？投票！</h2>'+
+      '<div class="cluebox">监控线索：<br>1️⃣ 影子最后出现在 <b>'+shadow.room.name+'</b> 附近。<br>'+
+      '2️⃣ 影子忙着追人，<b>没做完</b>自己的机关。<br>两条都对得上的，就是影子。</div>'+
+      (msg?'<p class="sub" style="margin-top:12px;color:#ff8b98">'+msg+'</p>':"")+
+      '<div class="suspects">'+cards+'</div>',true);
+    Array.prototype.forEach.call(m.querySelectorAll("[data-vote]"),function(b){
+      b.onclick=function(){
+        var s=suspects[+b.dataset.vote];
+        if(s.isShadow){
+          G.score+=300;G.coins+=30;updateHUD();
+          settle(true,"投票成功！"+s.face+" "+s.name+" 就是影子，被大家投出去了。");
+        }else{
+          s.elim=true;G.lives--;sndWrong();updateHUD();
+          if(G.lives<=0){settle(false,"投错了……"+s.name+" 是好人，影子趁乱跑了。");}
+          else render("投错了！"+s.name+" 是好人，扣一颗心（还剩 "+G.lives+" 颗）。再看一遍线索投票。");
+        }
+      };
+    });
+  }
+  render("");
+}
+function shadowMeeting(asked,right){
+  if(asked===0){
+    var m=openModal('<span class="qtype danger">🚨 紧急会议</span><h2>大家怀疑有影子！</h2>'+
+      '<p class="sub">侦探们正在互相盘问。你要连答对 2 道单词题，装作一直在认真做机关，才能蒙混过关。答错一道就会露馅。</p>'+
+      '<button class="primarybtn" id="meetGo">开始发言 ▶</button>');
+    m.querySelector("#meetGo").onclick=function(){shadowMeeting(1,0);};
+    return;
+  }
+  askQuestion("meeting",function(correct){
+    if(!correct){settle(false,"发言时单词答错，露馅了！大家把你投了出去。");return;}
+    right++;
+    if(right>=2){
+      G.score+=300;G.coins+=30;updateHUD();
+      settle(true,"蒙混过关！没人怀疑你，潜伏行动大成功。");
+    }else{
+      toast("第一题答对了，再答对一题就过关");
+      shadowMeeting(asked+1,right);
+    }
+  });
+}
+function settle(win,reason){
+  if(!G||G.over)return;
+  G.over=true;G.busy=true;
+  closeModal();
+  if(win){G.coins+=50;G.score+=Math.max(0,Math.floor(G.timeLeft))*2;}
+  var xpGain=Math.floor(G.score/5)+(win?100:20);
+  if(!G.banked){
+    G.banked=true;
+    save.coins+=G.coins;save.xp+=xpGain;
+    save.stats.games++;if(win){save.stats.wins++;save.daily.wins++;}
+    save.stats.bestCombo=Math.max(save.stats.bestCombo,G.bestCombo);
+    persist();
+  }
+  if(win){sndCoin();setTimeout(sndRight,150);}else sndWrong();
+  var acc=G.answered?Math.round(G.correct/G.answered*100):0;
+  var m=openModal('<h2 style="text-align:center;font-size:27px">'+(win?"🏆 胜利！":"💀 失败")+'</h2>'+
+    '<p class="sub" style="text-align:center">'+esc(reason)+'</p>'+
+    '<div class="result-num">'+
+    '<div><b>'+G.score+'</b><span>得分</span></div>'+
+    '<div><b style="color:var(--amber)">+'+G.coins+'</b><span>金币入账</span></div>'+
+    '<div><b style="color:var(--cyan)">+'+xpGain+'</b><span>经验</span></div>'+
+    '<div><b>'+G.correct+"/"+G.answered+'</b><span>答对 / 总题数</span></div>'+
+    '<div><b>'+acc+'%</b><span>正确率</span></div>'+
+    '<div><b>×'+G.bestCombo+'</b><span>最高连对</span></div></div>'+
+    '<p class="sub" style="text-align:center">当前段位：<b style="color:var(--cyan)">'+rankOf(save.xp).name+'</b> · 金币共 '+save.coins+'，去小卖部看看能换什么。</p>'+
+    '<button class="primarybtn" id="againBtn">再来一局 ▶</button>'+
+    '<button class="ghostbtn" id="homeBtn">回首页</button>');
+  m.querySelector("#againBtn").onclick=function(){
+    var pid=G.poolId;closeModal();startGame(pid);
+  };
+  m.querySelector("#homeBtn").onclick=function(){closeModal();endToHome();};
+}
+
+/* ================= 操作绑定 ================= */
+function bindControls(){
+  var keymap={arrowup:"up",w:"up",arrowdown:"down",s:"down",arrowleft:"left",a:"left",arrowright:"right",d:"right"};
+  document.addEventListener("keydown",function(e){
+    var k=e.key.toLowerCase();
+    if(keymap[k]&&G&&!modalOpen()){keys[keymap[k]]=true;e.preventDefault();}
+    if((k===" "||k==="e")&&G&&!modalOpen()){e.preventDefault();tryTask();}
+  });
+  document.addEventListener("keyup",function(e){
+    var k=e.key.toLowerCase();
+    if(keymap[k])keys[keymap[k]]=false;
+  });
+  Array.prototype.forEach.call($("dpad").querySelectorAll("button"),function(b){
+    var dir=b.dataset.dir;
+    function on(e){e.preventDefault();keys[dir]=true;}
+    function off(e){e.preventDefault();keys[dir]=false;}
+    b.addEventListener("pointerdown",on);
+    b.addEventListener("pointerup",off);
+    b.addEventListener("pointerleave",off);
+    b.addEventListener("pointercancel",off);
+  });
+  var cv=$("map");
+  cv.addEventListener("pointerdown",function(e){
+    if(!G||G.busy||G.paused)return;
+    var rect=cv.getBoundingClientRect();
+    G.target={x:(e.clientX-rect.left)/rect.width*960,y:(e.clientY-rect.top)/rect.height*600};
+  });
+  $("taskBtn").onclick=tryTask;
+  $("pauseBtn").onclick=function(){
+    if(!G||G.over||modalOpen())return;
+    G.paused=true;
+    var m=openModal('<h2>⏸ 已暂停</h2><p class="sub">休息一下，单词不会跑掉。</p>'+
+      '<button class="primarybtn" id="resumeBtn">继续游戏</button>'+
+      '<button class="ghostbtn" id="quitBtn2">退出本局（金币照常入账）</button>');
+    m.querySelector("#resumeBtn").onclick=function(){closeModal();G.paused=false;lastTs=performance.now();};
+    m.querySelector("#quitBtn2").onclick=function(){closeModal();quitGame();};
+  };
+  $("quitBtn").onclick=function(){
+    if(!G||G.over)return;
+    var wasPaused=G.paused;G.paused=true;
+    var m=openModal('<h2>退出本局？</h2><p class="sub">本局已赚的 '+G.coins+' 金币会入账，但不算胜利。</p>'+
+      '<button class="primarybtn" id="quitYes">退出并入账</button>'+
+      '<button class="ghostbtn" id="quitNo">继续玩</button>');
+    m.querySelector("#quitYes").onclick=function(){closeModal();quitGame();};
+    m.querySelector("#quitNo").onclick=function(){closeModal();G.paused=wasPaused;lastTs=performance.now();};
+  };
+}
+function quitGame(){
+  if(G&&!G.banked){
+    G.banked=true;
+    save.coins+=G.coins;save.xp+=Math.floor(G.score/5);
+    save.stats.games++;save.stats.bestCombo=Math.max(save.stats.bestCombo,G.bestCombo);
+    persist();
+  }
+  endToHome();
+}
+
+
+/* 微信/移动端：首次触摸解锁音频与发音；防长按菜单、双击缩放、游戏时页面滚动 */
+var audioUnlocked=false;
+function unlockAudio(){
+  if(audioUnlocked)return;audioUnlocked=true;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    g.gain.value=0;o.connect(g);g.connect(audioCtx.destination);
+    o.start();o.stop(audioCtx.currentTime+0.01);
+  }catch(e){}
+  try{
+    if(window.speechSynthesis){
+      var u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="en-US";
+      speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+document.addEventListener("pointerdown",unlockAudio,{passive:true});
+document.addEventListener("touchstart",unlockAudio,{passive:true});
+document.addEventListener("contextmenu",function(e){
+  if(document.body.classList.contains("playing"))e.preventDefault();
+});
+/* 双击缩放由 viewport user-scalable=no + touch-action:manipulation 防住，不拦截 touchend 以免误伤快速连点 */
+document.addEventListener("touchmove",function(e){
+  if(document.body.classList.contains("playing")&&!modalOpen())e.preventDefault();
+},{passive:false});
+document.addEventListener("gesturestart",function(e){e.preventDefault();});
+
+/* ================= 初始化 ================= */
+loadSave();
+renderHome();
+bindControls();
+$("roleDetective").onclick=function(){selRole="detective";
+  $("roleDetective").classList.add("on");$("roleShadow").classList.remove("on");};
+$("roleShadow").onclick=function(){selRole="shadow";
+  $("roleShadow").classList.add("on");$("roleDetective").classList.remove("on");};
+$("startBtn").onclick=function(){beep(880,.08,"sine",.06);startGame(selUnit);};
+$("wrongBtn").onclick=openWrong;
+$("shopBtn").onclick=openShop;
+$("importBtn").onclick=openImport;
+$("parentBtn").onclick=openParent;
+if(window.speechSynthesis)speechSynthesis.getVoices();
+</script>
+</body>
+</html>
