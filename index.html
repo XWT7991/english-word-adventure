@@ -325,6 +325,7 @@ padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:800;opacity:0
         <span>你就是影子。偷偷做潜伏机关，躲开巡逻员。开会时答对单词混淆视听，蒙混过关就赢。</span></button>
     </div>
     <button class="bigbtn" id="startBtn">开始大冒险 ▶</button>
+    <button class="speakbtn" id="testSpeakBtn" style="margin-top:14px">🔊 测试发音（点一下听听有没有声音）</button>
   </div>
 
   <div class="btnrow">
@@ -353,7 +354,7 @@ padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:800;opacity:0
 
   <p class="foot">词表来源：2024 新版人教版七年级上册英语（Starter Unit 1–3、Unit 1–7），公开词表核对整理，见
   <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">初中英语单词一站通</a>。
-  进度保存在这台设备的浏览器里。发音使用设备自带英文语音。</p>
+  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先点上面的「测试发音」，并检查手机媒体音量。</p>
 </div>
 
 <div id="gameScreen" class="hidden">
@@ -475,17 +476,93 @@ function rankOf(xp){
   return{name:cur,next:next};
 }
 
-/* ================= 发音与音效 ================= */
-function speak(text){
+/* ================= 发音与音效 =================
+   双通道发音：1) 在线词典音频（有道美音，国内可访问，复用同一个 Audio 元素）
+                2) 设备 speechSynthesis（英文 voice）自动回退
+   原因：微信内置浏览器/部分安卓机没有英文语音或拦截 speechSynthesis，
+   只靠设备语音会静默无声；在线音频失败/超时再回退，两边都失败才提示。 */
+var wordAudio=null,speakSeq=0,enVoice=null,audioPrimed=false;
+var SILENT_WAV="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA=";
+function cleanSpeakText(t){
+  return String(t==null?"":t).replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();
+}
+function refreshVoices(){
   try{
     if(!window.speechSynthesis)return;
-    speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(String(text).replace(/\([^)]*\)/g,""));
-    u.lang="en-US";u.rate=0.88;
-    var vs=speechSynthesis.getVoices();
-    for(var i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang)){u.voice=vs[i];break;}}
-    speechSynthesis.speak(u);
+    var vs=speechSynthesis.getVoices()||[],us=null,en=null;
+    for(var i=0;i<vs.length;i++){
+      if(/^en[-_]US/i.test(vs[i].lang)&&!us)us=vs[i];
+      else if(/^en([-_]|$)/i.test(vs[i].lang)&&!en)en=vs[i];
+    }
+    enVoice=us||en||null;
   }catch(e){}
+}
+if(window.speechSynthesis){
+  refreshVoices();
+  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",refreshVoices);
+  else speechSynthesis.onvoiceschanged=refreshVoices;
+}
+function ttsSpeak(text,seq,onFail){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){onFail();return;}
+  refreshVoices();
+  try{
+    if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+    if(speechSynthesis.paused)speechSynthesis.resume();
+  }catch(e){}
+  /* cancel 后立刻 speak 在安卓 Chrome/微信里会被吞掉，隔一小段时间再播 */
+  setTimeout(function(){
+    if(seq!==speakSeq)return;
+    try{
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang="en-US";u.rate=0.88;u.pitch=1;u.volume=1;
+      if(enVoice)u.voice=enVoice;
+      var started=false;
+      u.onstart=function(){started=true;};
+      u.onerror=function(ev){
+        var err=ev&&ev.error;
+        if(err==="canceled"||err==="interrupted")return;
+        if(seq===speakSeq)onFail();
+      };
+      speechSynthesis.speak(u);
+      if(speechSynthesis.paused)speechSynthesis.resume();
+      /* 兜底：播了却一直没开始（引擎卡住），提示而不是静默 */
+      setTimeout(function(){
+        if(seq===speakSeq&&!started&&!speechSynthesis.speaking)onFail();
+      },1800);
+    }catch(e){if(seq===speakSeq)onFail();}
+  },70);
+}
+function speak(text){
+  var t=cleanSpeakText(text);
+  if(!t)return;
+  var seq=++speakSeq;
+  try{
+    if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))
+      speechSynthesis.cancel();
+  }catch(e){}
+  if(!wordAudio){wordAudio=new Audio();wordAudio.preload="auto";}
+  var a=wordAudio,fellBack=false,started=false,timer=null;
+  function fallback(){
+    if(fellBack||seq!==speakSeq)return;
+    fellBack=true;clearTimeout(timer);
+    try{a.pause();}catch(e){}
+    ttsSpeak(t,seq,function(){
+      if(seq===speakSeq)
+        toast("🔇 发音没播出来：检查网络和手机媒体音量，再点一次 🔊");
+    });
+  }
+  a.onplaying=function(){
+    if(seq!==speakSeq)return;
+    started=true;audioPrimed=true;clearTimeout(timer);
+  };
+  a.onerror=function(){fallback();};
+  timer=setTimeout(function(){if(!started)fallback();},2600);
+  try{
+    a.muted=false;a.volume=1;
+    a.src="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(t)+"&type=2";
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(){fallback();});
+  }catch(e){fallback();}
 }
 var audioCtx=null;
 function beep(freq,dur,type,vol){
@@ -1369,7 +1446,7 @@ function askMatch(onDone){
   }
   var rights=shuffle(words);
   var html='<span class="qtype">'+(G.role==="detective"?"⚙ 机关题目":"🌑 潜伏机关题目")+' · 🧩 单词消消乐</span>'+
-    '<p class="sub" style="text-align:center">点左边的英文，再点右边对应的中文，配齐 '+pairs+' 对消掉过关。</p>'+
+    '<p class="sub" style="text-align:center">点左边的英文听发音，再点右边对应的中文，配齐 '+pairs+' 对消掉过关。</p>'+
     '<div class="matchgrid"><div class="matchcol" id="mLeft"></div><div class="matchcol" id="mRight"></div></div>'+
     '<div class="feedback" id="qFb"></div><button class="nextbtn" id="qNext">继续 ▶</button>';
   var m=openModal(html);
@@ -1620,26 +1697,36 @@ function quitGame(){
   endToHome();
 }
 
-/* 微信/移动端：首次触摸解锁音频与发音；防长按菜单、双击缩放、游戏时页面滚动 */
-var audioUnlocked=false;
+/* 微信/移动端：用户手势内解锁音频，之后题目自动发音才能响；
+   防长按菜单、双击缩放、游戏时页面滚动 */
 function unlockAudio(){
-  if(audioUnlocked)return;audioUnlocked=true;
   try{
     if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==="suspended")audioCtx.resume();
-    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-    g.gain.value=0;o.connect(g);g.connect(audioCtx.destination);
-    o.start();o.stop(audioCtx.currentTime+0.01);
   }catch(e){}
+  refreshVoices();
+  if(audioPrimed)return;
   try{
-    if(window.speechSynthesis){
-      var u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="en-US";
-      speechSynthesis.speak(u);
-    }
+    if(!wordAudio){wordAudio=new Audio();wordAudio.preload="auto";}
+    if(!wordAudio.paused){audioPrimed=true;return;}
+    /* 在手势里用同一个 Audio 元素静音播一小段，解锁后换 src 自动播放不受拦 */
+    wordAudio.muted=true;
+    wordAudio.src=SILENT_WAV;
+    var p=wordAudio.play();
+    if(p&&p.then){
+      p.then(function(){audioPrimed=true;wordAudio.muted=false;})
+       .catch(function(){wordAudio.muted=false;});
+    }else{audioPrimed=true;wordAudio.muted=false;}
   }catch(e){}
 }
 document.addEventListener("pointerdown",unlockAudio,{passive:true});
 document.addEventListener("touchstart",unlockAudio,{passive:true});
+document.addEventListener("click",unlockAudio,{passive:true});
+/* 微信内置浏览器：桥就绪后调用一次，解除音频自动播放限制 */
+document.addEventListener("WeixinJSBridgeReady",function(){
+  try{window.WeixinJSBridge.invoke("getNetworkType",{},function(){});}catch(e){}
+  unlockAudio();
+},false);
 document.addEventListener("contextmenu",function(e){
   if(document.body.classList.contains("playing"))e.preventDefault();
 });
@@ -1671,11 +1758,12 @@ $("roleDetective").onclick=function(){selRole="detective";
 $("roleShadow").onclick=function(){selRole="shadow";
   $("roleShadow").classList.add("on");$("roleDetective").classList.remove("on");};
 $("startBtn").onclick=function(){beep(880,.08,"sine",.06);confetti(22);startGame(selUnit);};
+$("testSpeakBtn").onclick=function(){unlockAudio();speak("hello");toast("🔊 正在播放示例词：hello");};
 $("wrongBtn").onclick=openWrong;
 $("shopBtn").onclick=openShop;
 $("importBtn").onclick=openImport;
 $("parentBtn").onclick=openParent;
-if(window.speechSynthesis)speechSynthesis.getVoices();
+refreshVoices();
 
 </script>
 </body>
