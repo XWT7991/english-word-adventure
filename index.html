@@ -753,6 +753,45 @@ canvas#map{position:absolute;inset:0;width:100%;height:100%}
   .tip{display:none}
 }
 @media(min-width:768px){#gameScreen{max-width:none;padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+/* ===== v3.0 六关完全不同：玩法卡 + 目标栏 + 线索笔记本 + BOSS血条 ===== */
+.level{min-height:172px}
+.level .lv-play{display:block;font-size:12.5px;font-weight:900;line-height:1.5;margin-top:5px;
+background:rgba(255,255,255,.24);border:2px solid rgba(255,255,255,.5);border-radius:13px;padding:5px 6px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.level .lv-feat{display:block;font-size:15px;margin-top:5px;letter-spacing:2px}
+@media(max-width:640px){.level{min-height:168px}.level .lv-play{font-size:11.5px;padding:4px 4px}.level .lv-feat{font-size:13px}}
+#objectiveBar{flex:0 0 auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+background:linear-gradient(180deg,#fff,#fff6df);border:3px solid #fff;outline:2px solid rgba(123,80,200,.22);
+border-radius:18px;box-shadow:0 4px 0 rgba(123,80,200,.25);padding:6px 12px;margin-bottom:8px;
+font-weight:900;font-size:14px;color:#4a3a75;min-height:42px}
+#objectiveBar .ob-goal{font-size:15px;color:#37265e}
+#objectiveBar .ob-chip{display:inline-flex;align-items:center;gap:3px;background:#efe7ff;border:2px solid #d8c8ff;
+border-radius:999px;padding:2px 10px;font-size:13px;color:#6a5c94}
+#objectiveBar .ob-chip.cur{background:#ffe94d;border-color:#ffb020;color:#7a3c00;box-shadow:0 2px 0 #e09a00}
+#objectiveBar .ob-chip.done{background:#d9f7e8;border-color:#7fe3c0;color:#07876a;text-decoration:line-through}
+#objectiveBar .ob-tip{margin-left:auto;font-size:12px;color:#6a5c94;font-weight:800}
+#objectiveBar .ob-hp{letter-spacing:3px;font-size:17px}
+@media(max-width:640px){#objectiveBar{font-size:12.5px;padding:5px 9px;margin-bottom:6px;min-height:38px;gap:5px}
+#objectiveBar .ob-goal{font-size:13.5px}#objectiveBar .ob-chip{font-size:12px;padding:1px 8px}#objectiveBar .ob-tip{display:none}}
+.intro-art{text-align:center;font-size:56px;line-height:1.15;margin:2px 0 4px;filter:drop-shadow(0 5px 6px rgba(90,50,0,.3))}
+.intro-goal{background:linear-gradient(90deg,#fff3bf,#ffe3c2);border:3px solid #ffd3a1;border-radius:18px;
+padding:11px 15px;font-weight:900;color:#7a3c00;font-size:15.5px;line-height:1.6;margin:10px 0}
+.intro-tips{margin:0;padding-left:22px;color:#5a4a86;font-weight:700;font-size:14px;line-height:1.85}
+.clue-en{background:#37265e;color:#ffe94d;border:3px solid #7b3cff;border-radius:18px;padding:13px 16px;
+font-size:18px;font-weight:900;line-height:1.55;text-align:center;margin:10px 0 6px}
+.notebook{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.notebook .nb{border:3px solid #d8c8ff;background:#fff;border-radius:16px;padding:8px 4px;text-align:center;position:relative}
+.notebook .nb .face{font-size:26px;display:block;line-height:1.2}
+.notebook .nb b{display:block;font-size:14px;color:#37265e}
+.notebook .nb small{display:block;font-size:10.5px;color:#6a5c94;font-weight:800;line-height:1.4;margin-top:2px}
+.notebook .nb.out{opacity:.42;filter:grayscale(.9)}
+.notebook .nb.out::after{content:"✗";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+font-size:44px;font-weight:900;color:#d81b3c}
+.notebook .nb.still{border-color:#ffb020;box-shadow:0 3px 0 #e09a00}
+.bosshp{background:#37265e;border:3px solid #7b3cff;border-radius:16px;padding:9px 14px;margin:8px 0 12px;color:#fff;font-weight:900}
+.bosshp .track{height:16px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:6px;border:2px solid rgba(255,255,255,.5)}
+.bosshp .track i{display:block;height:100%;background:linear-gradient(90deg,#ff2333,#ff8a3c);border-radius:99px;transition:width .4s}
+.reveal-egg{text-align:center;font-size:52px;margin:4px 0}
+@media(orientation:landscape) and (max-height:560px){#objectiveBar{min-height:34px;padding:3px 10px;margin-bottom:5px}}
 </style>
 </head>
 <body>
@@ -795,9 +834,9 @@ canvas#map{position:absolute;inset:0;width:100%;height:100%}
   <circle cx="178" cy="140" r="11" fill="#ff4fa3" stroke="#fff" stroke-width="2.5"/>
   <circle cx="28" cy="104" r="9" fill="#2ee6ff" stroke="#fff" stroke-width="2.5"/>
 </svg>
-    <span class="verbadge">v2.3 · 大地图触控版</span>
+    <span class="verbadge">v3.0 · 六关大不同</span>
     <h1>七年级英语<span class="hl">单词</span><span class="hl2">大冒险</span></h1>
-    <p>闯 6 关做英语小机关，躲追逐、开会揪影子。上下册 794 词随便选。</p>
+    <p>6 关 6 种玩法：集星星、找货、躲视野、拼词发电、赶列车、揪影子打 BOSS。</p>
   </div>
 
   <section class="card setupcard" aria-label="开始设置">
@@ -812,9 +851,9 @@ canvas#map{position:absolute;inset:0;width:100%;height:100%}
     <span class="diff-label">⚡ 选难度</span>
     <div class="diffs" id="diffRow" role="group" aria-label="选难度"></div>
     <p class="setup-detail" id="setupDetail"></p>
-    <div class="roles compact-roles" role="group" aria-label="选身份">
-      <button class="role det on" id="roleDetective"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#12c2a0"/><path d="M13 20 a20 17 0 0 1 34 0Z" fill="#ff4fa3"/><rect x="30" y="15" width="26" height="6" rx="3" fill="#ff4fa3" stroke="#fff"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>🔦 好蛋侦探</b><small>做机关 · 揪出影子</small></span></button>
-      <button class="role shd" id="roleShadow"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#2a0a63"/><path d="M11 32 a21 22 0 0 1 38 0" fill="none" stroke="#241058" stroke-width="7"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>🌑 隐藏影子</b><small>潜伏 · 混淆视听</small></span></button>
+    <div class="roles compact-roles" id="roleRow" role="group" aria-label="选身份">
+      <button class="role det on" id="roleDetective"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#12c2a0"/><path d="M13 20 a20 17 0 0 1 34 0Z" fill="#ff4fa3"/><rect x="30" y="15" width="26" height="6" rx="3" fill="#ff4fa3" stroke="#fff"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>🔦 好蛋侦探</b><small id="roleDetSub">按本关目标闯关</small></span></button>
+      <button class="role shd" id="roleShadow"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#2a0a63"/><path d="M11 32 a21 22 0 0 1 38 0" fill="none" stroke="#241058" stroke-width="7"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>🌑 隐藏影子</b><small id="roleShdSub">躲巡逻员潜伏行动</small></span></button>
     </div>
     <button class="bigbtn" id="startBtn">开始大冒险 ▶</button>
   </section>
@@ -838,24 +877,27 @@ canvas#map{position:absolute;inset:0;width:100%;height:100%}
     <summary>🎮 玩法说明 <span>第一次玩，点开看看</span></summary>
     <ol class="howto">
       <li><b>移动：</b>点房间或地面，蛋蛋就跑过去；手指按住拖动也能带路，右上角小地图也能点。电脑用 WASD / 方向键。</li>
-      <li><b>做机关：</b>跑进亮着「!」的房间，点下面的绿色大按钮（再点一次自己所在的房间也可以）。机关花样很多：选中文、听音敲词、拼词开灯、传送带扫码、限时闪卡、句子填空、消消乐配对，轮换出现。</li>
-      <li><b>躲追逐：</b>红屏心跳说明影子（或巡逻员）靠近了，快跑！被抓到要限时答一题，答对逃脱，答错扣一颗心。</li>
-      <li><b>开会议：</b>做完本关全部机关自动开会。侦探看线索投票揪影子；影子答题混淆视听。</li>
-      <li><b>闯关赚钱：</b>关卡越靠后、难度越高，金币越多。连对有火焰特效和额外金币，去家长小卖部换爸妈设好的真实奖励。</li>
+      <li><b>🏫 第1关 校园初探：</b>没有影子，逛校园做选中文和消消乐，集齐星星。</li>
+      <li><b>🛒 第2关 超市大作战：</b>按屏幕上方的英文清单顺序，在货架通道里找货，巡逻员靠太近会追你。</li>
+      <li><b>🔦 第3关 影院惊魂夜：</b>影院停电只有手电光，避开影子的黄色视线，听音答题一片片恢复灯光。答错警报大作！</li>
+      <li><b>⚡ 第4关 电力大停电：</b>题目以拼单词为主，拼对一台发电机就亮一片，答错短路扣 10 秒。</li>
+      <li><b>🚉 第5关 车站大追逐：</b>影子全程在后面追，按号码过检票口，答对加速、答错腿软，最后冲上列车。</li>
+      <li><b>🏰 第6关 影子总部：</b>四个队友各守一角，影子开局就定好了、整局不变。集英文线索一步步排除，投票揪出他，再去竞技场打 BOSS。</li>
+      <li><b>闯关赚钱：</b>关卡越靠后、难度越高，金币越多。去家长小卖部换爸妈设好的真实奖励。</li>
     </ol>
   </details>
 
   <p class="foot">词表来源：2024 新版人教版七年级英语——上册 Starter Unit 1–3、Unit 1–7 共 329 条，下册 Unit 1–8 共 465 条（含词性），公开词表核对整理，见
   <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">上册词表</a> 与
   <a href="https://www.vocabpark.com/cz/words/7b" target="_blank" rel="noopener">下册词表</a>（初中英语单词一站通）。
-  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先检查手机媒体音量，家长设置里有测试发音。背景音乐在首页右上角和游戏里都能开关，发音时它会自动变小声。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜已开通，头像会随成绩显示在同学能看到的榜单上，建议用卡通图，不要用真实照片。<br>版本 v2.3</p>
+  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先检查手机媒体音量，家长设置里有测试发音。背景音乐在首页右上角和游戏里都能开关，发音时它会自动变小声。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜已开通，头像会随成绩显示在同学能看到的榜单上，建议用卡通图，不要用真实照片。<br>版本 v3.0（六关地图和玩法全部不同；第6关影子开局固定，线索能一步步锁定）</p>
 </div>
 
 <div id="gameScreen" class="hidden">
   <div class="hud">
     <div class="cell"><b id="hudLevel">第1关</b><span id="hudDiff">中等难度</span></div>
     <div class="cell"><b id="hudTime">5:00</b><span>剩余时间</span></div>
-    <div class="cell"><b id="hudTasks">0 / 6</b><span>机关进度</span></div>
+    <div class="cell"><b id="hudTasks">0 / 6</b><span id="hudTaskLabel">进度</span></div>
     <div class="cell"><b id="hearts">♥♥♥</b><span>生命</span></div>
     <div class="cell"><b id="hudScore">0</b><span>得分</span></div>
     <div class="cell" id="comboCell"><b id="hudCombo">×0</b><span>连对</span></div>
@@ -864,6 +906,7 @@ canvas#map{position:absolute;inset:0;width:100%;height:100%}
     <button class="hudbtn" id="pauseBtn">⏸ 暂停</button>
     <button class="hudbtn" id="quitBtn">退出</button>
   </div>
+  <div id="objectiveBar"></div>
   <div class="mapbox">
     <canvas id="map" width="960" height="600"></canvas>
     <div id="vignette"></div>
@@ -970,21 +1013,57 @@ function confetti(n){
   }
 }
 
-/* ================= 关卡与难度 ================= */
+/* ================= 关卡与难度（v3.0：六关地图/玩法/目标/敌人全不同） =================
+   mode 决定状态机：explore 探索收集 / shop 购物清单 / stealth 潜行躲视野 /
+   power 拼词发电 / race 竞速追逐 / boss 线索推理+BOSS战。
+   难度随关卡递增（机关数↑ 时间↓ 影子速度↑ 危机答词时间↓ 题型变难），
+   三档难度再在此基础上缩放（taskDelta/timeDelta/hunter/opts/spellHint）。 */
 var LEVELS=[
- {n:1,name:"校园初探",icon:"🏫",tasks:4,time:300,hunter:.8,coin:1,grad:"linear-gradient(145deg,#12c2a0,#0a7ec8)",desc:"4个机关 · 热身"},
- {n:2,name:"超市大作战",icon:"🛒",tasks:5,time:300,hunter:.92,coin:1.1,grad:"linear-gradient(145deg,#ff9d0a,#f05a00)",desc:"5个机关 · 影子加速"},
- {n:3,name:"影院惊魂夜",icon:"🎬",tasks:6,time:285,hunter:1.02,coin:1.25,grad:"linear-gradient(145deg,#ff4fa3,#b3127e)",desc:"6个机关 · 经典局"},
- {n:4,name:"电力大停电",icon:"⚡",tasks:6,time:265,hunter:1.14,coin:1.45,grad:"linear-gradient(145deg,#7b3cff,#34107e)",desc:"6个机关 · 时间紧张"},
- {n:5,name:"车站大追逐",icon:"🚉",tasks:7,time:250,hunter:1.28,coin:1.7,grad:"linear-gradient(145deg,#2470ff,#0a2e8c)",desc:"7个机关 · 高速追逐"},
- {n:6,name:"影子总部",icon:"🌑",tasks:8,time:240,hunter:1.45,coin:2,grad:"linear-gradient(145deg,#d81b3c,#5c0a2e)",desc:"8个机关全开 · 决战"}];
+ {n:1,name:"校园初探",icon:"🏫",mode:"explore",tasks:5,time:330,hunter:0,crisisDelta:6,coin:1,
+  grad:"linear-gradient(145deg,#12c2a0,#0a7ec8)",play:"逛校园集星星 · 没有影子追",feat:"⭐🧩🌳",
+  desc:"教学关：白天校园随便逛，做选中文和消消乐集齐星星，先学会操作",
+  goal:"走遍校园，集齐全部星星",taskTitle:"⭐ 校园小机关",
+  types:["choice","match","choice","choice","match","choice"],
+  intro:["点房间，蛋蛋就跑过去；再点一次房间（或下面的大按钮）开始答题。","题目只有选中文和消消乐，答对得一颗星星。","这一关没有影子追你，慢慢逛，学会操作最重要。"]},
+ {n:2,name:"超市大作战",icon:"🛒",mode:"shop",tasks:5,time:300,hunter:.9,crisisDelta:4,coin:1.1,
+  grad:"linear-gradient(145deg,#ff9d0a,#f05a00)",play:"按英文清单在货架迷宫找货",feat:"🛒🧾🍎",
+  desc:"货架通道里按清单顺序找货：看英文、听发音，找对放进购物车，巡逻员在通道里慢速巡逻",
+  goal:"按清单顺序，把货全部放进购物车",taskTitle:"🛒 购物清单",
+  types:["belt","listen","choice","belt","rhythm","choice"],
+  intro:["屏幕上方是你的英文购物清单，黄色的就是现在要找的货。","发光的货架上有它，跑过去答对题目，货就进购物车。","巡逻员在通道里来回走，靠太近他会追你；被抓到要限时答一题逃脱。"]},
+ {n:3,name:"影院惊魂夜",icon:"🎬",mode:"stealth",tasks:6,time:300,hunter:1.02,crisisDelta:2,coin:1.25,
+  grad:"linear-gradient(145deg,#ff4fa3,#b3127e)",play:"打手电躲视野 · 听音恢复灯光",feat:"🔦👁️🍿",
+  desc:"关灯的影院只有手电光圈：避开影子的黄色视野锥潜行，做听音题一片片恢复灯光，答错立刻暴露",
+  goal:"躲开视线，恢复影院全部灯光",taskTitle:"🔦 恢复灯光",
+  types:["listen","rhythm","listen","choice","rhythm","listen","flash"],
+  intro:["影院停电了，你只有一圈手电光。影子在巡逻，黄色的扇形是他的视线。","站在视线里会被发现（头顶眼睛变红），绕开他、等他转身再走。","题目以听音为主：答对点亮一片区域，答错警报大作，影子直接冲你来！"]},
+ {n:4,name:"电力大停电",icon:"⚡",mode:"power",tasks:6,time:275,hunter:1.14,crisisDelta:0,coin:1.45,
+  grad:"linear-gradient(145deg,#7b3cff,#34107e)",play:"拼单词发电 · 倒计时抢修",feat:"⚡🔌💡",
+  desc:"发电站一片漆黑，题目以拼写为主：拼对一台发电机就点亮一片，答错短路扣时间",
+  goal:"拼词启动全部发电机，让小镇来电",taskTitle:"⚡ 拼词发电",
+  types:["spell","spell","choice","spell","sentence","spell","match"],
+  intro:["这一关主要靠拼单词：看中文和提示，把完整英文拼出来。","拼对一台发电机，它周围立刻亮起来；答错会短路，直接扣 10 秒。","影子在发电站里一波波出没，红屏心跳就先跑，别硬拼。"]},
+ {n:5,name:"车站大追逐",icon:"🚉",mode:"race",tasks:7,time:255,hunter:1.28,crisisDelta:-2,coin:1.7,
+  grad:"linear-gradient(145deg,#2470ff,#0a2e8c)",play:"一路检票加速 · 赶上列车",feat:"🚆💨🎫",
+  desc:"长条站台竞速：影子全程在后面追，按顺序过检票口，快速答题加速、答错减速，最后冲上列车",
+  goal:"过完所有检票口，冲上右边的列车",taskTitle:"🎫 检票加速",
+  types:["flash","belt","rhythm","belt","flash","listen","belt","rhythm"],
+  intro:["列车要开了！影子从一开始就在后面追你，不会停。","检票口必须按号码顺序过，全是闪卡、传送带这种快题：答对加速，答错腿软减速。","过完最后一道检票口，别停，直接冲到右边列车的车门才算通关。"]},
+ {n:6,name:"影子总部",icon:"🏰",mode:"boss",tasks:8,time:320,hunter:1.4,crisisDelta:-3,coin:2,
+  grad:"linear-gradient(145deg,#d81b3c,#5c0a2e)",play:"集线索揪影子 · BOSS决战",feat:"🔍👑⚔️",
+  desc:"决战城堡：先集线索（开局影子就固定了，线索能一步步排除），投票揪出真影子，再去竞技场打 BOSS",
+  goal:"集线索揪出影子，再打败 BOSS",taskTitle:"🔍 收集线索",
+  types:["choice","listen","spell","match","flash","sentence","belt","rhythm"],
+  intro:["四个队友各守城堡一角，其中一个是影子——开局就定好了，整局不会变。","做机关得线索：英文线索句会一步步排除无辜者，笔记本帮你记着。留意谁脚下偶尔冒紫影、影子化身追你时谁不见了。","投票揪对影子后，去中央竞技场打 BOSS：答对扣血，答错你掉心，最后一题决战！"]}];
+function tasksNeedFor(L,d){return Math.max(3,L.tasks+d.taskDelta);}
+function crisisSecs(L,d){return Math.max(6,d.crisis+(L.crisisDelta||0));}
 var DIFFS={
  easy:{id:"easy",name:"简单",icon:"🌱",opts:3,crisis:18,hunter:.72,coin:1,taskDelta:-1,timeDelta:60,spellHint:true,
-   desc:"选项3个 · 影子慢 · 危机答词18秒 · 拼写有提示 · 金币×1"},
+   desc:"选项3个 · 敌人慢 · 目标少一个 · 时间宽裕 · 拼写有提示 · 金币×1"},
  normal:{id:"normal",name:"中等",icon:"🔥",opts:4,crisis:12,hunter:1,coin:1.25,taskDelta:0,timeDelta:0,spellHint:true,
-   desc:"选项4个 · 影子正常 · 危机答词12秒 · 金币×1.25"},
+   desc:"选项4个 · 标准速度和时间 · 金币×1.25"},
  hard:{id:"hard",name:"高难度",icon:"💀",opts:4,crisis:8,hunter:1.32,coin:1.8,taskDelta:1,timeDelta:-30,spellHint:false,hardDistract:true,
-   desc:"干扰项更像 · 影子快 · 危机答词8秒 · 拼写没提示 · 金币×1.8"}};
+   desc:"干扰项更像 · 敌人快 · 目标多一个 · 时间更紧 · 拼写没提示 · 金币×1.8"}};
 
 var LS_KEY="wordAdventureV1";
 var DEFAULT_REWARDS=[
@@ -1338,7 +1417,7 @@ function renderUnitSel(){
     selUnit=sel.value;save.selUnit=selUnit;persist();beep(820,.06,"sine",.05);
   };
 }
-var DIFF_SHORT={easy:"影子慢 · 拼写有提示",normal:"标准速度 · 经典局",hard:"影子快 · 没提示"};
+var DIFF_SHORT={easy:"敌人慢 · 时间宽裕",normal:"标准速度和时间",hard:"敌人快 · 没提示"};
 function renderDiffs(){
   $("diffRow").innerHTML=["easy","normal","hard"].map(function(id){
     var d=DIFFS[id],on=save.selDiff===id;
@@ -1358,16 +1437,25 @@ function renderDiffs(){
 function renderLevels(){
   $("levelPath").innerHTML=LEVELS.map(function(L){
     var locked=L.n>save.unlockedLevel,stars=save.levelStars[L.n]||0;
-    return '<button class="level'+(save.selLevel===L.n?" on":"")+(locked?" locked":"")+'" data-level="'+L.n+'" style="background:'+L.grad+'" aria-label="第'+L.n+'关 '+L.name+(locked?'，未解锁':'')+'">'+
+    return '<button class="level'+(save.selLevel===L.n?" on":"")+(locked?" locked":"")+'" data-level="'+L.n+'" style="background:'+L.grad+'" aria-label="第'+L.n+'关 '+L.name+'，'+L.play+(locked?'，未解锁':'')+'">'+
       '<span class="lv-ico">'+L.icon+'</span><b>第'+L.n+'关</b><b class="lv-name">'+L.name+'</b>'+
-      '<span class="lv-tasks">'+L.tasks+'个机关 金币×'+L.coin+'</span>'+
+      '<span class="lv-play">'+L.play+'</span>'+
+      '<span class="lv-feat">'+L.feat+'</span>'+
+      '<span class="lv-tasks">金币×'+L.coin+'</span>'+
       '<span class="stars">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</span>'+
       (locked?'<span class="lock">🔒</span>':"")+'</button>';
   }).join("");
   var L=LEVELS[save.selLevel-1],d=DIFFS[save.selDiff],stars=save.levelStars[L.n]||0;
   $("setupDetail").innerHTML='<b>'+L.icon+' 第'+L.n+'关「'+L.name+'」</b> '+L.desc+
     (stars?' · <span style="color:#d97c00">'+"★".repeat(stars)+'</span>':"")+
+    '<br>🎯 目标 '+tasksNeedFor(L,d)+' 个 · ⏰ '+fmtTime(L.time+d.timeDelta)+
+    (L.mode==="explore"?' · 没有影子':' · 被抓答词 '+crisisSecs(L,d)+' 秒')+
     '<br>'+d.icon+' <b>'+diffName(d)+'</b>：'+d.desc;
+  /* 第1关没有影子，身份选择直接收起来，免得孩子以为这关也要揪影子 */
+  $("roleRow").style.display=L.mode==="explore"?"none":"";
+  if(L.mode==="explore"&&selRole!=="detective")setRole("detective");
+  $("roleDetSub").textContent=L.mode==="boss"?"集线索 · 揪影子打 BOSS":"按本关目标闯关";
+  $("roleShdSub").textContent=L.mode==="boss"?"你就是影子 · 混过会议打队长":"躲巡逻员潜伏行动";
   Array.prototype.forEach.call($("levelPath").querySelectorAll("[data-level]"),function(b){
     b.onclick=function(){
       var n=+b.dataset.level;
@@ -1942,8 +2030,8 @@ function scoreCeiling(levelN,diffId,correct){
   var totalTime=L.time+d.timeDelta;
   /* 每道对题 100+连对×10（连对最多等于答对数），加会议 300、剩余时间奖励 2/秒，再留余量 */
   var byCorrect=100*correct+10*correct*(correct+1)/2+300+2*totalTime+200;
-  var tasks=Math.max(3,Math.min(8,L.tasks+d.taskDelta));
-  var maxCorrect=tasks+3+16+2; /* 机关（含消消乐多出的配对）+ 危机 + 会议 */
+  var tasks=tasksNeedFor(L,d);
+  var maxCorrect=tasks+3+20+2; /* 机关（含消消乐多出的配对）+ 危机 + 会议/BOSS */
   var absolute=100*maxCorrect+10*maxCorrect*(maxCorrect+1)/2+300+2*totalTime+200;
   return Math.min(byCorrect,absolute);
 }
@@ -1952,7 +2040,7 @@ function validScore(s){
   if(!checkNickname(s.name).name)return false;
   if(!(s.score>=0)||s.score>scoreCeiling(s.level,s.diff,Math.max(0,s.correct||0)))return false;
   if((s.correct||0)<1||(s.correct||0)>(s.answered||0))return false;
-  var tasks=Math.max(3,Math.min(8,LEVELS[s.level-1].tasks+DIFFS[s.diff].taskDelta));
+  var tasks=tasksNeedFor(LEVELS[s.level-1],DIFFS[s.diff]);
   if((s.time||0)<Math.max(20,tasks*5))return false;      /* 用时下限：快得不像真打的 */
   if((s.time||0)>3600)return false;
   if(s.stars<0||s.stars>3)return false;
@@ -2286,23 +2374,143 @@ function draw(){
   load();
 }
 
-/* ================= 游戏引擎 ================= */
-var ROOMS=[
- {name:"医院",theme:"hospital",x:24,y:24,w:208,h:210,icon:"🏥",floor:"#bfefff",floor2:"#8fd8f7",wall:"#ff5a7a",plate:"#ff5a7a"},
- {name:"超市",theme:"market",x:256,y:24,w:208,h:210,icon:"🛒",floor:"#fff3bf",floor2:"#ffe08a",wall:"#ff9d0a",plate:"#f07800"},
- {name:"影院",theme:"cinema",x:488,y:24,w:208,h:210,icon:"🎬",floor:"#3a1f78",floor2:"#2c1660",wall:"#ff4fa3",plate:"#b3127e"},
- {name:"电力室",theme:"power",x:720,y:24,w:216,h:210,icon:"⚡",floor:"#d6f5e3",floor2:"#a8e6c3",wall:"#0aa86e",plate:"#07855a"},
- {name:"图书馆",theme:"library",x:24,y:366,w:208,h:210,icon:"📚",floor:"#ffe3c2",floor2:"#ffd3a1",wall:"#b3541e",plate:"#8c3f12"},
- {name:"餐馆",theme:"food",x:256,y:366,w:208,h:210,icon:"🍜",floor:"#ffd9e8",floor2:"#ffb8d1",wall:"#d81b72",plate:"#b3125e"},
- {name:"警局",theme:"police",x:488,y:366,w:208,h:210,icon:"🚔",floor:"#cfe0ff",floor2:"#a9c4ff",wall:"#2470ff",plate:"#1256c8"},
- {name:"车站",theme:"station",x:720,y:366,w:216,h:210,icon:"🚉",floor:"#e3d6ff",floor2:"#c9b3ff",wall:"#7b3cff",plate:"#5b2ee5"}];
+/* ================= 游戏引擎（v3.0：每关独立地图 + 独立玩法状态机） =================
+   坐标系仍是 960×600，镜头/触控/答题组件共用；地图布局、地面、装饰、
+   敌人机制、通关目标每关一份。好友挑战三条种子流不变，影子身份也走种子。 */
+function MK(name,icon,theme,x,y,w,h,floor,floor2,wall,plate,extra){
+  var o={name:name,icon:icon,theme:theme,x:x,y:y,w:w,h:h,floor:floor,floor2:floor2,wall:wall,plate:plate};
+  if(extra)for(var k in extra)o[k]=extra[k];
+  return o;
+}
+var LEVEL_MAPS={
+1:{decor:"campus",miniBg:"#9fe8b0",spawn:[480,308],npcs:4,rooms:[
+  MK("教室","🏫","classroom",24,24,250,185,"#fff3bf","#ffe6a3","#ff9d0a","#e07b00"),
+  MK("实验室","🔬","lab",355,24,250,148,"#d6f5ff","#b3e8fa","#00a8cc","#0088a8"),
+  MK("图书馆","📚","library",686,24,250,185,"#ffe3c2","#ffd3a1","#b3541e","#8c3f12"),
+  MK("食堂","🍜","food",24,391,250,185,"#ffd9e8","#ffb8d1","#d81b72","#b3125e"),
+  MK("操场","⚽","playground",355,404,250,172,"#8fe3a8","#74d692","#0aa86e","#07855a"),
+  MK("音乐教室","🎵","music",686,391,250,185,"#e3d6ff","#cdb6ff","#7b3cff","#5b2ee5")]},
+2:{decor:"market",miniBg:"#ffe8c2",spawn:[480,545],npcs:3,
+  patrol:[[166,472],[166,128],[316,128],[316,472],[466,472],[466,128],[616,128],[616,472],[766,472],[766,128],[880,128],[880,472]],
+  rooms:[
+  MK("生鲜区","🥬","shelfH",36,18,430,72,"#d9f7d0","#bdeeb2","#0aa86e","#07855a",{goods:["🥬","🥕","🍅","🥒","🌽","🍆","🥔"],noDoor:true}),
+  MK("冷藏柜","🧊","shelfH",494,18,430,72,"#d6f0ff","#b3defa","#2470ff","#1256c8",{goods:["🥛","🧀","🍦","🧈","🥚","🍮","🧊"],noDoor:true}),
+  MK("水果货架","🍎","shelf",36,116,104,330,"#ffe0e0","#ffc9c9","#e91e3c","#c2185b",{goods:["🍎","🍌","🍇","🍓","🍊","🍉"],noDoor:true}),
+  MK("零食货架","🍪","shelf",186,116,104,330,"#fff3bf","#ffe08a","#ff9d0a","#e07b00",{goods:["🍪","🍫","🍬","🍭","🧁","🍩"],noDoor:true}),
+  MK("文具货架","✏️","shelf",336,116,104,330,"#e3d6ff","#cdb6ff","#7b3cff","#5b2ee5",{goods:["✏️","📏","📚","🎒","🖍️","📎"],noDoor:true}),
+  MK("饮料货架","🥤","shelf",486,116,104,330,"#cfefff","#a9defa","#00a8cc","#0088a8",{goods:["🥤","🧃","🍵","☕","🥛","🧋"],noDoor:true}),
+  MK("玩具货架","🧸","shelf",636,116,104,330,"#ffd9e8","#ffb8d1","#d81b72","#b3125e",{goods:["🧸","🪀","🎈","🪁","⚽","🎲"],noDoor:true}),
+  MK("日用品","🧴","shelf",786,116,138,330,"#d6f5e3","#a8e6c3","#0aa86e","#07855a",{goods:["🧴","🧼","🪥","🧻","💡","🔋"],noDoor:true})]},
+3:{decor:"cinema",miniBg:"#2c1660",spawn:[480,428],npcs:2,
+  patrol:[[110,196],[850,196],[850,424],[480,424],[110,424]],
+  rooms:[
+  MK("大银幕","🎬","screen",200,18,560,152,"#3a1f78","#2c1660","#ff4fa3","#b3127e",{noDoor:true}),
+  MK("左座位区","💺","seats",46,216,256,172,"#4a1470","#3a0f5c","#d81b72","#8c0f4e",{noDoor:true}),
+  MK("中座位区","🍿","seats",352,216,256,172,"#4a1470","#3a0f5c","#d81b72","#8c0f4e",{noDoor:true}),
+  MK("右座位区","💺","seats",658,216,256,172,"#4a1470","#3a0f5c","#d81b72","#8c0f4e",{noDoor:true}),
+  MK("售票处","🎟️","ticket",36,442,256,140,"#5c2a8c","#4a1f73","#ffb020","#c77400"),
+  MK("爆米花柜台","🥤","popcorn",352,452,256,130,"#6e2a5c","#571f47","#ff8a3c","#d95e00"),
+  MK("放映机房","📽️","projector",668,442,256,140,"#2e2a6e","#221d55","#2ee6ff","#0a7ec8")]},
+4:{decor:"power",miniBg:"#33404f",spawn:[480,318],npcs:2,rooms:[
+  MK("1号发电机","⚡","generator",28,28,264,164,"#3d4a5c","#313d4d","#ffb020","#c77400"),
+  MK("配电室","🔌","control",348,28,264,132,"#37505c","#2c414c","#2ee6ff","#0a7ec8"),
+  MK("2号发电机","⚡","generator",668,28,264,164,"#3d4a5c","#313d4d","#ffb020","#c77400"),
+  MK("蓄电池区","🔋","battery",28,228,216,152,"#2e4a3d","#243b30","#2ee6a8","#07855a"),
+  MK("控制室","🖥️","control",716,228,216,152,"#37505c","#2c414c","#2ee6ff","#0a7ec8"),
+  MK("3号发电机","⚡","generator",28,418,284,156,"#3d4a5c","#313d4d","#ffb020","#c77400"),
+  MK("4号发电机","⚡","generator",648,418,284,156,"#3d4a5c","#313d4d","#ffb020","#c77400")]},
+5:{decor:"station",miniBg:"#c9d8f2",spawn:[52,318],npcs:3,rooms:[]}, /* 检票口按本局数量生成 */
+6:{decor:"castle",miniBg:"#2a1650",spawn:[480,408],npcs:4,rooms:[
+  MK("占星塔","🔭","tower",24,24,234,172,"#4a3a7a","#3c2f66","#2ee6ff","#0a7ec8",{id:"tower"}),
+  MK("王座厅","👑","throne",363,14,234,142,"#6e2a3d","#571f30","#ffb020","#c77400",{id:"throne"}),
+  MK("魔药房","🧪","potion",702,24,234,172,"#2e5c4a","#244a3b","#2ee6a8","#07855a",{id:"potion"}),
+  MK("地牢","⛓️","dungeon",24,404,234,172,"#3a3f52","#2e3242","#8c9bb8","#4a5878",{id:"dungeon"}),
+  MK("影子书库","📖","darklib",363,452,234,134,"#4a2f5c","#3a244a","#c4a8ff","#7b3cff",{id:"darklib"}),
+  MK("宝库","💎","vault",702,404,234,172,"#5c4a1e","#4a3b16","#ffe94d","#c77400",{id:"vault"})]}
+};
+function raceGates(n){
+  var out=[];
+  for(var i=0;i<n;i++){
+    var cx=n===1?430:118+i*(628/(n-1));
+    var top=i%2===0;
+    out.push(MK("检票口 "+(i+1),"🎫","gate",Math.round(cx-58),top?64:262,116,164,
+      top?"#cfe0ff":"#ffe3c2",top?"#a9c4ff":"#ffd3a1",top?"#2470ff":"#ff8a3c",top?"#1256c8":"#d95e00",
+      {noDoor:true,gate:i+1}));
+  }
+  return out;
+}
 var NPC_DEFS=[
- {name:"阿哲",face:"🧢",color:"#2ee6ff",hat:"cap",hatColor:"#2470ff",skin:"#fff3e0"},
- {name:"小满",face:"🎧",color:"#ffb020",hat:"phones",hatColor:"#ff4fa3",skin:"#ffe9d6"},
- {name:"大宇",face:"🏀",color:"#2ee6a8",hat:"band",hatColor:"#ff5a3c",skin:"#f7d7b5"},
- {name:"可乐",face:"🎸",color:"#ff8fb2",hat:"bow",hatColor:"#d81b72",skin:"#fff3e0"}];
+ {name:"阿哲",face:"🧢",color:"#2ee6ff",hat:"cap",hatColor:"#2470ff",skin:"#fff3e0",acc:"蓝色帽子",accColor:"blue",accZh:"蓝色"},
+ {name:"小满",face:"🎧",color:"#ffb020",hat:"phones",hatColor:"#ff4fa3",skin:"#ffe9d6",acc:"粉色耳机",accColor:"pink",accZh:"粉色"},
+ {name:"大宇",face:"🏀",color:"#2ee6a8",hat:"band",hatColor:"#ff5a3c",skin:"#f7d7b5",acc:"红色头带",accColor:"red",accZh:"红色"},
+ {name:"可乐",face:"🎸",color:"#ff8fb2",hat:"bow",hatColor:"#d81b72",skin:"#fff3e0",acc:"粉色蝴蝶结",accColor:"pink",accZh:"粉色"}];
+/* ===== 影子案件（v3.0 修复：开局锁定唯一影子，线索与真相严格一致）=====
+   四个队友各守城堡一角（左上/右上/左下/右下，种子打乱对应关系），
+   影子开局定好整局不变。线索按固定顺序给：左右 → 上下 → 机关状态 → 配饰颜色，
+   前两条已能锁定到一角，后两条互相印证；每条都由真实属性生成，不可能指向别人。
+   纯函数 + 传入 rng，好友挑战同种子必同影子同线索，也方便自测多局。 */
+var CASE_CORNERS=[
+ {id:"tower",name:"占星塔",icon:"🔭",side:"left",floor:"top"},
+ {id:"potion",name:"魔药房",icon:"🧪",side:"right",floor:"top"},
+ {id:"dungeon",name:"地牢",icon:"⛓️",side:"left",floor:"bottom"},
+ {id:"vault",name:"宝库",icon:"💎",side:"right",floor:"bottom"}];
+function makeShadowCase(rng){
+  function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var corners=sh(CASE_CORNERS);
+  var shadowIdx=Math.floor(rng()*4);
+  /* 一个无辜者也没做完机关（忙别的去了），机关线索不能单独定罪，要和位置合看 */
+  var lazyIdx=(shadowIdx+1+Math.floor(rng()*3))%4;
+  var suspects=NPC_DEFS.map(function(n,i){
+    return{idx:i,name:n.name,face:n.face,acc:n.acc,accColor:n.accColor,accZh:n.accZh,
+      roomId:corners[i].id,roomName:corners[i].name,roomIcon:corners[i].icon,
+      side:corners[i].side,floor:corners[i].floor,
+      done:!(i===shadowIdx||i===lazyIdx),isShadow:i===shadowIdx};
+  });
+  var s=suspects[shadowIdx];
+  var clues=[
+   {id:"side",value:s.side,
+    en:"The shadow is hiding on the "+s.side+" side of the castle.",
+    zh:"监控拍到：影子藏在城堡的"+(s.side==="left"?"左边":"右边")+"。",
+    why:"影子在城堡"+(s.side==="left"?"左边":"右边")},
+   {id:"floor",value:s.floor,
+    en:s.floor==="top"?"The shadow is upstairs, not downstairs.":"The shadow is downstairs, not upstairs.",
+    zh:"脚印显示：影子在城堡"+(s.floor==="top"?"上边（楼上）":"下边（楼下）")+"。",
+    why:"影子在城堡"+(s.floor==="top"?"上边":"下边")},
+   {id:"task",value:false,
+    en:"The shadow did not finish the task.",
+    zh:"影子忙着追人，自己的机关没做完。（还有一位队友也没做完，要和位置一起看！）",
+    why:"影子的机关没做完"},
+   {id:"acc",value:s.accColor,
+    en:"I saw something "+s.accColor+" on the shadow's head.",
+    zh:"目击者说：影子头上有一抹"+s.accZh+"。",
+    why:"影子头上有"+s.accZh}];
+  return{suspects:suspects,shadowIdx:shadowIdx,clues:clues};
+}
+function clueMatches(clue,suspect){
+  if(clue.id==="side")return suspect.side===clue.value;
+  if(clue.id==="floor")return suspect.floor===clue.value;
+  if(clue.id==="task")return suspect.done===clue.value;
+  if(clue.id==="acc")return suspect.accColor===clue.value;
+  return true;
+}
+function caseStillPossible(kase,nClues){
+  return kase.suspects.filter(function(s){
+    return kase.clues.slice(0,nClues).every(function(c){return clueMatches(c,s);});
+  });
+}
 var G=null, keys={}, rafId=null, lastTs=0;
-
+function currentTargetRoom(){
+  if(!G)return null;
+  if(G.level.mode==="shop")return G.shop.idx<G.shop.items.length?G.shop.items[G.shop.idx].room:null;
+  if(G.level.mode==="race")return G.tasksDone<G.rooms.length?G.rooms[G.tasksDone]:null;
+  return null; /* 其他关任意顺序 */
+}
+function isActionable(room){
+  if(!G||!room||room.done)return false;
+  if(G.level.mode==="boss"&&G.phase!=="clues")return false;
+  var t=currentTargetRoom();
+  return !t||t===room;
+}
 function startGame(poolId,opts){
   opts=opts||{};
   var bookSel=opts.book||save.selBook;
@@ -2310,40 +2518,97 @@ function startGame(poolId,opts){
   if(pool.length<4){toast("这个范围词太少，换一个试试");return;}
   /* 挑战局可以指定关卡/难度/身份（同学没解锁也能打，但不替他解锁） */
   var level=LEVELS[(opts.level||save.selLevel)-1],diff=DIFFS[opts.diff||save.selDiff];
-  var tasksNeed=Math.max(3,Math.min(8,level.tasks+diff.taskDelta));
+  var tasksNeed=tasksNeedFor(level,diff);
   var seed=(opts.seed!=null?opts.seed:newSeed())>>>0;
-  /* 三条题目流分开：机关题、被抓题、会议题各自按 seed 走，
-     这样谁中途被抓几次，都不会打乱机关那套题，两人题目完全一样 */
+  /* 三条题目流分开：机关题、被抓题、会议/BOSS题各自按 seed 走，
+     这样谁中途被抓几次，都不会打乱机关那套题，两人题目完全一样。
+     第6关影子身份和线索在开局就从会议流定好，同种子必同影子。 */
   var streams={room:mulberry32(seed),crisis:mulberry32(seed^0x9E3779B9),meeting:mulberry32(seed^0x85EBCA6B)};
+  var kase=level.mode==="boss"?makeShadowCase(streams.meeting):null;
+  var map=LEVEL_MAPS[level.n];
+  var roomDefs=level.mode==="race"?raceGates(tasksNeed):map.rooms;
   CUR_RNG=streams.room;
+  var rooms=roomDefs.map(function(r){var o={};for(var k in r)o[k]=r[k];o.done=false;return o;});
+  var gameBag=shuffle(level.types);
+  /* 第2关购物清单：单词和所在货架开局按种子定好，挑战局两人找同一份清单 */
+  var shop=null;
+  if(level.mode==="shop"){
+    var words=shuffle(pool).slice(0,tasksNeed);
+    var shelves=shuffle(rooms).slice(0,tasksNeed);
+    shop={idx:0,items:words.map(function(w,i){return{word:w,room:shelves[i]};})};
+  }
+  CUR_RNG=null;
+  var cluesNeed=level.mode==="boss"?Math.min(4,Math.ceil(tasksNeed/2)):0;
   G={pool:pool,poolId:poolId||selUnit,book:bookSel,bookWords:selWords(bookSel),role:opts.role||selRole,level:level,diff:diff,
     seed:seed,streams:streams,challenge:opts.challenge||null,challengeRun:!!opts.challengeRun,startedAt:Date.now(),
-    playing:true,busy:false,paused:false,over:false,
+    playing:true,busy:true,paused:false,over:false,map:map,
     timeLeft:level.time+diff.timeDelta,tasksDone:0,tasksNeed:tasksNeed,lives:3,score:0,combo:0,bestCombo:0,coins:0,
-    answered:0,correct:0,recent:[],banked:false,gameBag:shuffle(["choice","listen","spell","match","flash","sentence","belt","rhythm"]),
-    player:{x:480,y:300,r:16,speed:244,dir:1,moving:false,walkT:0,happyT:0},cam:{x:480,y:300},
-    target:null,
-    hunter:{x:80,y:300,r:17,phase:"wait",timer:12,invuln:0,walkT:0},
-    rooms:ROOMS.map(function(r){var o={};for(var k in r)o[k]=r[k];o.done=false;return o;}),
-    npcs:NPC_DEFS.map(function(n,i){
-      var room=ROOMS[(i*2+1)%8];
-      return{name:n.name,face:n.face,color:n.color,hat:n.hat,hatColor:n.hatColor,skin:n.skin,
-        x:room.x+60+Math.random()*80,y:room.y+80+Math.random()*70,tx:0,ty:0,wait:Math.random()*2,dir:1,moving:false,walkT:Math.random()*6};
-    }),
-    curRoom:null,heartT:0,elapsed:0,danger:0};
-  CUR_RNG=null;
-  G.npcs.forEach(function(n){n.tx=n.x;n.ty=n.y;});
+    answered:0,correct:0,recent:[],banked:false,gameBag:gameBag,
+    player:{x:map.spawn[0],y:map.spawn[1],r:16,speed:248,dir:1,moving:false,walkT:0,happyT:0},
+    cam:{x:map.spawn[0],y:map.spawn[1]},target:null,
+    shop:shop,phase:level.mode==="boss"?"clues":"main",
+    kase:kase,cluesNeed:cluesNeed,cluesGot:0,
+    bossHp:level.mode==="boss"?tasksNeed-cluesNeed:0,bossMax:level.mode==="boss"?tasksNeed-cluesNeed:0,bossRound:0,
+    exposure:0,chaseT:0,boostT:0,slowT:0,extraTimeUsed:false,finishOpen:false,
+    hunter:{x:60,y:300,r:17,phase:"wait",timer:12,invuln:0,walkT:0,wp:0,angle:0,dir:1},
+    rooms:rooms,npcs:[],curRoom:null,heartT:0,elapsed:0,danger:0};
+  /* 敌人初始状态每关不同 */
+  var h=G.hunter;
+  if(level.mode==="explore"){h.phase="none";}
+  else if(level.mode==="shop"||level.mode==="stealth"){
+    h.phase="patrol";h.wp=0;h.x=map.patrol[0][0];h.y=map.patrol[0][1];
+    if(level.mode==="stealth"){h.x=850;h.y=196;h.wp=2;}
+  }else if(level.mode==="race"){
+    h.phase="wait";h.timer=2.5;h.x=30;h.y=520;
+  }else{h.phase="wait";h.timer=level.mode==="boss"?10:12;}
+  /* 队友：第6关各守自己的城堡角落（和线索/投票完全对应），其他关随便逛 */
+  G.npcs=NPC_DEFS.slice(0,map.npcs||4).map(function(n,i){
+    var room,home=null;
+    if(level.mode==="boss"&&kase){
+      home=rooms.filter(function(r){return r.id===kase.suspects[i].roomId;})[0];
+      room=home;
+    }else room=rooms[(i*2+1)%rooms.length];
+    var o={name:n.name,face:n.face,color:n.color,hat:n.hat,hatColor:n.hatColor,skin:n.skin,idx:i,home:home,
+      x:room.x+room.w/2,y:room.y+room.h/2+18,tx:0,ty:0,wait:Math.random()*2,dir:1,moving:false,walkT:Math.random()*6};
+    o.tx=o.x;o.ty=o.y;return o;
+  });
   $("homeScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   document.body.classList.add("playing");
   window.scrollTo(0,0);
   $("hudLevel").textContent="第"+level.n+"关 "+level.name;
   $("hudDiff").textContent=diff.icon+" "+diffName(diff)+" · "+bookLabel(bookSel);
-  showBanner(G.challenge?("⚔️ 挑战 "+G.challenge.name+"：第"+level.n+"关，他得了 "+G.challenge.score+" 分，超过他！"):
-    ((G.role==="detective"?"🔦 ":"🌑 ")+"第"+level.n+"关「"+level.name+"」· "+diffName(diff)+"，做完 "+tasksNeed+" 个机关！"),3400,true);
-  updateHUD();updateTaskBtn(true);
+  $("hudTaskLabel").textContent={explore:"星星",shop:"购物车",stealth:"灯光",power:"发电机",race:"检票口",boss:"线索+决战"}[level.mode];
+  updateHUD();updateTaskBtn(true);renderObjective(true);
   lastTs=performance.now();
   cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);
+  openLevelIntro();
+}
+function openLevelIntro(){
+  var L=G.level,d=G.diff;
+  G.busy=true;
+  var goal=L.goal;
+  if(L.mode==="explore")goal="集齐 "+G.tasksNeed+" 颗星星";
+  if(L.mode==="shop")goal="按清单找齐 "+G.tasksNeed+" 样货："+G.shop.items.map(function(it){return it.word.en;}).join(" · ");
+  if(L.mode==="stealth")goal="躲开视线，恢复 "+G.tasksNeed+" 处灯光";
+  if(L.mode==="power")goal="拼词启动 "+G.tasksNeed+" 台机器";
+  if(L.mode==="race")goal="过 "+G.tasksNeed+" 道检票口，冲上列车";
+  if(L.mode==="boss")goal=G.role==="shadow"?("破坏 "+G.cluesNeed+" 处机关，混过会议，再打败巡逻队长"):
+    ("集 "+G.cluesNeed+" 条线索揪出影子，再打败 BOSS（"+G.bossMax+" 滴血）");
+  var tips=(G.role==="shadow"&&L.mode==="boss")
+    ?["你是影子本人！先破坏城堡里的机关，别被巡逻员抓住。","会议上连答对 2 道题蒙混过关。","最后去中央竞技场，和巡逻队长决战：答对扣他的血，答错你掉心。"]
+    :L.intro;
+  var m=openModal('<div class="intro-art">'+L.icon+'</div>'+
+    '<h2 style="text-align:center">第'+L.n+'关「'+L.name+'」</h2>'+
+    '<p class="sub" style="text-align:center;margin-bottom:2px">'+L.feat+'　'+d.icon+" "+diffName(d)+' · '+fmtTime(G.timeLeft)+' · '+(G.role==="detective"?"🔦 好蛋侦探":"🌑 隐藏影子")+'</p>'+
+    (G.challenge?'<p class="sub" style="text-align:center;color:#d81b72;font-weight:900">⚔️ 挑战 '+esc(G.challenge.name)+'：同一套题，他得了 '+G.challenge.score+' 分</p>':"")+
+    '<div class="intro-goal">🎯 '+esc(goal)+'</div>'+
+    '<ul class="intro-tips">'+tips.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+'</ul>'+
+    '<button class="primarybtn" id="introGo">出发 ▶</button>');
+  m.querySelector("#introGo").onclick=function(){
+    closeModal();G.busy=false;lastTs=performance.now();
+    showBanner(L.icon+" "+L.play,2600,true);
+  };
 }
 function endToHome(){
   G=null;cancelAnimationFrame(rafId);
@@ -2369,6 +2634,42 @@ function updateHUD(){
   $("hudCombo").textContent=(G.combo>=3?"🔥":"")+"×"+G.combo;
   $("comboCell").classList.toggle("fire",G.combo>=3);
   $("hudCoins").textContent=G.coins;
+  renderObjective(false);
+}
+var lastObjective="";
+function renderObjective(force){
+  if(!G)return;
+  var L=G.level,html="";
+  if(L.mode==="explore"){
+    html='<span class="ob-goal">⭐ 集星星</span><span class="ob-hp">'+"⭐".repeat(G.tasksDone)+"☆".repeat(Math.max(0,G.tasksNeed-G.tasksDone))+
+      '</span><span class="ob-tip">没有影子，放心逛校园</span>';
+  }else if(L.mode==="shop"){
+    html='<span class="ob-goal">🧾 清单</span>'+G.shop.items.map(function(it,i){
+      return '<span class="ob-chip'+(i<G.shop.idx?" done":i===G.shop.idx?" cur":"")+'">'+
+        (i<G.shop.idx?"✓ ":i===G.shop.idx?"👉 ":"")+esc(it.word.en)+'</span>';}).join("")+
+      '<span class="ob-tip">黄色的就是现在要找的</span>';
+  }else if(L.mode==="stealth"){
+    html='<span class="ob-goal">🔦 灯光 '+G.tasksDone+"/"+G.tasksNeed+'</span><span class="ob-hp">'+"💡".repeat(G.tasksDone)+"🌑".repeat(Math.max(0,G.tasksNeed-G.tasksDone))+
+      '</span><span class="ob-tip">避开黄色视野，答错会暴露！</span>';
+  }else if(L.mode==="power"){
+    html='<span class="ob-goal">⚡ 发电机 '+G.tasksDone+"/"+G.tasksNeed+'</span><span class="ob-hp">'+"💡".repeat(G.tasksDone)+"🔌".repeat(Math.max(0,G.tasksNeed-G.tasksDone))+
+      '</span><span class="ob-tip">拼单词为主，答错短路扣10秒</span>';
+  }else if(L.mode==="race"){
+    html='<span class="ob-goal">'+(G.finishOpen?"🚆 车门开了，快上车！":"🎫 检票口 "+Math.min(G.tasksDone+1,G.tasksNeed)+"/"+G.tasksNeed)+'</span>'+
+      '<span class="ob-hp">'+"✅".repeat(G.tasksDone)+"🎫".repeat(Math.max(0,G.tasksNeed-G.tasksDone))+'</span>'+
+      (G.boostT>0?'<span class="ob-chip cur">💨 加速中！</span>':G.slowT>0?'<span class="ob-chip">🐢 腿软了…</span>':"")+
+      '<span class="ob-tip">影子在后面追，别停！</span>';
+  }else if(L.mode==="boss"){
+    if(G.phase==="clues")
+      html='<span class="ob-goal">🔍 线索 '+G.cluesGot+"/"+G.cluesNeed+'</span><span class="ob-hp">'+"🧩".repeat(G.cluesGot)+"❔".repeat(Math.max(0,G.cluesNeed-G.cluesGot))+
+        '</span><span class="ob-tip">影子开局就定好了，线索不会骗人</span>';
+    else if(G.phase==="arena")
+      html='<span class="ob-goal">⚔️ 去中央竞技场决战！</span><span class="ob-tip">BOSS 就在城堡正中间等你</span>';
+    else
+      html='<span class="ob-goal">👑 BOSS</span><span class="ob-hp">'+"❤️".repeat(Math.max(0,G.bossHp))+"🖤".repeat(Math.max(0,G.bossMax-G.bossHp))+
+        '</span><span class="ob-tip">答对扣血，答错你掉心</span>';
+  }
+  if(force||html!==lastObjective){$("objectiveBar").innerHTML=html;lastObjective=html;}
 }
 function roomAt(x,y){
   for(var i=0;i<G.rooms.length;i++){var r=G.rooms[i];
@@ -2378,18 +2679,28 @@ function roomAt(x,y){
 var lastTaskLabel="";
 function updateTaskBtn(force){
   if(!G)return;
-  var btn=$("taskBtn"),label,dis;
-  if(G.curRoom&&!G.curRoom.done){
-    label=(G.role==="detective"?"⚙ 做机关：":"🌑 潜伏机关：")+G.curRoom.icon+" "+G.curRoom.name+"<small>点这里答题，或再点一次这个房间</small>";dis=false;
+  var btn=$("taskBtn"),label,dis,L=G.level,t=currentTargetRoom();
+  if(L.mode==="race"&&G.finishOpen){
+    label="🚆 冲到右边列车的车门！<small>点列车，蛋蛋就冲过去</small>";dis=true;
+  }else if(L.mode==="boss"&&G.phase==="arena"){
+    label="⚔️ 去中央竞技场<small>点城堡正中间的 BOSS</small>";dis=true;
+  }else if(G.curRoom&&isActionable(G.curRoom)){
+    var act={explore:"⭐ 做小机关：",shop:"🛒 拿货：",stealth:"🔦 恢复灯光：",power:"⚡ 拼词启动：",race:"🎫 过检票口：",boss:"🔍 查线索："}[L.mode];
+    if(G.role==="shadow"&&L.mode==="boss")act="🌑 破坏机关：";
+    label=act+G.curRoom.icon+" "+G.curRoom.name+
+      (L.mode==="shop"?'（找 <b>'+esc(G.shop.items[G.shop.idx].word.en)+'</b>）':"")+
+      "<small>点这里答题，或再点一次这个房间</small>";dis=false;
   }else if(G.curRoom&&G.curRoom.done){
-    label="✓ "+G.curRoom.name+"机关已完成<small>去其他亮「!」的房间</small>";dis=true;
+    label="✓ "+G.curRoom.name+"已经完成了<small>"+(t?"下一个目标："+t.icon+" "+t.name:"去其他亮「!」的地方")+"</small>";dis=true;
+  }else if(t){
+    label="👉 目标："+t.icon+" "+t.name+(L.mode==="shop"?'，找「'+esc(G.shop.items[G.shop.idx].word.en)+'」':"")+
+      "<small>点发光的目标，蛋蛋会自己跑过去</small>";dis=true;
   }else{
-    label="点一个亮「!」的房间<small>蛋蛋会自己跑过去 · 已完成 "+G.tasksDone+"/"+G.tasksNeed+"</small>";dis=true;
+    label="点一个亮「!」的地方<small>蛋蛋会自己跑过去 · 已完成 "+G.tasksDone+"/"+G.tasksNeed+"</small>";dis=true;
   }
   if(force||label!==lastTaskLabel){btn.innerHTML=label;btn.disabled=dis;lastTaskLabel=label;}
 }
-
-/* ---------- 主循环 ---------- */
+/* ---------- 主循环：移动共用，敌人机制每关不同 ---------- */
 function loop(ts){
   if(!G)return;
   var dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
@@ -2397,127 +2708,481 @@ function loop(ts){
   draw();
   rafId=requestAnimationFrame(loop);
 }
+function hunterLabel(){
+  if(G.role==="shadow")return G.level.mode==="boss"?"🚔 巡逻队长":"🚔 巡逻员";
+  return {shop:"🚔 巡逻员",stealth:"👻 影子",boss:"👻 影子化身"}[G.level.mode]||"👻 影子";
+}
 function step(dt){
   G.elapsed+=dt;G.timeLeft-=dt;
-  if(G.player.happyT>0)G.player.happyT-=dt;
+  var L=G.level,p=G.player,h=G.hunter;
+  if(p.happyT>0)p.happyT-=dt;
+  if(G.boostT>0)G.boostT-=dt;
+  if(G.slowT>0)G.slowT-=dt;
   if(G.timeLeft<=0){
-    G.timeLeft=0;updateHUD();
-    if(G.tasksDone>=Math.ceil(G.tasksNeed*2/3)){toast("时间到，紧急开会！");openMeeting();}
-    else settle(false,"时间到了，机关还没做够，影子趁乱溜走了。");
-    return;
+    if(L.mode==="explore"&&!G.extraTimeUsed){
+      G.extraTimeUsed=true;G.timeLeft=150;
+      showBanner("⏰ 老师给你加时啦，慢慢集星星",2800,true);updateHUD();
+    }else{
+      G.timeLeft=0;updateHUD();
+      settle(false,{explore:"放学铃响了，星星还没集齐。明天再来逛校园！",
+        shop:"超市关门了，清单还没找齐。记住货架位置，下次快一点！",
+        stealth:"电影开场了，灯还没全亮，影子在黑暗里溜走了。",
+        power:"全镇停电了……发电机没抢修完，拼词再练练！",
+        race:"列车开走了！就差那么一点，下次答题再快一点。",
+        boss:"城堡大门关上了，影子还藏在里面。线索其实已经够了，下次果断投票！"}[L.mode]);
+      return;
+    }
   }
   var dx=0,dy=0;
   if(keys.left)dx-=1;if(keys.right)dx+=1;if(keys.up)dy-=1;if(keys.down)dy+=1;
-  var p=G.player;p.moving=false;
-  if(dx||dy){G.target=null;var m=Math.hypot(dx,dy);p.x+=dx/m*p.speed*dt;p.y+=dy/m*p.speed*dt;p.moving=true;if(dx)p.dir=dx>0?1:-1;}
+  var speed=p.speed*(G.boostT>0?1.5:G.slowT>0?.62:1);
+  p.moving=false;
+  if(dx||dy){G.target=null;var m=Math.hypot(dx,dy);p.x+=dx/m*speed*dt;p.y+=dy/m*speed*dt;p.moving=true;if(dx)p.dir=dx>0?1:-1;}
   else if(G.target){
     var tx=G.target.x-p.x,ty=G.target.y-p.y,d=Math.hypot(tx,ty);
-    if(d<10)G.target=null;else{p.x+=tx/d*p.speed*dt;p.y+=ty/d*p.speed*dt;p.moving=true;if(Math.abs(tx)>4)p.dir=tx>0?1:-1;}
+    if(d<10)G.target=null;else{p.x+=tx/d*speed*dt;p.y+=ty/d*speed*dt;p.moving=true;if(Math.abs(tx)>4)p.dir=tx>0?1:-1;}
   }
-  if(p.moving)p.walkT+=dt*11;
+  if(p.moving)p.walkT+=dt*(G.boostT>0?16:11);
   p.x=Math.max(22,Math.min(938,p.x));p.y=Math.max(24,Math.min(578,p.y));
   G.curRoom=roomAt(p.x,p.y);
   updateTaskBtn(false);
+  /* 到达型目标：第5关上车 / 第6关进竞技场 */
+  if(L.mode==="race"&&G.finishOpen&&Math.hypot(p.x-862,p.y-492)<74){
+    settle(true,"检票口全过，最后一秒冲上了列车！影子在站台上气得直跺脚。🚆");return;
+  }
+  if(L.mode==="boss"&&G.phase==="arena"&&Math.hypot(p.x-480,p.y-300)<92){
+    startBossFight();return;
+  }
   G.npcs.forEach(function(n){
     var ddx=n.tx-n.x,ddy=n.ty-n.y,d=Math.hypot(ddx,ddy);n.moving=false;
     if(d<6){n.wait-=dt;
-      if(n.wait<=0){var r=pick(G.rooms);n.tx=r.x+44+Math.random()*(r.w-88);n.ty=r.y+78+Math.random()*(r.h-116);n.wait=1+Math.random()*2.5;}
-    }else{n.x+=ddx/d*66*dt;n.y+=ddy/d*66*dt;n.moving=true;if(Math.abs(ddx)>4)n.dir=ddx>0?1:-1;n.walkT+=dt*10;}
+      if(n.wait<=0){
+        var r=n.home||G.rooms[Math.floor(Math.random()*G.rooms.length)];
+        n.tx=r.x+36+Math.random()*Math.max(20,r.w-72);
+        n.ty=r.y+66+Math.random()*Math.max(20,r.h-96);
+        n.wait=1+Math.random()*2.5;
+      }
+    }else{n.x+=ddx/d*62*dt;n.y+=ddy/d*62*dt;n.moving=true;if(Math.abs(ddx)>4)n.dir=ddx>0?1:-1;n.walkT+=dt*10;}
   });
-  var h=G.hunter;
   if(h.invuln>0)h.invuln-=dt;
-  h.timer-=dt;
-  if(h.phase==="wait"&&h.timer<=0){
-    h.phase="hunt";h.timer=26;
-    var corners=[[60,70],[900,70],[60,530],[900,530]];
-    corners.sort(function(a,b){return Math.hypot(b[0]-p.x,b[1]-p.y)-Math.hypot(a[0]-p.x,a[1]-p.y);});
-    h.x=corners[0][0];h.y=corners[0][1];
-    showBanner(G.role==="detective"?"⚠ 影子出没，快跑！":"⚠ 巡逻员来了，快躲！",2600);
-    beep(196,.4,"sawtooth",.08);
-  }else if(h.phase==="hunt"&&h.timer<=0){
-    h.phase="rest";h.timer=12;
-    showBanner(G.role==="detective"?"影子暂时消失了，抓紧做机关":"巡逻员走远了，抓紧行动",2200,true);
-  }else if(h.phase==="rest"&&h.timer<=0){
-    h.phase="wait";h.timer=0.1;
-  }
-  var dist=Math.hypot(h.x-p.x,h.y-p.y);
   G.danger=0;
-  if(h.phase==="hunt"){
-    var hs=(122+G.tasksDone*7+G.elapsed*0.12)*G.level.hunter*G.diff.hunter;
-    if(dist>1){h.x+=(p.x-h.x)/dist*hs*dt;h.y+=(p.y-h.y)/dist*hs*dt;h.walkT+=dt*12;}
-    var danger=Math.max(0,1-dist/420);G.danger=danger;
+  var dist=Math.hypot(h.x-p.x,h.y-p.y);
+  function moveHunterToward(x,y,sp){
+    var dd=Math.hypot(x-h.x,y-h.y);
+    if(dd>1){h.x+=(x-h.x)/dd*sp*dt;h.y+=(y-h.y)/dd*sp*dt;h.walkT+=dt*12;
+      h.angle=Math.atan2(y-h.y,x-h.x);h.dir=(x-h.x)>=0?1:-1;}
+    return dd;
+  }
+  function dangerFx(on,dd){
     var vig=$("vignette");
+    if(!on){vig.style.opacity=0;vig.classList.remove("pulse");return;}
+    var danger=Math.max(0,1-dd/420);G.danger=danger;
     vig.style.opacity=danger>0.05?(0.25+danger*0.75):0;
     vig.classList.toggle("pulse",danger>0.45);
-    if(danger>0.3){
-      G.heartT-=dt;
-      if(G.heartT<=0){sndHeart();G.heartT=1.05-danger*0.55;}
+    if(danger>0.3){G.heartT-=dt;if(G.heartT<=0){sndHeart();G.heartT=1.05-danger*0.55;}}
+  }
+  if(h.phase==="none"){
+    dangerFx(false,0);
+  }else if(h.phase==="patrol"){
+    var patrol=G.map.patrol;
+    if(L.mode==="shop"){
+      /* 巡逻员在通道里走，靠太近才追 */
+      if(dist<158&&h.invuln<=0){
+        moveHunterToward(p.x,p.y,138*G.diff.hunter+18);
+      }else{
+        var wp=patrol[h.wp%patrol.length];
+        if(moveHunterToward(wp[0],wp[1],96*G.diff.hunter+14)<14)h.wp++;
+      }
+      dangerFx(dist<220,dist);
+      if(Math.hypot(h.x-p.x,h.y-p.y)<46&&h.invuln<=0){openCrisis();return;}
+    }else{ /* stealth：视野锥 + 暴露条 */
+      if(G.chaseT>0){
+        G.chaseT-=dt;
+        moveHunterToward(p.x,p.y,178*G.diff.hunter+16);
+        dangerFx(true,dist);
+        if(G.chaseT<=0){G.exposure=0;showBanner("影子跟丢了，回到巡逻路线",2000,true);}
+        if(Math.hypot(h.x-p.x,h.y-p.y)<46&&h.invuln<=0){openCrisis();return;}
+      }else{
+        var wp2=patrol[h.wp%patrol.length];
+        if(moveHunterToward(wp2[0],wp2[1],104*G.diff.hunter+14)<16)h.wp++;
+        var angTo=Math.atan2(p.y-h.y,p.x-h.x);
+        var diffAng=Math.abs(((angTo-h.angle+Math.PI*3)%(Math.PI*2))-Math.PI);
+        var seen=dist<272&&diffAng<0.58&&h.invuln<=0;
+        if(seen){
+          G.exposure=Math.min(1,G.exposure+dt*(dist<130?1.5:0.85));
+          if(G.exposure>=1){
+            G.chaseT=7;showBanner("👁️ 被影子发现了，快跑！",2400);beep(196,.4,"sawtooth",.09);
+          }
+        }else G.exposure=Math.max(0,G.exposure-dt*0.7);
+        dangerFx(G.exposure>0.15,dist);
+        if(dist<40&&h.invuln<=0){openCrisis();return;}
+      }
     }
-    if(dist<46&&h.invuln<=0){openCrisis();return;}
-  }else{
-    $("vignette").style.opacity=0;$("vignette").classList.remove("pulse");
+  }else if(L.mode==="race"){
+    if(h.phase==="wait"){
+      h.timer-=dt;dangerFx(false,0);
+      if(h.timer<=0){h.phase="hunt";showBanner("⚠ 影子追上来了，全程别停！",2400);beep(196,.4,"sawtooth",.08);}
+    }else{
+      moveHunterToward(p.x,p.y,(172+G.tasksDone*5)*G.diff.hunter+14);
+      dangerFx(true,Math.hypot(h.x-p.x,h.y-p.y));
+      if(Math.hypot(h.x-p.x,h.y-p.y)<46&&h.invuln<=0){openCrisis();return;}
+    }
+  }else{ /* power / boss 线索阶段：一波波出没 */
+    h.timer-=dt;
+    if(h.phase==="wait"&&h.timer<=0){
+      h.phase="hunt";h.timer=L.mode==="boss"?24:26;
+      var corners=[[60,70],[900,70],[60,530],[900,530]];
+      corners.sort(function(a,b){return Math.hypot(b[0]-p.x,b[1]-p.y)-Math.hypot(a[0]-p.x,a[1]-p.y);});
+      h.x=corners[0][0];h.y=corners[0][1];
+      showBanner(L.mode==="boss"&&G.role!=="shadow"?"⚠ 影子化身来了！留意：哪个队友不见了？":"⚠ "+hunterLabel().slice(2)+"出没，快跑！",2800);
+      beep(196,.4,"sawtooth",.08);
+    }else if(h.phase==="hunt"&&h.timer<=0){
+      h.phase="rest";h.timer=12;
+      showBanner("暂时安全，抓紧行动",2000,true);
+    }else if(h.phase==="rest"&&h.timer<=0){h.phase="wait";h.timer=0.1;}
+    if(h.phase==="hunt"){
+      var hs=(118+G.tasksDone*7+G.elapsed*0.1)*L.hunter*G.diff.hunter;
+      moveHunterToward(p.x,p.y,hs);
+      dangerFx(true,Math.hypot(h.x-p.x,h.y-p.y));
+      if(Math.hypot(h.x-p.x,h.y-p.y)<46&&h.invuln<=0){openCrisis();return;}
+    }else dangerFx(false,0);
   }
   updateHUD();
 }
-
-/* ---------- 画地图：主题房间 + 道具 ---------- */
+/* ---------- 画地图：每关自己的地面、装饰和道具 ---------- */
 function roundRect(ctx,x,y,w,h,r){
   ctx.beginPath();
   ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
 function rr(ctx,x,y,w,h,r,fill){ctx.fillStyle=fill;roundRect(ctx,x,y,w,h,r);ctx.fill();}
+function drawGround(ctx,t){
+  var decor=G.map.decor;
+  ctx.textAlign="center";
+  if(decor==="campus"){
+    var g=ctx.createLinearGradient(0,0,0,600);g.addColorStop(0,"#a8ecff");g.addColorStop(.18,"#9fe8b0");g.addColorStop(1,"#74d692");
+    ctx.fillStyle=g;ctx.fillRect(0,0,960,600);
+    /* 十字小路 + 中央广场 */
+    ctx.fillStyle="#ffe3b3";ctx.fillRect(0,262,960,76);ctx.fillRect(428,0,104,600);
+    ctx.fillStyle="#ffd9a0";ctx.beginPath();ctx.ellipse(480,300,128,86,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(480,300,128,86,0,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.75)";
+    for(var i=0;i<16;i++){ctx.beginPath();ctx.arc(30+i*60,300,5,0,Math.PI*2);ctx.fill();}
+    /* 旗杆和花坛 */
+    ctx.strokeStyle="#8c9bb8";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(480,322);ctx.lineTo(480,208);ctx.stroke();
+    ctx.fillStyle="#e91e3c";ctx.beginPath();ctx.moveTo(480,210);
+    ctx.quadraticCurveTo(516,202+Math.sin(t*3)*4,548,214+Math.sin(t*3+1)*5);
+    ctx.quadraticCurveTo(516,228,480,236);ctx.closePath();ctx.fill();
+    ctx.font="24px sans-serif";
+    [[392,238],[568,238],[392,368],[568,368]].forEach(function(c){ctx.fillText("🌷",c[0],c[1]);ctx.fillText("🌼",c[0]+26,c[1]+6);});
+    ctx.font="42px sans-serif";
+    [[306,70],[656,64],[300,552],[662,556],[330,300],[634,300]].forEach(function(c,i){
+      ctx.fillText(i%2?"🌳":"🌲",c[0],c[1]+Math.sin(t*1.6+i)*2);});
+    ctx.font="26px sans-serif";ctx.fillText("☀️",70,52);
+    ctx.font="20px sans-serif";ctx.fillText("☁️",150+Math.sin(t*.3)*16,44);ctx.fillText("☁️",820+Math.sin(t*.24)*14,40);
+    ctx.fillStyle="#0a7ec8";ctx.font="900 22px sans-serif";ctx.fillText("🏫 阳 光 校 园",480,352);
+  }else if(decor==="market"){
+    ctx.fillStyle="#fff1d6";ctx.fillRect(0,0,960,600);
+    ctx.fillStyle="#ffe4ba";
+    for(var cx=0;cx<16;cx++)for(var cy=0;cy<10;cy++)if((cx+cy)%2===0)ctx.fillRect(cx*60,cy*60,60,60);
+    /* 通道导引线 */
+    ctx.strokeStyle="rgba(240,122,0,.55)";ctx.lineWidth=5;ctx.setLineDash([14,12]);
+    [163,313,463,613,763].forEach(function(x){ctx.beginPath();ctx.moveTo(x,100);ctx.lineTo(x,466);ctx.stroke();});
+    ctx.setLineDash([]);
+    /* 收银台一排 */
+    for(var s=0;s<4;s++){var x0=70+s*220;
+      rr(ctx,x0,498,150,58,14,"#ff9d0a");rr(ctx,x0+8,488,134,26,10,"#37265e");
+      ctx.fillStyle="#2ee6a8";ctx.font="900 16px sans-serif";ctx.fillText("收银台 "+(s+1),x0+75,506);
+      ctx.font="26px sans-serif";ctx.fillText("🛒",x0+30,544);ctx.fillText("🧾",x0+118,544);}
+    ctx.fillStyle="#c77400";ctx.font="900 21px sans-serif";ctx.fillText("🛒 入 口 · 推 上 购 物 车",480,590);
+    ctx.font="24px sans-serif";
+    [[470,62],[20,480],[942,480]].forEach(function(c){ctx.fillText("🎈",c[0],c[1]+Math.sin(t*2+c[0])*3);});
+  }else if(decor==="cinema"){
+    ctx.fillStyle="#1d0f42";ctx.fillRect(0,0,960,600);
+    /* 红地毯 + 金色星点 */
+    ctx.fillStyle="#57122e";ctx.fillRect(428,170,104,430);ctx.fillRect(0,398,960,40);
+    ctx.strokeStyle="#ffb020";ctx.lineWidth=4;
+    ctx.strokeRect(428,170,104,430);
+    ctx.fillStyle="rgba(255,210,90,.8)";
+    for(var i2=0;i2<70;i2++){var sx=(i2*137)%960,sy=(i2*89)%600;
+      ctx.beginPath();ctx.arc(sx,sy,2.2,0,Math.PI*2);ctx.fill();}
+    ctx.font="22px sans-serif";
+    for(var s2=0;s2<6;s2++)ctx.fillText("⭐",80+s2*160,424);
+    /* 墙上壁灯（随灯光恢复变亮） */
+    for(var w=0;w<6;w++){
+      var lit=w<G.tasksDone;
+      if(lit){var rg=ctx.createRadialGradient(60+w*168,196,4,60+w*168,196,66);
+        rg.addColorStop(0,"rgba(255,220,120,.75)");rg.addColorStop(1,"rgba(255,220,120,0)");
+        ctx.fillStyle=rg;ctx.beginPath();ctx.arc(60+w*168,196,66,0,Math.PI*2);ctx.fill();}
+      ctx.font="24px sans-serif";ctx.fillText(lit?"💡":"🕯️",60+w*168,204);
+    }
+    ctx.fillStyle="#ffd3e8";ctx.font="900 20px sans-serif";ctx.fillText("🎬 星 光 影 院 · 停 电 中",480,196);
+  }else if(decor==="power"){
+    ctx.fillStyle="#26303d";ctx.fillRect(0,0,960,600);
+    ctx.strokeStyle="rgba(160,190,220,.16)";ctx.lineWidth=2;
+    for(var gx=0;gx<=960;gx+=60){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,600);ctx.stroke();}
+    for(var gy=0;gy<=600;gy+=60){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(960,gy);ctx.stroke();}
+    /* 黄黑警戒带 */
+    for(var b=0;b<24;b++){ctx.fillStyle=b%2?"#ffb020":"#1a212b";
+      ctx.save();ctx.translate(b*42,398);ctx.transform(1,0,-.6,1,0,0);ctx.fillRect(0,0,42,14);ctx.restore();}
+    /* 中央涡轮：转速随已启动机器变快 */
+    var spin=t*(0.4+G.tasksDone*1.1);
+    ctx.save();ctx.translate(480,300);
+    ctx.fillStyle="#37505c";ctx.beginPath();ctx.arc(0,0,96,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=G.tasksDone?"#2ee6ff":"#5c6e7e";ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,0,96,0,Math.PI*2);ctx.stroke();
+    ctx.rotate(spin);
+    for(var bl=0;bl<6;bl++){ctx.rotate(Math.PI/3);
+      rr(ctx,14,-13,72,26,13,G.tasksDone?"#7ec8ff":"#5c6e7e");}
+    ctx.restore();
+    ctx.fillStyle="#ffb020";ctx.beginPath();ctx.arc(480,300,30,0,Math.PI*2);ctx.fill();
+    ctx.font="34px sans-serif";ctx.fillText("⚡",480,312);
+    /* 电缆：亮起的机器往涡轮送电 */
+    G.rooms.forEach(function(r){
+      if(!r.done)return;
+      ctx.strokeStyle="rgba(46,230,255,"+(0.55+Math.sin(t*6+r.x)*0.3)+")";ctx.lineWidth=5;
+      ctx.beginPath();ctx.moveTo(r.x+r.w/2,r.y+r.h/2);ctx.lineTo(480,300);ctx.stroke();
+    });
+    ctx.fillStyle="#a9defa";ctx.font="900 20px sans-serif";
+    ctx.fillText("⚡ 闪 电 发 电 站 · 已 恢 复 "+G.tasksDone+"/"+G.tasksNeed,480,436);
+  }else if(decor==="station"){
+    var sg=ctx.createLinearGradient(0,0,0,600);sg.addColorStop(0,"#7ec8ff");sg.addColorStop(.3,"#c9d8f2");sg.addColorStop(.31,"#aebdd6");sg.addColorStop(1,"#8c9bb8");
+    ctx.fillStyle=sg;ctx.fillRect(0,0,960,600);
+    ctx.font="26px sans-serif";ctx.fillText("☁️",140+Math.sin(t*.3)*18,42);ctx.fillText("☁️",700+Math.sin(t*.22)*14,36);
+    /* 站房长廊 */
+    rr(ctx,24,10,560,40,12,"#241058");
+    ctx.fillStyle="#ffe94d";ctx.font="900 22px sans-serif";ctx.textAlign="left";
+    ctx.fillText("🚉 单词车站  WORD STATION",44,38);ctx.textAlign="center";
+    /* 发车倒计时牌 */
+    rr(ctx,640,8,290,46,12,"#1a102e");
+    ctx.fillStyle=G.timeLeft<45?"#ff5a5a":"#2ee6a8";ctx.font="900 24px sans-serif";
+    ctx.fillText("🚆 发车 "+fmtTime(G.timeLeft),785,40);
+    /* 站台地砖 + 黄线 */
+    ctx.fillStyle="rgba(255,255,255,.22)";
+    for(var px=0;px<16;px++)for(var py=0;py<4;py++)if((px+py)%2===0)ctx.fillRect(px*60,60+py*100,60,100);
+    ctx.fillStyle="#ffb020";ctx.fillRect(0,452,960,9);
+    /* 路线虚线：按检票口顺序连起来 */
+    ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=6;ctx.setLineDash([4,16]);ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(52,318);
+    G.rooms.forEach(function(r){ctx.lineTo(r.x+r.w/2,r.y+r.h/2+16);});
+    ctx.lineTo(862,492);ctx.stroke();ctx.setLineDash([]);
+    /* 铁轨 */
+    ctx.fillStyle="#5c4a3a";ctx.fillRect(0,486,960,114);
+    ctx.fillStyle="#3d2f24";
+    for(var sl=0;sl<24;sl++)ctx.fillRect(sl*42+6,496,20,84);
+    ctx.fillStyle="#c9d4e6";ctx.fillRect(0,512,960,7);ctx.fillRect(0,556,960,7);
+    /* 列车（终点在右边车门） */
+    var trainX=G.finishOpen?700:724;
+    ctx.save();ctx.shadowColor="rgba(0,0,0,.4)";ctx.shadowBlur=14;ctx.shadowOffsetY=6;
+    rr(ctx,trainX,438,252,112,26,"#2470ff");ctx.restore();
+    rr(ctx,trainX,438,252,34,16,"#2ee6ff");
+    ctx.fillStyle="#fff";ctx.font="900 19px sans-serif";ctx.textAlign="left";
+    ctx.fillText("单词号 WORD EXPRESS",trainX+16,462);ctx.textAlign="center";
+    for(var wn=0;wn<3;wn++)rr(ctx,trainX+16+wn*52,482,42,34,8,"#dff4ff");
+    /* 车门：没检完是红的，开了发绿光 */
+    var doorX=trainX+182;
+    if(G.finishOpen){
+      var dg=ctx.createRadialGradient(doorX+28,500,6,doorX+28,500,86);
+      dg.addColorStop(0,"rgba(46,230,168,"+(0.75+Math.sin(t*5)*0.2)+")");dg.addColorStop(1,"rgba(46,230,168,0)");
+      ctx.fillStyle=dg;ctx.beginPath();ctx.arc(doorX+28,500,86,0,Math.PI*2);ctx.fill();
+    }
+    rr(ctx,doorX,476,56,74,10,G.finishOpen?"#0aa86e":"#8c1d3d");
+    ctx.strokeStyle="#fff";ctx.lineWidth=3;roundRect(ctx,doorX,476,56,74,10);ctx.stroke();
+    ctx.font="26px sans-serif";ctx.fillText(G.finishOpen?"🚪":"🔒",doorX+28,512);
+    ctx.fillStyle="#26303d";
+    [40,96,180,226].forEach(function(wx){ctx.beginPath();ctx.arc(trainX+wx,562,15,0,Math.PI*2);ctx.fill();});
+    if(G.finishOpen){ctx.font="30px sans-serif";ctx.fillText("👉",doorX-26+Math.sin(t*5)*6,470);}
+    ctx.font="24px sans-serif";ctx.fillText("🧳",70,470);ctx.fillText("🪑",330,470);ctx.fillText("🪑",560,470);
+  }else if(decor==="castle"){
+    ctx.fillStyle="#241540";ctx.fillRect(0,0,960,600);
+    ctx.strokeStyle="rgba(180,150,255,.13)";ctx.lineWidth=2;
+    for(var by=0;by<600;by+=38){ctx.beginPath();ctx.moveTo(0,by);ctx.lineTo(960,by);ctx.stroke();
+      for(var bx=(by/38%2)*46;bx<960;bx+=92){ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx,by+38);ctx.stroke();}}
+    /* 紫红长毯通向中央竞技场 */
+    ctx.fillStyle="#57122e";ctx.fillRect(436,156,88,444);ctx.fillRect(0,262,960,76);
+    ctx.strokeStyle="#ffb020";ctx.lineWidth=3;ctx.strokeRect(436,156,88,444);
+    /* 中央竞技场 */
+    ctx.save();ctx.translate(480,300);
+    ctx.fillStyle="#37265e";ctx.beginPath();ctx.arc(0,0,118,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=G.phase==="clues"?"rgba(196,168,255,.55)":"#ffe94d";ctx.lineWidth=6;
+    ctx.setLineDash([16,10]);ctx.lineDashOffset=-t*22;
+    ctx.beginPath();ctx.arc(0,0,118,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle="rgba(255,79,163,.7)";ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(0,0,88,0,Math.PI*2);ctx.stroke();
+    ctx.font="20px sans-serif";
+    for(var rn=0;rn<8;rn++){var a=rn*Math.PI/4+t*.15;
+      ctx.fillText("✦",Math.cos(a)*103,Math.sin(a)*103+7);}
+    ctx.restore();
+    ctx.fillStyle="#e3d6ff";ctx.font="900 19px sans-serif";
+    ctx.fillText(G.phase==="clues"?"⚔️ 竞 技 场（揪出影子后开启）":"⚔️ 决 战 竞 技 场",480,446);
+    /* 火把 */
+    [[330,190],[630,190],[330,420],[630,420],[480,176]].forEach(function(c,i){
+      var fg=ctx.createRadialGradient(c[0],c[1],3,c[0],c[1],58);
+      fg.addColorStop(0,"rgba(255,180,80,.65)");fg.addColorStop(1,"rgba(255,180,80,0)");
+      ctx.fillStyle=fg;ctx.beginPath();ctx.arc(c[0],c[1],58,0,Math.PI*2);ctx.fill();
+      ctx.font="28px sans-serif";ctx.fillText("🔥",c[0],c[1]+Math.sin(t*7+i)*2.5);
+    });
+    ctx.font="24px sans-serif";ctx.fillText("🌕",902,46);ctx.fillText("🦇",120+Math.sin(t*.7)*40,60+Math.sin(t*2.2)*8);
+  }
+  ctx.textAlign="left";
+}
 function drawProps(ctx,r,t){
   var x=r.x,y=r.y,w=r.w,h=r.h;
   ctx.save();roundRect(ctx,x+3,y+40,w-6,h-43,10);ctx.clip();
-  if(r.theme==="hospital"){
-    rr(ctx,x+16,y+64,64,86,8,"#ffffff");rr(ctx,x+38,y+76,20,44,4,"#ff4757");rr(ctx,x+26,y+88,44,20,4,"#ff4757");
-    rr(ctx,x+104,y+118,88,34,10,"#ffffff");rr(ctx,x+104,y+104,34,26,8,"#dff4ff");rr(ctx,x+112,y+140,10,18,3,"#7fb8cc");rr(ctx,x+172,y+140,10,18,3,"#7fb8cc");
-    ctx.font="26px sans-serif";ctx.textAlign="left";ctx.fillText("💊",x+150,y+92);ctx.fillText("🩺",x+108,y+92);
-  }else if(r.theme==="market"){
-    for(var s=0;s<2;s++){var sy=y+66+s*58;rr(ctx,x+14,sy,w-28,10,4,"#b3541e");
-      var goods=["🍎","🍌","🥛","🍞","🧀","🍇","🥤","🍪"];
-      ctx.font="25px sans-serif";for(var i=0;i<5;i++)ctx.fillText(goods[(i+s*3)%8],x+22+i*38,sy-4);}
-    ctx.font="30px sans-serif";ctx.fillText("🛒",x+w-52,y+h-16);
-  }else if(r.theme==="cinema"){
-    rr(ctx,x+22,y+52,w-44,74,10,"#eaf6ff");rr(ctx,x+30,y+60,w-60,58,8,"#7ec8ff");
-    ctx.fillStyle="#123a7e";ctx.font="900 21px sans-serif";ctx.textAlign="center";ctx.fillText("🎬 MOVIE",x+w/2,y+97);
-    for(var row=0;row<2;row++)for(var i2=0;i2<5;i2++)
-      rr(ctx,x+26+i2*36,y+140+row*34,28,26,8,row?"#d81b72":"#ff4fa3");
+  ctx.textAlign="left";
+  if(r.theme==="classroom"){
+    rr(ctx,x+22,y+52,w-44,66,8,"#1e6e5c");ctx.strokeStyle="#b3541e";ctx.lineWidth=5;roundRect(ctx,x+22,y+52,w-44,66,8);ctx.stroke();
+    ctx.fillStyle="#fff";ctx.font="900 21px sans-serif";ctx.textAlign="center";
+    ctx.fillText("Hello!  A B C",x+w/2,y+82);ctx.font="700 15px sans-serif";ctx.fillText("Good morning, class!",x+w/2,y+106);
     ctx.textAlign="left";
-  }else if(r.theme==="power"){
-    rr(ctx,x+18,y+60,58,96,10,"#37505c");rr(ctx,x+26,y+70,42,30,6,"#ffe94d");
-    ctx.fillStyle="#8c5a00";ctx.font="900 24px sans-serif";ctx.textAlign="center";ctx.fillText("⚡",x+47,y+94);ctx.textAlign="left";
-    [0,1,2].forEach(function(i){ctx.fillStyle=["#ff4757","#2ee6a8","#ffb020"][i];
-      ctx.beginPath();ctx.arc(x+34+i*14,y+122,5+Math.sin(t*4+i)*1.2,0,Math.PI*2);ctx.fill();});
-    ctx.font="34px sans-serif";ctx.fillText("🔌",x+104,y+104);ctx.fillText("💡",x+150,y+104);
-    ctx.strokeStyle="#ffb020";ctx.lineWidth=4;ctx.beginPath();
-    ctx.moveTo(x+92,y+150);ctx.lineTo(x+132,y+132);ctx.lineTo(x+122,y+156);ctx.lineTo(x+164,y+140);ctx.stroke();
-  }else if(r.theme==="library"){
-    for(var sh=0;sh<2;sh++){var bx=x+16+sh*96;rr(ctx,bx,y+56,84,104,6,"#8c5a2e");
+    for(var d=0;d<4;d++){var dx=x+26+(d%2)*118,dy=y+132+Math.floor(d/2)*34;
+      rr(ctx,dx,dy,92,20,6,"#d99a55");ctx.font="18px sans-serif";ctx.fillText(["📖","✏️","🎒","📐"][d],dx+34,dy+17);}
+  }else if(r.theme==="lab"){
+    rr(ctx,x+18,y+96,w-36,16,6,"#7fb8cc");
+    ctx.font="34px sans-serif";
+    ["🧪","🔬","⚗️","🧫"].forEach(function(e,i){ctx.fillText(e,x+34+i*58,y+94);});
+    ctx.font="20px sans-serif";
+    for(var bb=0;bb<5;bb++)ctx.fillText("🫧",x+50+bb*40,y+66-Math.abs(Math.sin(t*2+bb))*12);
+  }else if(r.theme==="library"||r.theme==="darklib"){
+    for(var sh=0;sh<3;sh++){var bx=x+14+sh*((w-28)/3),bw=(w-28)/3-8;
+      rr(ctx,bx,y+52,bw,h-72,6,r.theme==="darklib"?"#2e1c42":"#8c5a2e");
       var cols=["#ff4757","#2470ff","#2ee6a8","#ffb020","#9b5cff","#ff4fa3"];
-      for(var lv=0;lv<3;lv++)for(var bk=0;bk<5;bk++)
-        rr(ctx,bx+8+bk*15,y+64+lv*34,11,26,2,cols[(bk+lv+sh)%6]);}
-    ctx.font="26px sans-serif";ctx.fillText("📖",x+w-46,y+h-14);
+      for(var lv=0;lv<3;lv++)for(var bk=0;bk<4;bk++)
+        rr(ctx,bx+7+bk*((bw-14)/4),y+60+lv*((h-86)/3),(bw-14)/4-3,(h-86)/3-6,2,cols[(bk+lv+sh)%6]);}
   }else if(r.theme==="food"){
-    [[52,104],[148,104],[100,162]].forEach(function(c){
-      ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(x+c[0],y+c[1],36,20,0,0,Math.PI*2);ctx.fill();
+    [[62,104],[178,104],[120,156]].forEach(function(c){
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(x+c[0],y+c[1],42,22,0,0,Math.PI*2);ctx.fill();
       ctx.strokeStyle="#ffb8d1";ctx.lineWidth=3;ctx.stroke();});
-    ctx.font="27px sans-serif";ctx.fillText("🍜",x+38,y+112);ctx.fillText("🍔",x+134,y+112);ctx.fillText("🍰",x+86,y+170);
-  }else if(r.theme==="police"){
-    for(var mon=0;mon<3;mon++){var mx=x+16+mon*64;rr(ctx,mx,y+58,56,44,6,"#10203c");
-      rr(ctx,mx+5,y+63,46,30,4,mon===1?"#2ee6ff":"#3d7bff");
-      ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(mx+18+(mon*9)%22,y+78,5,0,Math.PI*2);ctx.fill();
-      rr(ctx,mx+22,y+102,12,10,2,"#37505c");}
-    ctx.font="30px sans-serif";ctx.fillText("🚔",x+24,y+h-18);ctx.fillText("⭐",x+w-48,y+h-18);
-    ctx.fillStyle=Math.sin(t*6)>0?"#ff4757":"#2470ff";ctx.beginPath();ctx.arc(x+w/2,y+132,9,0,Math.PI*2);ctx.fill();
-  }else if(r.theme==="station"){
-    rr(ctx,x+18,y+56,120,40,8,"#241058");ctx.fillStyle="#ffe94d";ctx.font="900 19px sans-serif";ctx.textAlign="center";
-    ctx.fillText("🚉 STATION",x+78,y+82);ctx.textAlign="left";
-    rr(ctx,x+16,y+128,w-32,42,14,"#ff8a3c");rr(ctx,x+16,y+128,w-32,16,8,"#ffb020");
-    for(var wn=0;wn<4;wn++)rr(ctx,x+30+wn*44,y+136,32,20,5,"#dff4ff");
-    ctx.fillStyle="#37505c";[44,84,140,180].forEach(function(wx){ctx.beginPath();ctx.arc(x+wx,y+176,10,0,Math.PI*2);ctx.fill();});
-    ctx.strokeStyle="#8c7bb8";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+8,y+192);ctx.lineTo(x+w-8,y+192);ctx.stroke();
+    ctx.font="30px sans-serif";ctx.fillText("🍜",x+47,y+113);ctx.fillText("🍔",x+163,y+113);ctx.fillText("🍰",x+105,y+165);
+  }else if(r.theme==="playground"){
+    ctx.strokeStyle="#e07b5a";ctx.lineWidth=17;
+    ctx.beginPath();ctx.ellipse(x+w/2,y+h/2+16,w/2-26,h/2-34,0,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.setLineDash([10,10]);
+    ctx.beginPath();ctx.ellipse(x+w/2,y+h/2+16,w/2-26,h/2-34,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    ctx.font="30px sans-serif";ctx.fillText("⚽",x+w/2-52+Math.sin(t*1.4)*20,y+h/2+26);
+    ctx.fillText("🏀",x+w/2+30,y+h/2+10-Math.abs(Math.sin(t*3))*14);
+  }else if(r.theme==="music"){
+    rr(ctx,x+24,y+66,128,74,10,"#37265e");
+    for(var kk=0;kk<8;kk++)rr(ctx,x+32+kk*15,y+102,12,34,3,"#fff");
+    ctx.font="38px sans-serif";ctx.fillText("🎸",x+176,y+104);ctx.fillText("🥁",x+170,y+164);
+    ctx.font="22px sans-serif";
+    for(var nn=0;nn<4;nn++)ctx.fillText("🎵",x+40+nn*52,y+66-Math.abs(Math.sin(t*2.4+nn))*10);
+  }else if(r.theme==="shelf"){
+    for(var lv2=0;lv2<6;lv2++){var sy=y+86+lv2*44;
+      rr(ctx,x+8,sy,w-16,8,4,"#b3541e");
+      ctx.font="27px sans-serif";
+      ctx.fillText(r.goods[lv2%r.goods.length],x+16,sy-5);
+      ctx.fillText(r.goods[(lv2+2)%r.goods.length],x+w/2-6,sy-5);
+      if(w>120)ctx.fillText(r.goods[(lv2+4)%r.goods.length],x+w-40,sy-5);}
+  }else if(r.theme==="shelfH"){
+    rr(ctx,x+10,y+h-12,w-20,7,4,"#b3541e");
+    ctx.font="26px sans-serif";
+    r.goods.forEach(function(e,i){ctx.fillText(e,x+176+i*36,y+h-16);});
+  }else if(r.theme==="screen"){
+    var on=G.tasksDone>=G.tasksNeed||r.done;
+    rr(ctx,x+26,y+48,w-52,88,10,"#12082e");
+    rr(ctx,x+34,y+56,w-68,72,8,on?"#7ec8ff":"#2c2c44");
+    ctx.textAlign="center";
+    if(on){ctx.fillStyle="#123a7e";ctx.font="900 30px sans-serif";ctx.fillText("🎬 THE END · 通关啦",x+w/2,y+102);}
+    else{
+      ctx.fillStyle="rgba(255,255,255,.5)";ctx.font="900 19px sans-serif";
+      ctx.fillText(Math.sin(t*7)>0?"— 没 有 信 号 —":"— NO SIGNAL —",x+w/2,y+100);
+      ctx.fillStyle="rgba(255,255,255,.35)";
+      for(var nz=0;nz<26;nz++)ctx.fillRect(x+44+((nz*173+Math.floor(t*9)*37)%(w-90)),y+62+((nz*61)%60),4,3);
+    }
+    ctx.textAlign="left";
+    ctx.font="24px sans-serif";ctx.fillText("🎭",x+34,y+h-10);ctx.fillText("🎭",x+w-62,y+h-10);
+  }else if(r.theme==="seats"){
+    for(var row=0;row<3;row++)for(var st=0;st<6;st++){
+      var sx2=x+16+st*40,sy2=y+58+row*40;
+      rr(ctx,sx2,sy2,32,30,9,row===1?"#d81b72":"#a3125e");
+      rr(ctx,sx2+4,sy2+3,24,10,5,"rgba(255,255,255,.35)");}
+    ctx.font="20px sans-serif";ctx.fillText("🍿",x+60,y+84);ctx.fillText("🥤",x+w-70,y+124);
+  }else if(r.theme==="ticket"){
+    rr(ctx,x+20,y+62,120,64,10,"#37265e");rr(ctx,x+28,y+70,104,34,6,r.done?"#2ee6a8":"#4a5878");
+    ctx.fillStyle="#122";ctx.font="900 15px sans-serif";ctx.textAlign="center";
+    ctx.fillText(r.done?"OPEN ✓":"TICKETS",x+80,y+92);ctx.textAlign="left";
+    ctx.font="36px sans-serif";ctx.fillText("🎟️",x+168,y+104);ctx.fillText("🪙",x+206,y+104);
+  }else if(r.theme==="popcorn"){
+    rr(ctx,x+18,y+88,w-36,14,6,"#ffb020");
+    ctx.font="36px sans-serif";
+    ["🍿","🥤","🍿","🧃","🍿"].forEach(function(e,i){ctx.fillText(e,x+30+i*46,y+86);});
+  }else if(r.theme==="projector"){
+    ctx.font="52px sans-serif";ctx.fillText("📽️",x+36,y+116);
+    if(r.done){
+      ctx.fillStyle="rgba(255,240,170,.5)";
+      ctx.beginPath();ctx.moveTo(x+96,y+84);ctx.lineTo(x+w-10,y+52);ctx.lineTo(x+w-10,y+128);ctx.closePath();ctx.fill();
+    }
+    ctx.font="26px sans-serif";ctx.fillText("🎞️",x+176,y+66);ctx.fillText("🎞️",x+206,y+116);
+  }else if(r.theme==="generator"){
+    var lit=r.done;
+    rr(ctx,x+24,y+58,116,86,14,lit?"#37505c":"#2a333f");
+    ctx.save();ctx.translate(x+82,y+101);ctx.rotate(lit?t*4:0.4);
+    for(var gb=0;gb<4;gb++){ctx.rotate(Math.PI/2);rr(ctx,8,-9,34,18,9,lit?"#2ee6ff":"#4a5878");}
+    ctx.restore();
+    ctx.fillStyle=lit?"#ffe94d":"#5c6e7e";ctx.beginPath();ctx.arc(x+82,y+101,15,0,Math.PI*2);ctx.fill();
+    ctx.font="20px sans-serif";ctx.textAlign="center";ctx.fillText("⚡",x+82,y+108);ctx.textAlign="left";
+    rr(ctx,x+160,y+58,w-184,44,8,"#1a212b");
+    ctx.fillStyle=lit?"#2ee6a8":"#ff5a5a";ctx.font="900 17px sans-serif";ctx.textAlign="center";
+    ctx.fillText(lit?"ON ✓ 发电中":"OFF 没电",x+160+(w-184)/2,y+86);ctx.textAlign="left";
+    [0,1,2].forEach(function(i){ctx.fillStyle=lit?["#2ee6a8","#ffe94d","#2ee6ff"][i]:"#4a5878";
+      ctx.beginPath();ctx.arc(x+178+i*26,y+128,7+(lit?Math.sin(t*5+i)*1.6:0),0,Math.PI*2);ctx.fill();});
+    ctx.font="30px sans-serif";ctx.fillText(lit?"💡":"🔌",x+w-56,y+h-14);
+  }else if(r.theme==="control"){
+    for(var mon=0;mon<3;mon++){var mx=x+16+mon*((w-32)/3),mw=(w-32)/3-8;
+      rr(ctx,mx,y+54,mw,50,7,"#10203c");
+      rr(ctx,mx+5,y+59,mw-10,34,5,r.done?(mon===1?"#2ee6a8":"#2ee6ff"):"#33404f");
+      if(r.done){ctx.strokeStyle="#0a3a2e";ctx.lineWidth=3;ctx.beginPath();
+        for(var pp=0;pp<=6;pp++){var px2=mx+8+pp*(mw-16)/6,py2=y+76+Math.sin(t*4+pp*1.4+mon)*9;
+          pp?ctx.lineTo(px2,py2):ctx.moveTo(px2,py2);}ctx.stroke();}
+      rr(ctx,mx+mw/2-7,y+104,14,10,2,"#37505c");}
+    ctx.font="24px sans-serif";ctx.fillText("🎛️",x+w-48,y+h-12);
+  }else if(r.theme==="battery"){
+    for(var bt=0;bt<4;bt++){var bx2=x+20+(bt%2)*96,by2=y+58+Math.floor(bt/2)*48;
+      rr(ctx,bx2,by2,76,36,9,"#1a212b");rr(ctx,bx2+76,by2+10,7,16,3,"#5c6e7e");
+      var fill=r.done?1:(0.14+bt*0.05);
+      rr(ctx,bx2+5,by2+5,(66)*fill,26,6,r.done?"#2ee6a8":"#ff5a5a");}
+  }else if(r.theme==="gate"){
+    /* 检票闸机：两根柱子 + 挡板，过了变绿打开 */
+    var open=r.done,cur=currentTargetRoom()===r;
+    rr(ctx,x+10,y+58,26,92,10,"#37505c");rr(ctx,x+w-36,y+58,26,92,10,"#37505c");
+    rr(ctx,x+10,y+50,26,18,8,open?"#2ee6a8":cur?"#ffe94d":"#ff5a5a");
+    rr(ctx,x+w-36,y+50,26,18,8,open?"#2ee6a8":cur?"#ffe94d":"#ff5a5a");
+    if(!open){
+      ctx.fillStyle=cur?"rgba(255,210,60,.92)":"rgba(140,155,184,.85)";
+      ctx.beginPath();ctx.moveTo(x+36,y+76);ctx.lineTo(x+w/2-3,y+92);ctx.lineTo(x+w/2-3,y+140);ctx.lineTo(x+36,y+128);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(x+w-36,y+76);ctx.lineTo(x+w/2+3,y+92);ctx.lineTo(x+w/2+3,y+140);ctx.lineTo(x+w-36,y+128);ctx.closePath();ctx.fill();
+    }
+    ctx.textAlign="center";
+    ctx.fillStyle=open?"#07876a":cur?"#c77400":"#7a8aa8";ctx.font="900 34px sans-serif";
+    ctx.fillText(open?"✓":String(r.gate),x+w/2,y+h-8);
+    ctx.textAlign="left";
+  }else if(r.theme==="tower"){
+    ctx.font="52px sans-serif";ctx.fillText("🔭",x+30,y+122);
+    ctx.font="22px sans-serif";
+    for(var st2=0;st2<6;st2++)ctx.fillText("✨",x+110+((st2*37)%110),y+66+((st2*29)%70));
+    ctx.font="34px sans-serif";ctx.fillText("🌙",x+w-64,y+80);
+  }else if(r.theme==="throne"){
+    ctx.font="58px sans-serif";ctx.textAlign="center";ctx.fillText("👑",x+w/2,y+104);ctx.textAlign="left";
+    rr(ctx,x+w/2-44,y+104,88,18,8,"#8c1d3d");
+    ctx.font="26px sans-serif";ctx.fillText("🕯️",x+26,y+110);ctx.fillText("🕯️",x+w-54,y+110);
+  }else if(r.theme==="potion"){
+    rr(ctx,x+16,y+104,w-32,12,6,"#1e3a2e");
+    ctx.font="38px sans-serif";
+    ["🧪","⚗️","🍄","🧫"].forEach(function(e,i){ctx.fillText(e,x+28+i*54,y+102);});
+    ctx.font="20px sans-serif";
+    for(var pb=0;pb<5;pb++)ctx.fillText("🫧",x+44+pb*40,y+70-Math.abs(Math.sin(t*2.2+pb*1.3))*12);
+    ctx.font="30px sans-serif";ctx.fillText("🕸️",x+w-52,y+72);
+  }else if(r.theme==="dungeon"){
+    ctx.strokeStyle="#8c9bb8";ctx.lineWidth=6;
+    for(var bar=0;bar<7;bar++){ctx.beginPath();ctx.moveTo(x+30+bar*30,y+50);ctx.lineTo(x+30+bar*30,y+128);ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(x+18,y+66);ctx.lineTo(x+w-18,y+66);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+18,y+114);ctx.lineTo(x+w-18,y+114);ctx.stroke();
+    ctx.font="30px sans-serif";ctx.fillText("⛓️",x+36,y+h-14);ctx.fillText("🦴",x+w-66,y+h-14);
+  }else if(r.theme==="vault"){
+    ctx.font="44px sans-serif";
+    ["💎","👑","💰"].forEach(function(e,i){ctx.fillText(e,x+30+i*70,y+104);});
+    ctx.font="26px sans-serif";
+    for(var cn=0;cn<6;cn++)ctx.fillText("🪙",x+28+cn*34,y+h-18-Math.abs(Math.sin(t*3+cn))*5);
   }
   ctx.restore();
 }
@@ -2551,27 +3216,28 @@ function drawMinimap(ctx){
   ctx.shadowColor="rgba(20,40,90,.35)";ctx.shadowBlur=10;ctx.shadowOffsetY=3;
   rr(ctx,mx-4,my-4,mw+8,mh+8,14,"rgba(255,255,255,.94)");
   ctx.restore();
-  rr(ctx,mx,my,mw,mh,10,"#b5f0c8");
+  rr(ctx,mx,my,mw,mh,10,G.map.miniBg||"#b5f0c8");
   ctx.save();roundRect(ctx,mx,my,mw,mh,10);ctx.clip();
-  ctx.fillStyle="#ffd9a0";ctx.fillRect(mx,my+240*k,mw,120*k);
+  var tgt=currentTargetRoom();
   G.rooms.forEach(function(r){
     rr(ctx,mx+r.x*k,my+r.y*k,r.w*k,r.h*k,5,r.floor);
     ctx.strokeStyle=r.wall;ctx.lineWidth=2;roundRect(ctx,mx+r.x*k,my+r.y*k,r.w*k,r.h*k,5);ctx.stroke();
     if(r.done){
       ctx.fillStyle="#0aa86e";ctx.font="900 12px sans-serif";ctx.textAlign="center";
       ctx.fillText("✓",mx+(r.x+r.w/2)*k,my+(r.y+r.h/2)*k+4);
-    }else{
-      ctx.fillStyle="#ffc21c";ctx.beginPath();
-      ctx.arc(mx+(r.x+r.w/2)*k,my+(r.y+r.h/2)*k,6.5,0,Math.PI*2);ctx.fill();
+    }else if(isActionable(r)){
+      ctx.fillStyle=tgt===r?"#ff8a00":"#ffc21c";ctx.beginPath();
+      ctx.arc(mx+(r.x+r.w/2)*k,my+(r.y+r.h/2)*k,tgt===r?8:6.5,0,Math.PI*2);ctx.fill();
       ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();
       ctx.fillStyle="#7a3c00";ctx.font="900 10px sans-serif";ctx.textAlign="center";
       ctx.fillText("!",mx+(r.x+r.w/2)*k,my+(r.y+r.h/2)*k+3.5);
     }
   });
-  /* 当前镜头范围 */
+  if(G.level.mode==="race"){ctx.font="14px sans-serif";ctx.textAlign="center";ctx.fillText("🚆",mx+862*k,my+492*k+5);}
+  if(G.level.mode==="boss"&&G.phase!=="clues"){ctx.font="14px sans-serif";ctx.textAlign="center";ctx.fillText("👑",mx+480*k,my+300*k+5);}
   ctx.strokeStyle="rgba(36,112,224,.85)";ctx.lineWidth=2;
   ctx.strokeRect(mx+(MAP_VIEW.camX-vw/2)*k,my+(MAP_VIEW.camY-vh/2)*k,vw*k,vh*k);
-  if(G.hunter.phase==="hunt"){
+  if(G.hunter.phase==="hunt"||G.hunter.phase==="patrol"){
     ctx.fillStyle="#e91e3c";ctx.beginPath();
     ctx.arc(mx+G.hunter.x*k,my+G.hunter.y*k,6,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
@@ -2582,12 +3248,29 @@ function drawMinimap(ctx){
   ctx.restore();
   ctx.textAlign="left";
 }
+/* 黑暗层（影院手电 / 发电站停电）：离屏半分辨率画黑幕再挖光洞，手机不卡 */
+var DARK_CV=null;
+function drawDarkness(ctx,alpha,lights){
+  if(!DARK_CV){DARK_CV=document.createElement("canvas");DARK_CV.width=480;DARK_CV.height=300;}
+  var c=DARK_CV.getContext("2d");
+  c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation="source-over";
+  c.clearRect(0,0,480,300);
+  c.fillStyle="rgba(7,3,28,"+alpha+")";c.fillRect(0,0,480,300);
+  c.globalCompositeOperation="destination-out";
+  lights.forEach(function(L){
+    var x=L[0]/2,y=L[1]/2,r=L[2]/2;
+    var g=c.createRadialGradient(x,y,r*0.18,x,y,r);
+    g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(.72,"rgba(0,0,0,.92)");g.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+  });
+  ctx.drawImage(DARK_CV,0,0,960,600);
+}
 function draw(){
   var cv=$("map"),ctx=cv.getContext("2d");
   if(!mapFit(cv))return;
-  var t=performance.now()/1000;
+  var t=performance.now()/1000,L=G.level;
   ctx.setTransform(MAP_VIEW.dpr,0,0,MAP_VIEW.dpr,0,0);
-  ctx.fillStyle="#7ed6ff";ctx.fillRect(0,0,MAP_VIEW.w,MAP_VIEW.h);
+  ctx.fillStyle="#241540";ctx.fillRect(0,0,MAP_VIEW.w,MAP_VIEW.h);
   if(!G.cam)G.cam={x:G.player.x,y:G.player.y};
   var want=camClamp(G.player.x,G.player.y);
   if(Math.hypot(want.x-G.cam.x,want.y-G.cam.y)>460)G.cam=want;
@@ -2596,57 +3279,92 @@ function draw(){
   MAP_VIEW.camX=G.cam.x;MAP_VIEW.camY=G.cam.y;
   ctx.translate(MAP_VIEW.w/2-G.cam.x*MAP_VIEW.scale,MAP_VIEW.h/2-G.cam.y*MAP_VIEW.scale);
   ctx.scale(MAP_VIEW.scale,MAP_VIEW.scale);
-  var bg=ctx.createLinearGradient(0,0,960,600);
-  bg.addColorStop(0,"#7ed6ff");bg.addColorStop(.45,"#a8ecff");bg.addColorStop(.72,"#b5f0c8");bg.addColorStop(1,"#7fdc96");
-  ctx.fillStyle=bg;ctx.fillRect(0,0,960,600);
-  /* 走廊地毯 */
-  ctx.fillStyle="#ffd9a0";ctx.fillRect(0,240,960,120);
-  ["#ff8fb2","#ffd166","#7fe3c0","#7ec8ff","#c4a8ff"].forEach(function(c,ci){ctx.fillStyle=c;for(var i=ci;i<24;i+=5)ctx.fillRect(i*40,240,20,120);});
-  ctx.fillStyle="#ffffff";ctx.fillRect(0,240,960,6);ctx.fillRect(0,354,960,6);
-  ctx.font="20px sans-serif";ctx.textAlign="center";
-  for(var s2=0;s2<8;s2++)ctx.fillText("⭐",70+s2*118,268+((s2%2)*72));
-  ctx.fillStyle="#5b2e8c";ctx.font="900 25px sans-serif";
-  ctx.shadowColor="rgba(255,255,255,.9)";ctx.shadowBlur=6;
-  ctx.fillText("🌈 糖 果 走 廊 🌈",480,306);ctx.shadowBlur=0;
-  /* 房间 */
+  drawGround(ctx,t);
+  var tgt=currentTargetRoom();
   G.rooms.forEach(function(r){
+    var isTgt=tgt===r;
+    if(isTgt){
+      ctx.save();ctx.shadowColor="#ffe94d";ctx.shadowBlur=30+Math.sin(t*5)*12;
+      rr(ctx,r.x-5,r.y-5,r.w+10,r.h+10,22,"rgba(255,233,77,.9)");ctx.restore();
+    }
     ctx.save();ctx.shadowColor="rgba(0,0,0,.4)";ctx.shadowBlur=12;ctx.shadowOffsetY=5;
     rr(ctx,r.x,r.y,r.w,r.h,18,r.floor);ctx.restore();
     ctx.save();roundRect(ctx,r.x,r.y,r.w,r.h,18);ctx.clip();
     ctx.fillStyle=r.floor2;
-    for(var cx=0;cx<6;cx++)for(var cy=0;cy<6;cy++)if((cx+cy)%2===0)
+    for(var cx=0;cx<Math.ceil(r.w/36);cx++)for(var cy=0;cy<Math.ceil((r.h-40)/30);cy++)if((cx+cy)%2===0)
       ctx.fillRect(r.x+cx*36,r.y+40+cy*30,36,30);
     ctx.fillStyle=r.wall;ctx.fillRect(r.x,r.y,r.w,40);
     ctx.fillStyle="rgba(255,255,255,.35)";ctx.fillRect(r.x,r.y+36,r.w,4);
     ctx.restore();
+    if(L.mode==="boss"){ /* 城堡垛口 */
+      ctx.fillStyle=r.wall;
+      for(var cr=0;cr<Math.floor(r.w/34);cr++)ctx.fillRect(r.x+6+cr*34,r.y-9,20,12);
+    }
     drawProps(ctx,r,t);
-    /* 门 */
-    var doorY=r.y<300?r.y+r.h-8:r.y-2;
-    rr(ctx,r.x+r.w/2-24,doorY,48,12,6,"#8c5a2e");
-    ctx.fillStyle="#ffe94d";ctx.beginPath();ctx.arc(r.x+r.w/2+15,doorY+6,3,0,Math.PI*2);ctx.fill();
-    /* 名牌 */
-    rr(ctx,r.x+8,r.y+4,148,34,17,r.plate);
-    ctx.strokeStyle="#fff";ctx.lineWidth=2.5;roundRect(ctx,r.x+8,r.y+4,148,34,17);ctx.stroke();
-    ctx.fillStyle="#fff";ctx.font="900 23px sans-serif";ctx.textAlign="left";
-    ctx.fillText(r.icon+" "+r.name,r.x+17,r.y+29);
+    if(!r.noDoor){
+      var doorY=r.y+r.h/2<300?r.y+r.h-8:r.y-2;
+      rr(ctx,r.x+r.w/2-24,doorY,48,12,6,"#8c5a2e");
+      ctx.fillStyle="#ffe94d";ctx.beginPath();ctx.arc(r.x+r.w/2+15,doorY+6,3,0,Math.PI*2);ctx.fill();
+    }
+    var plateW=Math.min(r.w-12,Math.max(96,r.name.length*24+52));
+    rr(ctx,r.x+6,r.y+4,plateW,34,17,r.plate);
+    ctx.strokeStyle="#fff";ctx.lineWidth=2.5;roundRect(ctx,r.x+6,r.y+4,plateW,34,17);ctx.stroke();
+    ctx.fillStyle="#fff";ctx.font="900 "+(r.w<140?17:21)+"px sans-serif";ctx.textAlign="left";
+    ctx.fillText(r.icon+" "+r.name,r.x+13,r.y+28,plateW-12);
     ctx.strokeStyle=(G.curRoom===r)?"#ffe94d":"rgba(255,255,255,.75)";
     ctx.lineWidth=(G.curRoom===r)?5:2.5;
     roundRect(ctx,r.x,r.y,r.w,r.h,18);ctx.stroke();
     if(r.done){
-      rr(ctx,r.x+r.w-116,r.y+r.h-44,106,34,17,"#0aa86e");
-      ctx.strokeStyle="#fff";ctx.lineWidth=2.5;roundRect(ctx,r.x+r.w-116,r.y+r.h-44,106,34,17);ctx.stroke();
-      ctx.fillStyle="#fff";ctx.font="900 20px sans-serif";ctx.textAlign="center";
-      ctx.fillText("✓ 完成",r.x+r.w-63,r.y+r.h-20);ctx.textAlign="left";
-    }else{
+      var bw=Math.min(106,r.w-14);
+      rr(ctx,r.x+r.w-bw-7,r.y+r.h-42,bw,33,16,"#0aa86e");
+      ctx.strokeStyle="#fff";ctx.lineWidth=2.5;roundRect(ctx,r.x+r.w-bw-7,r.y+r.h-42,bw,33,16);ctx.stroke();
+      ctx.fillStyle="#fff";ctx.font="900 18px sans-serif";ctx.textAlign="center";
+      ctx.fillText(L.mode==="explore"?"⭐ 完成":L.mode==="shop"?"✓ 已拿货":L.mode==="race"?"✓ 已过":"✓ 完成",r.x+r.w-bw/2-7,r.y+r.h-19,bw-8);
+      ctx.textAlign="left";
+    }else if(isActionable(r)){
       var bob=Math.sin(t*3.4+r.x)*5;
       ctx.save();ctx.shadowColor="#ffb020";ctx.shadowBlur=16;
-      ctx.fillStyle="#ffc21c";ctx.beginPath();ctx.arc(r.x+r.w-32,r.y+68+bob,24,0,Math.PI*2);ctx.fill();ctx.restore();
-      ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.beginPath();ctx.arc(r.x+r.w-32,r.y+68+bob,24,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle=isTgt?"#ff8a00":"#ffc21c";ctx.beginPath();ctx.arc(r.x+r.w-30,r.y+66+bob,isTgt?27:24,0,Math.PI*2);ctx.fill();ctx.restore();
+      ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.beginPath();ctx.arc(r.x+r.w-30,r.y+66+bob,isTgt?27:24,0,Math.PI*2);ctx.stroke();
       ctx.fillStyle="#7a3c00";ctx.font="900 33px sans-serif";ctx.textAlign="center";
-      ctx.fillText("!",r.x+r.w-32,r.y+80+bob);ctx.textAlign="left";
+      ctx.fillText(isTgt?"👉":"!",r.x+r.w-30,r.y+(isTgt?76:78)+bob);ctx.textAlign="left";
+      if(L.mode==="shop"&&isTgt){
+        ctx.font="900 19px sans-serif";ctx.textAlign="center";
+        var wtxt="🧾 "+G.shop.items[G.shop.idx].word.en;
+        var tw=Math.max(96,ctx.measureText(wtxt).width+26);
+        rr(ctx,r.x+r.w/2-tw/2,r.y+r.h-40,tw,34,17,"#37265e");
+        ctx.strokeStyle="#ffe94d";ctx.lineWidth=3;roundRect(ctx,r.x+r.w/2-tw/2,r.y+r.h-40,tw,34,17);ctx.stroke();
+        ctx.fillStyle="#ffe94d";ctx.fillText(wtxt,r.x+r.w/2,r.y+r.h-17);
+        ctx.textAlign="left";
+      }
+    }else if(L.mode==="race"&&!r.done){
+      ctx.font="22px sans-serif";ctx.textAlign="center";
+      ctx.fillText("🔒",r.x+r.w-26,r.y+66);ctx.textAlign="left";
     }
   });
-  /* 目的地标记：点了哪里一目了然 */
+  /* 停电黑暗：影院只有手电+已亮区域，发电站亮一片是一片 */
+  var p=G.player;
+  if(L.mode==="stealth"){
+    var lights=[[p.x,p.y,205+G.tasksDone*26]];
+    G.rooms.forEach(function(r){if(r.done)lights.push([r.x+r.w/2,r.y+r.h/2,Math.max(r.w,r.h)*0.72]);});
+    drawDarkness(ctx,Math.max(.34,.84-G.tasksDone*.07),lights);
+  }else if(L.mode==="power"){
+    var lights2=[[p.x,p.y,190],[480,300,120+G.tasksDone*22]];
+    G.rooms.forEach(function(r){if(r.done)lights2.push([r.x+r.w/2,r.y+r.h/2,Math.max(r.w,r.h)*0.78]);});
+    drawDarkness(ctx,Math.max(.12,.62-G.tasksDone*.08),lights2);
+  }
+  /* 影院视野锥：黄色巡逻视线，发现你就变红 */
+  var h=G.hunter;
+  if(L.mode==="stealth"&&h.phase==="patrol"){
+    var chasing=G.chaseT>0;
+    ctx.save();ctx.translate(h.x,h.y);ctx.rotate(chasing?Math.atan2(p.y-h.y,p.x-h.x):h.angle);
+    var vg=ctx.createRadialGradient(0,0,10,0,0,272);
+    vg.addColorStop(0,chasing?"rgba(255,40,60,.55)":"rgba(255,220,90,.5)");
+    vg.addColorStop(1,chasing?"rgba(255,40,60,0)":"rgba(255,220,90,0)");
+    ctx.fillStyle=vg;ctx.beginPath();ctx.moveTo(0,0);
+    ctx.arc(0,0,272,-0.58,0.58);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
   if(G.target){
     var pulse=(t%0.9)/0.9;
     ctx.save();
@@ -2658,30 +3376,57 @@ function draw(){
     ctx.fillText("📍",G.target.x,G.target.y+12-Math.abs(Math.sin(t*5))*7);
     ctx.restore();ctx.textAlign="left";
   }
-  /* 队友（蛋形） */
-  G.npcs.forEach(function(n){drawEgg(ctx,n.x,n.y,{color:n.color,hat:n.hat,hatColor:n.hatColor,skin:n.skin,
-    dir:n.dir,moving:n.moving,walkT:n.walkT,name:n.name,mood:"normal",t:t,scale:1.35});});
-  /* 追逐者 */
-  var h=G.hunter;
-  if(h.phase==="hunt"){
-    if(G.role==="detective")drawEgg(ctx,h.x,h.y,{color:"#3a1f78",hat:"hood",hatColor:"#241058",skin:"#4b2a8c",
-      dir:G.player.x>=h.x?1:-1,moving:true,walkT:h.walkT,name:"👻 影子",mood:"shadow",t:t,glow:true,scale:1.55});
-    else drawEgg(ctx,h.x,h.y,{color:"#2470ff",hat:"police",hatColor:"#123a7e",skin:"#fff3e0",
-      dir:G.player.x>=h.x?1:-1,moving:true,walkT:h.walkT,name:"🚔 巡逻员",mood:"angry",t:t,scale:1.55});
+  /* 第6关竞技场里的 BOSS 本尊 */
+  if(L.mode==="boss"&&G.phase!=="clues"){
+    ctx.save();ctx.shadowColor="#ff2333";ctx.shadowBlur=34;
+    ctx.fillStyle="rgba(120,10,60,.55)";ctx.beginPath();ctx.ellipse(480,352,86,24,0,0,Math.PI*2);ctx.fill();ctx.restore();
+    if(G.role==="shadow")
+      drawEgg(ctx,480,292,{color:"#2470ff",hat:"police",hatColor:"#123a7e",skin:"#fff3e0",dir:p.x>=480?1:-1,moving:false,walkT:0,name:"👑 巡逻队长",mood:"angry",t:t,scale:2.5});
+    else
+      drawEgg(ctx,480,292,{color:"#2a0a63",hat:"hood",hatColor:"#160238",skin:"#4b2a8c",dir:p.x>=480?1:-1,moving:false,walkT:0,name:"👑 影子大王",mood:"shadow",t:t,glow:true,scale:2.5});
   }
-  /* 玩家（蛋形主角） */
-  var p=G.player;
-  var mood=p.happyT>0?"happy":(G.danger>0.35?"panic":"normal");
+  /* 队友：第6关影子化身追人时，真影子那个队友不在自己的角落（可观察的破绽） */
+  G.npcs.forEach(function(n){
+    var isShadowNpc=L.mode==="boss"&&G.role!=="shadow"&&G.kase&&n.idx===G.kase.shadowIdx;
+    if(isShadowNpc&&h.phase==="hunt")return;
+    if(isShadowNpc&&G.phase==="clues"&&(t%4.4)<1.1){
+      ctx.save();ctx.fillStyle="rgba(110,30,220,.5)";
+      ctx.beginPath();ctx.ellipse(n.x,n.y+40,40+Math.sin(t*9)*5,12,0,0,Math.PI*2);ctx.fill();ctx.restore();
+    }
+    drawEgg(ctx,n.x,n.y,{color:n.color,hat:n.hat,hatColor:n.hatColor,skin:n.skin,
+      dir:n.dir,moving:n.moving,walkT:n.walkT,name:n.face+" "+n.name,mood:"normal",t:t,scale:1.35});
+  });
+  if(h.phase==="hunt"||h.phase==="patrol"||(L.mode==="race"&&h.phase==="wait")){
+    var police=G.role==="shadow"||L.mode==="shop";
+    if(police)drawEgg(ctx,h.x,h.y,{color:"#2470ff",hat:"police",hatColor:"#123a7e",skin:"#fff3e0",
+      dir:h.phase==="patrol"?h.dir:(p.x>=h.x?1:-1),moving:true,walkT:h.walkT,name:hunterLabel(),mood:"angry",t:t,scale:1.55});
+    else drawEgg(ctx,h.x,h.y,{color:"#3a1f78",hat:"hood",hatColor:"#241058",skin:"#4b2a8c",
+      dir:h.phase==="patrol"?h.dir:(p.x>=h.x?1:-1),moving:true,walkT:h.walkT,name:hunterLabel(),mood:"shadow",t:t,glow:true,scale:1.55});
+  }
+  /* 玩家 */
+  var mood=p.happyT>0?"happy":(G.danger>0.35||G.exposure>0.4?"panic":"normal");
   ctx.save();ctx.shadowColor="#ffe94d";ctx.shadowBlur=20;
   ctx.strokeStyle="rgba(255,233,77,.95)";ctx.lineWidth=4.5;ctx.setLineDash([10,8]);
   ctx.beginPath();ctx.ellipse(p.x,p.y+44,44,14,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+  if(G.boostT>0&&p.moving){
+    ctx.strokeStyle="rgba(46,230,255,.85)";ctx.lineWidth=5;ctx.lineCap="round";
+    for(var sl2=0;sl2<4;sl2++){var ly=p.y-24+sl2*17;
+      ctx.beginPath();ctx.moveTo(p.x-p.dir*34,ly);ctx.lineTo(p.x-p.dir*(74+((t*260+sl2*30)%36)),ly);ctx.stroke();}
+  }
   if(G.role==="detective")
     drawEgg(ctx,p.x,p.y,{color:"#12c2a0",hat:"cap",hatColor:"#ff4fa3",skin:"#fff6e8",dir:p.dir,moving:p.moving,walkT:p.walkT,name:"⭐ 你",mood:mood,t:t,backpack:"#ffb020",scale:1.65});
   else
     drawEgg(ctx,p.x,p.y,{color:"#5b2ee5",hat:"hood",hatColor:"#2a0a63",skin:"#7b4dff",dir:p.dir,moving:p.moving,walkT:p.walkT,name:"⭐ 你（影子）",mood:mood,t:t,scale:1.65});
-  if(h.phase==="hunt"){
-    var g=ctx.createRadialGradient(p.x,p.y,110,p.x,p.y,360);
-    g.addColorStop(0,"rgba(10,0,40,0)");g.addColorStop(1,"rgba(10,0,40,.5)");
+  /* 潜行暴露条：眼睛越红越危险 */
+  if(L.mode==="stealth"&&G.exposure>0.04&&G.chaseT<=0){
+    rr(ctx,p.x-38,p.y-104,76,15,8,"rgba(20,8,50,.85)");
+    rr(ctx,p.x-35,p.y-101,70*G.exposure,9,5,G.exposure>0.6?"#ff2333":"#ffb020");
+    ctx.font="24px sans-serif";ctx.textAlign="center";
+    ctx.fillText(G.exposure>0.6?"👁️":"👀",p.x,p.y-110);ctx.textAlign="left";
+  }
+  if(h.phase==="hunt"&&L.mode!=="stealth"){
+    var g=ctx.createRadialGradient(p.x,p.y,130,p.x,p.y,380);
+    g.addColorStop(0,"rgba(10,0,40,0)");g.addColorStop(1,"rgba(10,0,40,.42)");
     ctx.fillStyle=g;ctx.fillRect(0,0,960,600);
   }
   ctx.setTransform(MAP_VIEW.dpr,0,0,MAP_VIEW.dpr,0,0);
@@ -2876,21 +3621,31 @@ var SENT_TEMPLATES=[
  "There is a ___ here.","He is good at ___ ."];
 
 /* 通用答题弹窗：kind 'room'|'crisis'|'meeting' */
-function askQuestion(kind,onDone){
+function askQuestion(kind,onDone,opt){
+  opt=opt||{};
   G.busy=true;
-  CUR_RNG=G.streams[kind]||G.streams.room;
-  var type;
-  if(kind==="room"){
-    if(!G.gameBag.length)G.gameBag=shuffle(["choice","listen","spell","match","flash","sentence","belt","rhythm"]);
+  CUR_RNG=kind==="boss"?G.streams.meeting:(G.streams[kind]||G.streams.room);
+  var type=opt.type;
+  if(!type&&kind==="room"){
+    if(!G.gameBag.length)G.gameBag=shuffle(G.level.types); /* 题型配比每关自己的 */
     type=G.gameBag.pop();
-  }else type=rnd()<0.6?"choice":"listen";
+  }
+  if(!type)type=rnd()<0.6?"choice":"listen";
+  if(opt.word&&type==="match")type="choice";
   if(type==="match"){var _r=askMatch(onDone);CUR_RNG=null;return _r;}
-  var word=nextWord();
-  if(type==="spell"&&!spellable(word))type="choice";
-  var title=kind==="crisis"?"🚨 被抓住了！答对才能逃脱":
+  var word=opt.word||nextWord();
+  if(type==="spell"&&!spellable(word)){
+    if(opt.word)type="choice";
+    else{for(var _i=0;_i<20&&!spellable(word);_i++)word=nextWord();
+      if(!spellable(word))type="choice";}
+  }
+  var title=kind==="crisis"?"🚨 被抓住了！答对才能逃脱（"+crisisSecs(G.level,G.diff)+"秒）":
     kind==="meeting"?"🗣 会议发言：答对蒙混过关":
-    (G.role==="detective"?"⚙ 机关题目":"🌑 潜伏机关题目");
-  var html='<span class="qtype'+(kind==="crisis"?" danger":"")+'">'+title+' · '+GAME_NAMES[type]+'</span>';
+    kind==="boss"?(opt.final?"👑 决战题！最后一滴血":"⚔️ BOSS 战"):
+    G.level.taskTitle;
+  var html='<span class="qtype'+(kind==="crisis"||kind==="boss"?" danger":"")+'">'+title+' · '+GAME_NAMES[type]+'</span>';
+  if(kind==="boss")html+='<div class="bosshp">👑 '+esc(opt.bossName||"BOSS")+'　'+"❤️".repeat(Math.max(0,G.bossHp))+"🖤".repeat(Math.max(0,G.bossMax-G.bossHp))+
+    '<div class="track"><i style="width:'+Math.round(G.bossHp/G.bossMax*100)+'%"></i></div></div>';
   if(kind==="crisis")html+='<div class="countbar"><i id="crisisBar"></i></div>';
   if(type==="choice"){
     html+='<div class="qword">'+esc(word.en)+'</div><p class="qhint">这个词是什么意思？</p>'+
@@ -2918,7 +3673,7 @@ function askQuestion(kind,onDone){
       '<button class="speakbtn" id="qSpeak">🔊 听发音提示</button><div class="opts" id="qOpts"></div>';
   }else{ /* spell 拼词开灯 */
     html+='<div class="darkroom" id="darkRoom"><div class="qword" style="letter-spacing:3px">'+esc(masked(word))+'</div>'+
-      '<p class="qhint">💡 电力室停电了！中文意思：<b style="color:#d97c00">'+esc(word.zh)+'</b><br>把完整单词拼出来就能开灯'+
+      '<p class="qhint">💡 中文意思：<b style="color:#d97c00">'+esc(word.zh)+'</b><br>把完整单词拼出来'+
       (G.diff.spellHint?"":"（高难度：没有首字母提示）")+'</p></div>'+
       '<button class="speakbtn" id="qSpeak">🔊 听发音提示</button>'+
       '<div class="spellrow"><input id="spellIn" type="text" autocomplete="off" autocapitalize="off" placeholder="输入完整单词">'+
@@ -2942,9 +3697,9 @@ function askQuestion(kind,onDone){
       (timeout?"⏰ 超时了！":"✗ 答错了。")+"正确答案：<b>"+esc(word.en)+"</b> = "+esc(word.zh)+"（已收进错词本）";
     var nb=m.querySelector("#qNext");
     nb.classList.add("show");
-    nb.textContent=kind==="crisis"?(correct?"逃脱成功，继续跑！":"扣一颗心，继续"):"继续 ▶";
-    nb.onclick=function(){closeModal();G.busy=false;onDone(correct);};
-    if(correct)setTimeout(function(){if(modalOpen()&&answered)nb.click();},1250);
+    nb.textContent=kind==="crisis"?(correct?"逃脱成功，继续跑！":"扣一颗心，继续"):kind==="boss"?(correct?"⚔️ 命中！":"💥 被反击了"):"继续 ▶";
+    var _once=false;nb.onclick=function(){if(_once)return;_once=true;closeModal();G.busy=false;onDone(correct);};
+    if(correct)setTimeout(function(){if(!_once&&nb.isConnected)nb.click();},1250);
   }
   var speakBtn=m.querySelector("#qSpeak");
   if(speakBtn)speakBtn.onclick=function(){speak(word.en);};
@@ -3003,7 +3758,7 @@ function askQuestion(kind,onDone){
     });
   }
   if(kind==="crisis"){
-    var total=G.diff.crisis,left2=total,bar=m.querySelector("#crisisBar");
+    var total=crisisSecs(G.level,G.diff),left2=total,bar=m.querySelector("#crisisBar");
     crisisTimer=setInterval(function(){
       left2-=0.1;
       if(bar)bar.style.width=Math.max(0,left2/total*100)+"%";
@@ -3024,7 +3779,7 @@ function askMatch(onDone){
     if(!seenZh[w.zh]){seenZh[w.zh]=1;words.push(w);}
   }
   var rights=shuffle(words);
-  var html='<span class="qtype">'+(G.role==="detective"?"⚙ 机关题目":"🌑 潜伏机关题目")+' · 🧩 单词消消乐</span>'+
+  var html='<span class="qtype">'+G.level.taskTitle+' · 🧩 单词消消乐</span>'+
     '<p class="sub" style="text-align:center">点左边的英文听发音，再点右边对应的中文，配齐 '+pairs+' 对消掉过关。</p>'+
     '<div class="matchgrid"><div class="matchcol" id="mLeft"></div><div class="matchcol" id="mRight"></div></div>'+
     '<div class="feedback" id="qFb"></div><button class="nextbtn" id="qNext">继续 ▶</button>';
@@ -3055,8 +3810,8 @@ function askMatch(onDone){
           fb.className="feedback ok";
           fb.innerHTML="✓ 全部消掉啦！"+(mistakes?"（错了 "+mistakes+" 次，错词已进错词本）":"一次没错，漂亮！");
           var nb=m.querySelector("#qNext");nb.classList.add("show");
-          nb.onclick=function(){closeModal();G.busy=false;onDone(true);};
-          setTimeout(function(){if(modalOpen())nb.click();},1300);
+          var _once=false;nb.onclick=function(){if(_once)return;_once=true;closeModal();G.busy=false;onDone(true);};
+          setTimeout(function(){if(!_once&&nb.isConnected)nb.click();},1300);
         }
       }else{
         mistakes++;recordAnswer(sel,false);sndWrong();
@@ -3068,86 +3823,195 @@ function askMatch(onDone){
   });
 }
 
-/* ---------- 机关 / 危机 / 会议 ---------- */
+/* ---------- 机关 / 危机 / 线索 / 投票 / BOSS（每关通关方式不同） ---------- */
 function tryTask(){
   if(!G||G.busy||G.paused||G.over)return;
-  var room=G.curRoom;
-  if(!room||room.done)return;
+  var room=G.curRoom,L=G.level;
+  if(!isActionable(room))return;
+  var opt={};
+  if(L.mode==="shop")opt.word=G.shop.items[G.shop.idx].word;
   askQuestion("room",function(correct){
+    if(!G||G.over)return;
     if(correct){
-      room.done=true;G.tasksDone++;sndCoin();updateHUD();updateTaskBtn(true);
-      if(G.tasksDone>=G.tasksNeed){openMeeting();return;}
-      showBanner("🎉 机关完成 "+G.tasksDone+"/"+G.tasksNeed+"，去下一个房间！",2000,true);
+      room.done=true;G.tasksDone++;sndCoin();
+      if(L.mode==="explore"){
+        updateHUD();updateTaskBtn(true);
+        if(G.tasksDone>=G.tasksNeed){settle(true,"星星集齐啦！校园每个角落都逛过了，你已经是熟练的小侦探了。⭐");return;}
+        showBanner("⭐ 得了一颗星星（"+G.tasksDone+"/"+G.tasksNeed+"），再去别处逛逛！",2200,true);
+      }else if(L.mode==="shop"){
+        var got=G.shop.items[G.shop.idx].word;G.shop.idx++;
+        updateHUD();updateTaskBtn(true);
+        if(G.shop.idx>=G.shop.items.length){settle(true,"清单全部找齐，购物车满满当当！收银员都夸你英文好。🛒");return;}
+        var nx=G.shop.items[G.shop.idx];
+        showBanner("🛒 「"+got.en+"」进购物车！下一件："+nx.word.en+"（"+nx.room.icon+nx.room.name+"）",3000,true);
+      }else if(L.mode==="stealth"){
+        G.exposure=0;updateHUD();updateTaskBtn(true);
+        if(G.tasksDone>=G.tasksNeed){settle(true,"影院全部亮起来了！影子被灯光照得无处可藏，电影照常开场。🎬");return;}
+        showBanner("💡 "+room.name+"亮了（"+G.tasksDone+"/"+G.tasksNeed+"），手电也更亮了",2400,true);
+      }else if(L.mode==="power"){
+        updateHUD();updateTaskBtn(true);
+        if(G.tasksDone>=G.tasksNeed){settle(true,"涡轮全速转动，全镇来电了！拼单词就是你的超能力。⚡");return;}
+        showBanner("⚡ "+room.name+"启动！电力 "+G.tasksDone+"/"+G.tasksNeed,2400,true);
+      }else if(L.mode==="race"){
+        G.boostT=6;G.slowT=0;updateHUD();updateTaskBtn(true);
+        if(G.tasksDone>=G.tasksNeed){
+          G.finishOpen=true;updateHUD();updateTaskBtn(true);
+          showBanner("🚆 检票口全过！车门开了，冲到右边列车！",3400,true);sndFanfare();
+        }else showBanner("💨 检票通过，加速！下一道是 "+(G.tasksDone+1)+" 号检票口",2200,true);
+      }else if(L.mode==="boss"){
+        if(G.role==="shadow"){
+          G.cluesGot++;updateHUD();updateTaskBtn(true);
+          if(G.cluesGot>=G.cluesNeed){openMeeting();return;}
+          showBanner("🌑 机关破坏成功（"+G.cluesGot+"/"+G.cluesNeed+"）",2200,true);
+        }else{
+          var clue=G.kase.clues[G.cluesGot];G.cluesGot++;
+          updateHUD();updateTaskBtn(true);
+          openClueModal(clue,room);
+        }
+      }
     }else{
-      showBanner("机关没打开，再试一次（换一道题）",2200);
+      if(L.mode==="stealth"){
+        G.chaseT=8;G.exposure=1;
+        showBanner("🚨 答错触发警报！影子知道你在哪了，快跑！",3000);beep(140,.5,"sawtooth",.1);
+      }else if(L.mode==="power"){
+        G.timeLeft=Math.max(1,G.timeLeft-10);updateHUD();
+        showBanner("💥 短路了！扣 10 秒。再拼一次，换一道题",2600);
+      }else if(L.mode==="race"){
+        G.slowT=4;G.boostT=0;updateHUD();
+        showBanner("🐢 答错腿软了！检票口还在，快再答一题",2600);
+      }else if(L.mode==="shop"){
+        showBanner("这件货还没拿对，再答一次（清单不变）",2400);
+      }else showBanner("机关没打开，再试一次（换一道题）",2200);
     }
-  });
+  },opt);
+}
+function notebookHtml(nClues){
+  var possible=caseStillPossible(G.kase,nClues);
+  return '<div class="notebook">'+G.kase.suspects.map(function(s){
+    var still=possible.some(function(x){return x.idx===s.idx;});
+    return '<div class="nb'+(still?" still":" out")+'"><span class="face">🥚'+s.face+'</span><b>'+s.name+'</b>'+
+      '<small>'+s.roomIcon+s.roomName+'<br>'+s.acc+'</small></div>';
+  }).join("")+'</div>';
+}
+function openClueModal(clue,room){
+  G.busy=true;
+  var left=caseStillPossible(G.kase,G.cluesGot);
+  var done=G.cluesGot>=G.cluesNeed;
+  var m=openModal('<span class="qtype">🔍 线索 '+G.cluesGot+" / "+G.cluesNeed+' · 在'+room.icon+room.name+'找到</span>'+
+    '<div class="clue-en">“'+esc(clue.en)+'”</div>'+
+    '<p class="sub" style="text-align:center;font-size:15px;font-weight:800">'+esc(clue.zh)+'</p>'+
+    '<p class="sub" style="margin-bottom:2px"><b>📓 侦探笔记本</b>（画 ✗ 的已经排除，影子开局就定好了，线索不会骗人）</p>'+
+    notebookHtml(G.cluesGot)+
+    '<p class="sub" style="text-align:center">'+
+      (left.length===1?"只剩一个人对得上全部线索了……你心里有数了吧？😏":"还剩 "+left.length+" 个人有可能，继续集线索。")+'</p>'+
+    '<button class="primarybtn" id="clueGo">'+(done?"线索齐了，开会投票！🚨":"记下了，继续找 ▶")+'</button>',true);
+  speak(clue.en);
+  m.querySelector("#clueGo").onclick=function(){
+    closeModal();
+    if(done)openMeeting();else{G.busy=false;lastTs=performance.now();}
+  };
 }
 function openCrisis(){
   $("vignette").style.opacity=0;$("vignette").classList.remove("pulse");
   beep(140,.5,"sawtooth",.1);
   askQuestion("crisis",function(correct){
-    var h=G.hunter;
-    h.phase="rest";h.timer=12;h.invuln=3;
+    if(!G||G.over)return;
+    var h=G.hunter,p=G.player,L=G.level;
+    h.invuln=3.5;G.exposure=0;G.chaseT=0;
+    if(L.mode==="race"){
+      /* 把影子甩回身后，不让竞速直接死局 */
+      h.x=Math.max(24,p.x-300);h.y=Math.max(40,Math.min(540,p.y+120));h.phase="hunt";
+    }else if(L.mode==="shop"||L.mode==="stealth"){
+      var far=G.map.patrol.slice().sort(function(a,b){
+        return Math.hypot(b[0]-p.x,b[1]-p.y)-Math.hypot(a[0]-p.x,a[1]-p.y);})[0];
+      h.x=far[0];h.y=far[1];h.phase="patrol";
+    }else{h.phase="rest";h.timer=12;}
     if(!correct){
       G.lives--;updateHUD();
-      if(G.lives<=0){settle(false,G.role==="detective"?"被影子抓住了……单词再练练，下次跑快点！":"被巡逻员逮住了，潜伏行动失败。");return;}
+      if(G.lives<=0){settle(false,G.role==="detective"?"被抓住了……单词再练练，下次跑快点！":"被巡逻员逮住了，潜伏行动失败。");return;}
       showBanner("还剩 "+G.lives+" 颗心，小心！",2400);
     }else{
-      showBanner("🏃 逃脱了！趁现在做机关",2200,true);
+      if(L.mode==="race")G.boostT=Math.max(G.boostT,3);
+      showBanner("🏃 逃脱了！趁现在赶紧行动",2200,true);
     }
   });
 }
+/* 会议只在第6关出现：候选就是局内四个队友，同名字同头像同顺序，
+   每张卡写清他守的角落、配饰和机关状态，和地图上看到的一模一样。 */
 function openMeeting(){
   if(G.over)return;
-  G.busy=true;
+  G.busy=true;G.hunter.phase="none";
   $("vignette").style.opacity=0;$("vignette").classList.remove("pulse");
+  G.phase="vote";renderObjective(true);
   if(G.role==="shadow")return shadowMeeting(0,0);
-  CUR_RNG=G.streams.meeting;
-  var roomA=pick(G.rooms),roomB=pick(G.rooms.filter(function(r){return r!==roomA;}));
-  var shadowIdx=Math.floor(rnd()*4);
-  var suspects=NPC_DEFS.map(function(n,i){
-    return{name:n.name,face:n.face,color:n.color,room:(i<2?roomA:roomB),done:rnd()<0.6,elim:false};
-  });
-  suspects[shadowIdx].done=false;
-  var mate=shadowIdx<2?1-shadowIdx:5-shadowIdx;
-  suspects[mate].done=true;
-  suspects=shuffle(suspects.map(function(s,i){s.isShadow=(i===shadowIdx);return s;}));
-  CUR_RNG=null;
-  var shadow=suspects.filter(function(s){return s.isShadow;})[0];
+  var kase=G.kase,elim={};
+  function clueList(){
+    return kase.clues.slice(0,G.cluesGot).map(function(c,i){
+      return (i+1)+"️⃣ <b>"+esc(c.en)+"</b><br>　　"+esc(c.zh);
+    }).join("<br>");
+  }
   function render(msg){
-    var cards=suspects.map(function(s,i){
-      return '<button class="suspect'+(s.elim?" elim":"")+'" data-vote="'+i+'" '+(s.elim?"disabled":"")+
-        ' style="background:linear-gradient(145deg,'+s.color+',#34107e)">'+
+    var cards=kase.suspects.map(function(s){
+      var n=NPC_DEFS[s.idx];
+      return '<button class="suspect'+(elim[s.idx]?" elim":"")+'" data-vote="'+s.idx+'" '+(elim[s.idx]?"disabled":"")+
+        ' style="background:linear-gradient(145deg,'+n.color+',#34107e)">'+
         '<span class="face">🥚'+s.face+'</span><b>'+s.name+'</b>'+
-        '<span>最后出现在：'+s.room.icon+" "+s.room.name+'<br>机关状态：'+(s.done?"✓ 已做完":"✗ 没做完")+'</span></button>';
+        '<span>守着：'+s.roomIcon+" "+s.roomName+'（城堡'+(s.side==="left"?"左":"右")+(s.floor==="top"?"上":"下")+'角）<br>'+
+        '头上：'+s.acc+'<br>机关：'+(s.done?"✓ 已做完":"✗ 没做完")+'</span></button>';
     }).join("");
-    var m=openModal('<span class="qtype danger">🚨 紧急会议</span><h2>谁是影子？投票！</h2>'+
-      '<div class="cluebox">监控线索：<br>1️⃣ 影子最后出现在 <b>'+shadow.room.icon+" "+shadow.room.name+'</b> 附近。<br>'+
-      '2️⃣ 影子忙着追人，<b>没做完</b>自己的机关。<br>两条都对得上的，就是影子。</div>'+
-      (msg?'<p class="sub" style="margin-top:12px;color:#d81b3c">'+msg+'</p>':"")+
+    var m=openModal('<span class="qtype danger">🚨 紧急会议</span><h2>谁是影子？看线索投票！</h2>'+
+      '<p class="sub">就是地图上那四个队友，顺序和位置都没变。影子开局就定好了，把线索一条条对：全部对得上的那个人，就是影子。</p>'+
+      '<div class="cluebox">'+clueList()+'</div>'+
+      (msg?'<p class="sub" style="margin-top:12px;color:#d81b3c;font-weight:800">'+msg+'</p>':"")+
       '<div class="suspects">'+cards+'</div>',true);
     Array.prototype.forEach.call(m.querySelectorAll("[data-vote]"),function(b){
       b.onclick=function(){
-        var s=suspects[+b.dataset.vote];
+        var s=kase.suspects[+b.dataset.vote];
         if(s.isShadow){
           G.score+=300;G.coins+=Math.round(30*coinMul());updateHUD();
-          settle(true,"投票成功！🥚"+s.face+" "+s.name+" 就是影子，被大家投出去了。");
+          openReveal(s,true);
         }else{
-          s.elim=true;G.lives--;sndWrong();updateHUD();
-          m.classList.remove("shakeit");void m.offsetWidth;m.classList.add("shakeit");
-          if(G.lives<=0){settle(false,"投错了……"+s.name+" 是好人，影子趁乱跑了。");}
-          else render("投错了！"+s.name+" 是好人，扣一颗心（还剩 "+G.lives+" 颗）。再看一遍线索投票。");
+          elim[s.idx]=true;G.lives--;sndWrong();updateHUD();
+          /* 讲清为什么不是他：指出第一条对不上的线索 */
+          var bad=kase.clues.slice(0,G.cluesGot).filter(function(c){return !clueMatches(c,s);})[0];
+          var why=bad?("线索说「"+bad.why+"」，可"+s.name+"守着"+s.roomIcon+s.roomName+"、头上是"+s.acc+"、机关"+(s.done?"已做完":"没做完")+"，对不上。"):"";
+          if(G.lives<=0){
+            var sh=kase.suspects[kase.shadowIdx];
+            settle(false,"投错了……真正的影子是"+sh.face+sh.name+"（"+sh.roomIcon+sh.roomName+"）。"+why+"下次把线索一条条对完再投！");
+          }else render("✗ "+s.name+" 是好人，扣一颗心（还剩 "+G.lives+" 颗）。"+why+"再对一遍线索投票。");
         }
       };
     });
   }
   render("");
 }
+function openReveal(shadow,wasRight){
+  var kase=G.kase;
+  var recap=kase.clues.slice(0,G.cluesGot).map(function(c){
+    return "✓ "+esc(c.why)+" —— <b>"+esc(c.en)+"</b>";
+  }).join("<br>");
+  var m=openModal('<span class="qtype danger">🎭 影子现身</span>'+
+    '<div class="reveal-egg">🥚'+shadow.face+' ➜ 👻</div>'+
+    '<h2 style="text-align:center">影子就是 '+shadow.name+'！</h2>'+
+    '<p class="sub" style="text-align:center">他整局都守在'+shadow.roomIcon+shadow.roomName+'（城堡'+
+      (shadow.side==="left"?"左":"右")+(shadow.floor==="top"?"上":"下")+'角），头上是'+shadow.acc+
+      '。影子化身追你的时候，他的角落是空的——那就是他本人！</p>'+
+    '<div class="cluebox">'+recap+'<br>四个人里，只有他全部对得上。</div>'+
+    '<p class="sub" style="margin-top:12px;text-align:center">投票奖励 +300 分。但影子大王还在中央竞技场等你，打败他才算通关！</p>'+
+    '<button class="primarybtn" id="revealGo">去竞技场决战 ⚔️</button>',true);
+  confetti(50);sndFanfare();
+  m.querySelector("#revealGo").onclick=function(){
+    closeModal();G.phase="arena";G.busy=false;G.target=null;
+    /* 真影子离场，剩下三个队友还在原地 */
+    G.npcs=G.npcs.filter(function(n){return n.idx!==shadow.idx;});
+    updateHUD();updateTaskBtn(true);lastTs=performance.now();
+    showBanner("⚔️ BOSS 在中央竞技场，冲过去！",3200,true);
+  };
+}
 function shadowMeeting(asked,right){
   if(asked===0){
     var m=openModal('<span class="qtype danger">🚨 紧急会议</span><h2>大家怀疑有影子！</h2>'+
-      '<p class="sub">侦探们正在互相盘问。你要连答对 2 道单词题，装作一直在认真做机关，才能蒙混过关。答错一道就会露馅。</p>'+
+      '<p class="sub">侦探们正在互相盘问。你就是影子本人，要连答对 2 道单词题，装作一直在认真做机关，才能蒙混过关。</p>'+
       '<button class="primarybtn" id="meetGo">开始发言 ▶</button>');
     m.querySelector("#meetGo").onclick=function(){shadowMeeting(1,0);};
     return;
@@ -3157,12 +4021,58 @@ function shadowMeeting(asked,right){
     right++;
     if(right>=2){
       G.score+=300;G.coins+=Math.round(30*coinMul());updateHUD();
-      settle(true,"蒙混过关！没人怀疑你，潜伏行动大成功。");
+      var m=openModal('<span class="qtype">🌑 蒙混过关</span><h2>没人怀疑你！</h2>'+
+        '<p class="sub">但巡逻队长堵在了中央竞技场。打败他，你才能带着城堡的秘密离开。</p>'+
+        '<button class="primarybtn" id="smGo">去竞技场决战 ⚔️</button>');
+      m.querySelector("#smGo").onclick=function(){
+        closeModal();G.phase="arena";G.busy=false;G.target=null;
+        updateHUD();updateTaskBtn(true);lastTs=performance.now();
+      };
     }else{
       toast("第一题答对了，再答对一题就过关");
       shadowMeeting(asked+1,right);
     }
   });
+}
+function startBossFight(){
+  if(G.phase!=="arena")return;
+  G.phase="fight";G.busy=true;G.target=null;
+  var bossName=G.role==="shadow"?"巡逻队长":"影子大王";
+  var m=openModal('<span class="qtype danger">⚔️ BOSS 战</span>'+
+    '<div class="reveal-egg">'+(G.role==="shadow"?"🚔👑":"👻👑")+'</div>'+
+    '<h2 style="text-align:center">'+bossName+'出现了！</h2>'+
+    '<div class="bosshp">👑 '+bossName+'　'+"❤️".repeat(G.bossHp)+
+    '<div class="track"><i style="width:100%"></i></div></div>'+
+    '<p class="sub" style="text-align:center">全部题型轮着来：选中文、听音、拼词、句子、闪卡……<br>答对扣他一滴血，答错你掉一颗心（你还剩 '+G.lives+' 颗）。最后一滴血是决战题！</p>'+
+    '<button class="primarybtn" id="bossGo">开打 ⚔️</button>');
+  beep(98,.6,"sawtooth",.12);
+  m.querySelector("#bossGo").onclick=function(){closeModal();bossRound();};
+}
+function bossRound(){
+  if(!G||G.over)return;
+  var types=["choice","listen","spell","sentence","flash","belt","rhythm"];
+  var final=G.bossHp===1;
+  var type=final?"sentence":types[G.bossRound%types.length];
+  G.bossRound++;
+  var bossName=G.role==="shadow"?"巡逻队长":"影子大王";
+  askQuestion("boss",function(correct){
+    if(!G||G.over)return;
+    if(correct){
+      G.bossHp--;G.tasksDone++;updateHUD();
+      if(G.bossHp<=0){
+        settle(true,G.role==="shadow"?"巡逻队长被你的单词打懵了！你带着城堡的秘密扬长而去。🌑":
+          "最后一击命中，影子大王化成一堆星星！城堡重新亮了起来，你是真正的单词之王。👑");
+        return;
+      }
+      showBanner("⚔️ 命中！"+bossName+"还剩 "+G.bossHp+" 滴血",1800,true);
+      setTimeout(bossRound,420);
+    }else{
+      G.lives--;updateHUD();
+      if(G.lives<=0){settle(false,bossName+"太强了……错词本里复习一下，再来决战！");return;}
+      showBanner("💥 "+bossName+"反击！你还剩 "+G.lives+" 颗心",2000);
+      setTimeout(bossRound,420);
+    }
+  },{type:type,final:final,bossName:bossName});
 }
 function settle(win,reason){
   if(!G||G.over)return;
@@ -3668,7 +4578,7 @@ function bindControls(){
     drag={sx:pt.sx,sy:pt.sy,moved:false,mini:pt.mini};
     if(!pt.mini){
       var room=roomAt(pt.x,pt.y);
-      if(room&&G.curRoom===room&&!room.done){drag=null;tryTask();return;}
+      if(room&&G.curRoom===room&&isActionable(room)){drag=null;tryTask();return;}
       if(room){
         /* 整个房间都是大按钮：点哪儿都跑到房间中间，学习机上不怕点偏 */
         G.target={x:room.x+room.w/2,y:room.y+room.h/2+20};
