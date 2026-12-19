@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>七年级英语单词大冒险</title>
 <style>
@@ -37,7 +37,7 @@ radial-gradient(circle at 70% 88%,rgba(255,255,255,.22) 0 34px,transparent 35px)
 radial-gradient(circle at 30% 92%,rgba(255,255,255,.18) 0 14px,transparent 15px)}
 .hero h1{position:relative;z-index:2;margin:0;font-weight:900;font-size:clamp(34px,7.5vw,58px);line-height:1.12;letter-spacing:2px;
 text-shadow:0 3px 0 rgba(90,0,90,.45),0 8px 22px rgba(0,0,0,.35)}
-.hero h1 .hl{color:#ffe94d}.hero h1 .hl2{color:#5ffbe0}
+.hero h1 .hl{color:#d97c00}.hero h1 .hl2{color:#07876a}
 .hero p{position:relative;z-index:2;color:#fff;margin:10px 0 0;font-size:15px;line-height:1.7;max-width:620px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .hero-art{position:absolute;right:2px;bottom:0;width:min(320px,46vw);z-index:1;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -66,7 +66,7 @@ transition:transform .12s;overflow:hidden}
 .level .lv-ico{font-size:34px;line-height:1.1;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .level b{display:block;font-size:15px;margin-top:4px}
 .level small{display:block;font-size:11px;opacity:.92;margin-top:3px;line-height:1.45}
-.level .stars{color:#ffe94d;font-size:13px;letter-spacing:2px;min-height:17px;display:block}
+.level .stars{color:#d97c00;font-size:13px;letter-spacing:2px;min-height:17px;display:block}
 .level.on{border-color:#fff;box-shadow:0 0 0 3px #ffe94d,0 10px 24px rgba(0,0,0,.4);transform:translateY(-3px)}
 .level.locked{filter:grayscale(.85) brightness(.65)}
 .level .lock{position:absolute;top:6px;right:6px;font-size:20px;background:rgba(10,0,40,.45);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
@@ -112,7 +112,7 @@ background:linear-gradient(180deg,#ffe94d,#ff9d0a);box-shadow:0 7px 0 #b95e00,0 
 .claim{border:2px solid #fff;border-radius:12px;padding:10px 16px;font-weight:900;min-height:44px;background:linear-gradient(180deg,#ffe94d,#ffb020);color:#4a2400;box-shadow:0 4px 0 #b95e00}
 .claim:disabled{background:rgba(255,255,255,.15);color:var(--muted);box-shadow:none;border-color:transparent}
 .howto{color:#e8dcff;font-size:14px;line-height:1.95;margin:0;padding-left:20px}
-.howto b{color:#ffe94d}
+.howto b{color:#d97c00}
 .foot{color:#cbb8ff;font-size:12px;text-align:center;margin-top:18px;line-height:1.8}
 .foot a{color:#8ff3ff}
 /* ===== Game ===== */
@@ -147,7 +147,7 @@ background:linear-gradient(180deg,#3ee6a8,#0aa86e);color:#04352a;box-shadow:0 6p
 #taskBtn small{display:block;font-size:12px;font-weight:600;opacity:.9}
 .tip{color:#d9c8ff;font-size:12px;text-align:center;margin-top:8px}
 #rotateTip{display:none}
-@media (orientation:portrait) and (max-width:640px){#rotateTip{display:block;color:#ffe94d;font-size:12.5px;text-align:center;margin-top:6px;font-weight:700}}
+@media (orientation:portrait) and (max-width:640px){#rotateTip{display:block;color:#d97c00;font-size:12.5px;text-align:center;margin-top:6px;font-weight:700}}
 @media (orientation:landscape) and (max-height:560px){
   #gameScreen{padding-top:6px}.hud{margin-bottom:5px}.hud .cell{min-height:38px;padding:3px 10px}.hudbtn{min-height:38px}
   .mapbox{max-width:calc((100vh - 196px)*1.6);margin:0 auto}.controls{margin-top:6px}
@@ -173,7 +173,7 @@ box-shadow:0 24px 60px rgba(0,0,0,.55);touch-action:pan-y;-webkit-overflow-scrol
 .opts{display:grid;gap:10px}
 .opt{background:rgba(255,255,255,.13);border:3px solid rgba(255,255,255,.3);color:#fff;border-radius:16px;padding:15px 16px;font-size:17.5px;text-align:left;min-height:58px;font-weight:700;transition:transform .1s}
 .opt:active{transform:scale(.98);border-color:var(--cyan)}
-.opt.right{background:linear-gradient(145deg,#0aa86e,#12c2a0);border-color:#5ffbe0;color:#eafff6}
+.opt.right{background:linear-gradient(145deg,#0aa86e,#12c2a0);border-color:#07876a;color:#eafff6}
 .opt.wrong{background:linear-gradient(145deg,#d81b3c,#ff5a3c);border-color:#ffb3ba;color:#fff}
 .opt:disabled{cursor:default;opacity:.95}
 .feedback{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.7;display:none;font-weight:600}
@@ -190,8 +190,8 @@ box-shadow:0 24px 60px rgba(0,0,0,.55);touch-action:pan-y;-webkit-overflow-scrol
 .matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .matchcol{display:grid;gap:10px;align-content:start}
 .mitem{background:rgba(255,255,255,.13);border:3px solid rgba(255,255,255,.3);color:#fff;border-radius:14px;padding:13px 10px;font-size:16px;min-height:56px;font-weight:800;word-break:break-word}
-.mitem.sel{border-color:#ffe94d;background:rgba(255,194,28,.35);transform:scale(1.04)}
-.mitem.done{background:linear-gradient(145deg,#0aa86e,#12c2a0);border-color:#5ffbe0;opacity:.8}
+.mitem.sel{border-color:#d97c00;background:rgba(255,194,28,.35);transform:scale(1.04)}
+.mitem.done{background:linear-gradient(145deg,#0aa86e,#12c2a0);border-color:#07876a;opacity:.8}
 .mitem.shake{animation:shake .35s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .listrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px dashed rgba(255,255,255,.18)}
@@ -213,10 +213,10 @@ label.flabel{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
 .suspect .face{font-size:32px;line-height:1}
 .suspect b{display:block;font-size:17px;margin:6px 0 3px}
 .suspect span{font-size:12.5px;line-height:1.6;display:block;opacity:.95}
-.suspect:active{border-color:#ffe94d}
+.suspect:active{border-color:#d97c00}
 .suspect.elim{opacity:.4}
 .cluebox{background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:16px;padding:13px 16px;line-height:1.9;font-size:14.5px}
-.cluebox b{color:#ffe94d}
+.cluebox b{color:#d97c00}
 .result-num{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
 .result-num div{background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.28);border-radius:16px;padding:12px 6px;text-align:center}
 .result-num b{font-size:22px;display:block}.result-num span{font-size:11px;color:var(--muted)}
@@ -232,7 +232,7 @@ padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:800;opacity:0
 .belt .beltitem{position:absolute;top:12px;left:0;background:linear-gradient(145deg,#ffe94d,#ffb020);color:#4a2400;font-weight:900;font-size:21px;border-radius:14px;padding:9px 20px;border:3px solid #fff;white-space:nowrap;animation:beltmove linear forwards;box-shadow:0 6px 14px rgba(0,0,0,.35)}
 @keyframes beltmove{from{transform:translateX(-110%)}to{transform:translateX(560px)}}
 .bubbles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 4px}
-.bubble{border:3px solid #fff;border-radius:50%;width:118px;height:118px;font-size:17px;font-weight:900;color:#fff;padding:10px;word-break:break-word;animation:bob 1.6s ease-in-out infinite;box-shadow:inset -8px -10px 0 rgba(0,0,0,.18),0 10px 20px rgba(0,0,0,.35)}
+.bubble{border:3px solid #fff;border-radius:50%;width:96px;height:96px;font-size:17px;font-weight:900;color:#fff;padding:10px;word-break:break-word;animation:bob 1.6s ease-in-out infinite;box-shadow:inset -8px -10px 0 rgba(0,0,0,.18),0 10px 20px rgba(0,0,0,.35)}
 .bubble:nth-child(2){animation-delay:.25s}.bubble:nth-child(3){animation-delay:.5s}
 .bubble.right{background:linear-gradient(145deg,#0aa86e,#12c2a0)!important}
 .bubble.wrong{background:linear-gradient(145deg,#d81b3c,#ff5a3c)!important}
@@ -256,7 +256,7 @@ background:linear-gradient(120deg,#d81b3c,#ff5a3c 45%,#ff9d0a);box-shadow:0 14px
 .vs-banner-main{flex:1;min-width:0}
 .vs-banner-main>b{font-size:19px;text-shadow:0 2px 6px rgba(0,0,0,.35)}
 .vs-banner-main p{margin:5px 0 12px;font-size:14px;line-height:1.65;text-shadow:0 1px 4px rgba(0,0,0,.3)}
-.vs-score{color:#ffe94d;font-size:17px}
+.vs-score{color:#d97c00;font-size:17px}
 .vs-banner-btns{display:flex;gap:10px;flex-wrap:wrap}
 .vs-accept{border:3px solid #fff;border-radius:16px;padding:12px 26px;font-size:17px;font-weight:900;min-height:52px;
 background:linear-gradient(180deg,#ffe94d,#ff9d0a);color:#4a1600;box-shadow:0 5px 0 #b95e00}
@@ -273,7 +273,7 @@ background:linear-gradient(180deg,#ffe94d,#ff9d0a);color:#4a1600;box-shadow:0 5p
 .vsbtn.duel{background:linear-gradient(145deg,#d81b3c,#7b3cff)}
 .vs-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;margin-bottom:7px;
 background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18)}
-.vs-row.top1{background:linear-gradient(100deg,rgba(255,233,77,.4),rgba(255,157,10,.22));border-color:#ffe94d}
+.vs-row.top1{background:linear-gradient(100deg,rgba(255,233,77,.4),rgba(255,157,10,.22));border-color:#d97c00}
 .vs-row.top2{background:linear-gradient(100deg,rgba(220,230,255,.32),rgba(160,180,230,.16));border-color:rgba(255,255,255,.55)}
 .vs-row.top3{background:linear-gradient(100deg,rgba(255,170,100,.3),rgba(200,110,50,.16));border-color:rgba(255,180,120,.6)}
 .vs-row.mine{border-color:#2ee6ff;box-shadow:0 0 0 2px rgba(46,230,255,.55)}
@@ -283,8 +283,8 @@ background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18)}
 .vs-who small{color:var(--muted);font-size:12px;display:block;margin-top:2px;line-height:1.5}
 .vs-me{background:#2ee6ff;color:#04303c;border-radius:999px;font-size:11px;padding:1px 8px;vertical-align:2px}
 .vs-pts{text-align:right;flex:0 0 auto}
-.vs-pts b{font-size:20px;color:#ffe94d;display:block;line-height:1.1}
-.vs-pts small{color:#ffe94d;font-size:12px;letter-spacing:1px}
+.vs-pts b{font-size:20px;color:#d97c00;display:block;line-height:1.1}
+.vs-pts small{color:#d97c00;font-size:12px;letter-spacing:1px}
 .vs-board-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:13.5px}
 .vs-board-foot span{flex:1;min-width:140px}
 .vs-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:14px 0;
@@ -295,10 +295,202 @@ background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:2
 .vs-side.winner .vs-egg{animation:vsjump .8s ease-in-out infinite}
 .vs-side.loser{opacity:.75}
 .vs-side b{display:block;font-size:15px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vs-side .vs-num{font-size:27px;font-weight:900;color:#ffe94d;line-height:1.15}
+.vs-side .vs-num{font-size:27px;font-weight:900;color:#d97c00;line-height:1.15}
 .vs-side small{color:var(--muted);font-size:11.5px}
 .vs-mid{font-size:20px;font-weight:900;color:#ff8fb2;text-align:center}
 @media (prefers-reduced-motion:reduce){.vs-banner,.vs-banner-egg,.vs-side.winner .vs-egg{animation:none}}
+
+/* ===== v2.0 明亮派对大厅：天空蓝/薄荷绿/奶油黄/蜜桃粉，果冻按钮+彩色描边 ===== */
+:root{--ink:#37265e;--muted:#6a5c94;--panel:rgba(255,255,255,.94);--panel2:#eef5ff;
+--line:#cdbcf5;--cyan:#0077a8;--pink:#e91e7a;--amber:#c96a00;--green:#07876a;--red:#d81b3c;--violet:#7b3cff}
+body{background:
+radial-gradient(180px 70px at 12% 6%,rgba(255,255,255,.95) 55%,transparent 72%),
+radial-gradient(240px 84px at 86% 4%,rgba(255,255,255,.9) 55%,transparent 72%),
+radial-gradient(150px 60px at 62% 14%,rgba(255,255,255,.75) 55%,transparent 72%),
+radial-gradient(520px 380px at 100% 42%,rgba(255,183,197,.75),transparent 65%),
+radial-gradient(560px 420px at 0% 58%,rgba(140,240,205,.8),transparent 65%),
+radial-gradient(700px 460px at 50% 108%,rgba(255,220,130,.9),transparent 65%),
+linear-gradient(180deg,#63c8ff 0%,#9fe3ff 22%,#c9f3e4 52%,#fff0c4 82%,#ffd9c2 100%);
+background-attachment:fixed}
+.hero{border:4px solid #fff;border-radius:34px;
+background:linear-gradient(180deg,#3db4f2 0%,#79d4ff 46%,#b9efff 72%,#8fe3a8 72.5%,#5fcf7e 100%);
+box-shadow:0 8px 0 rgba(38,110,180,.35),0 20px 40px rgba(38,90,160,.35),inset 0 3px 0 rgba(255,255,255,.8)}
+.hero::before{background:
+radial-gradient(90px 34px at 16% 16%,rgba(255,255,255,.98) 58%,transparent 72%),
+radial-gradient(120px 40px at 78% 10%,rgba(255,255,255,.95) 58%,transparent 72%),
+radial-gradient(70px 28px at 52% 30%,rgba(255,255,255,.85) 58%,transparent 72%),
+radial-gradient(circle at 92% 34%,#ffe94d 0 26px,rgba(255,233,77,.45) 27px 40px,transparent 41px),
+radial-gradient(circle at 6% 88%,#ff8fb2 0 7px,transparent 8px),
+radial-gradient(circle at 38% 94%,#fff 0 6px,transparent 7px),
+radial-gradient(circle at 66% 86%,#ffe94d 0 7px,transparent 8px)}
+.hero h1{color:#fff;text-shadow:0 3px 0 #2b6cb8,3px 0 0 #2b6cb8,-3px 0 0 #2b6cb8,0 -3px 0 #2b6cb8,0 9px 0 rgba(23,74,140,.35),0 14px 26px rgba(0,60,120,.35)}
+.hero h1 .hl{color:#ffe94d}.hero h1 .hl2{color:#ff9ec4}
+.hero p{color:#173a63;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.verbadge{position:relative;z-index:2;display:inline-block;background:linear-gradient(180deg,#fff,#ffe9f3);
+color:#c2185b;border:3px solid #ff8fb2;border-radius:999px;padding:5px 16px;font-size:13px;font-weight:900;
+letter-spacing:1px;box-shadow:0 4px 0 rgba(194,24,91,.4);margin-bottom:12px;transform:rotate(-2deg)}
+.stat{background:linear-gradient(180deg,#fff,#fff6df);border:3px solid #fff;outline:2px solid rgba(43,108,184,.25);
+border-radius:20px;box-shadow:0 5px 0 rgba(23,74,140,.3)}
+.stat b{color:#37265e}.stat span{color:#6a5c94;font-weight:700}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,248,232,.96));border:3px solid #fff;
+border-radius:30px;box-shadow:0 6px 0 rgba(123,80,200,.22),0 16px 34px rgba(70,90,180,.2)}
+.card h2{color:#37265e;font-size:21px}
+.chip{background:#eef5ff;border:3px solid #b9d4ff;color:#37265e;box-shadow:0 4px 0 #b9d4ff;border-radius:999px}
+.chip small{color:#6a5c94}
+.chip.on{background:linear-gradient(180deg,#ffe94d,#ffb020);color:#5c2e00;border-color:#fff;outline:2px solid #f0a500;box-shadow:0 4px 0 #c77400}
+.chip.on small{color:#7a4a00}
+/* 选课本 */
+.bookrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.bookrow{grid-template-columns:1fr}}
+.bookcard{position:relative;text-align:left;border:4px solid #fff;border-radius:26px;padding:18px 16px 15px;color:#fff;min-height:128px;
+transition:transform .12s;box-shadow:0 7px 0 rgba(60,40,120,.3),inset 0 3px 0 rgba(255,255,255,.55)}
+.bookcard:nth-child(1){background:linear-gradient(150deg,#2ec4a6,#079e7e 60%,#05856d)}
+.bookcard:nth-child(2){background:linear-gradient(150deg,#4da3ff,#2470e0 60%,#1756b8)}
+.bookcard:nth-child(3){background:linear-gradient(150deg,#ff8fb2,#e91e7a 55%,#b3127e)}
+.bookcard:active{transform:translateY(4px) scale(.98);box-shadow:0 2px 0 rgba(60,40,120,.3)}
+.bookcard .bk-ico{font-size:38px;display:block;line-height:1.1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.bookcard b{display:block;font-size:20px;margin:5px 0 3px;text-shadow:0 2px 4px rgba(0,0,0,.3)}
+.bookcard span:not(.bk-ico){display:block;font-size:13px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bookcard small{display:inline-block;margin-top:8px;background:rgba(255,255,255,.92);color:#37265e;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:900}
+.bookcard.on{outline:4px solid #ffe94d;transform:translateY(-4px) rotate(-.6deg)}
+.bookcard.on::after{content:"✓ 正在练";position:absolute;top:10px;right:10px;background:#ffe94d;color:#5c2e00;
+font-size:12px;font-weight:900;border-radius:999px;padding:4px 12px;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.soonrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.soonchip{background:#e9e4f5;color:#8a7db0;border:2px dashed #c4b6e8;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800}
+.level,.diff,.role,.menubtn,.vsbtn{border-color:#fff;box-shadow:0 6px 0 rgba(60,40,120,.28),inset 0 3px 0 rgba(255,255,255,.45);border-radius:24px}
+.level b,.diff b,.role b,.menubtn,.vsbtn{text-shadow:0 2px 4px rgba(0,0,0,.32)}
+.level small,.diff span,.role span{font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.level.on,.diff.on,.role.on{border-color:#fff;outline:4px solid #ffe94d;box-shadow:0 8px 0 rgba(60,40,120,.3),0 14px 28px rgba(60,40,120,.3)}
+.level.locked{filter:grayscale(.7) brightness(1.12)}
+.level .stars{color:#ffe94d;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.diff.easy{background:linear-gradient(150deg,#2ec4a6,#079e7e 65%,#05856d)}
+.diff.normal{background:linear-gradient(150deg,#4da3ff,#5b4de0 70%,#4b2ec4)}
+.diff.hard{background:linear-gradient(150deg,#ff7a5c,#e91e5a 65%,#b3124e)}
+.role.det{background:linear-gradient(150deg,#22b8e6,#1776c8 70%,#125a9e)}
+.role.shd{background:linear-gradient(150deg,#9b5cff,#5b2ee5 65%,#3d1478)}
+.bigbtn{border:4px solid #fff;border-radius:28px;background:linear-gradient(180deg,#ffe94d,#ff9d0a);
+box-shadow:0 8px 0 #c77400,0 18px 34px rgba(255,157,10,.45),inset 0 3px 0 rgba(255,255,255,.8)}
+.menubtn .badge{background:#fff;color:#d81b72}
+.mb1{background:linear-gradient(150deg,#ff7ab0,#e91e7a 65%,#b3127e)}.mb2{background:linear-gradient(150deg,#ffb03a,#f06a00 65%,#c45200)}
+.mb3{background:linear-gradient(150deg,#22c8b8,#0786b8 65%,#066a94)}.mb4{background:linear-gradient(150deg,#9b5cff,#5b2ee5 65%,#3d1478)}
+.vsbtn.board{background:linear-gradient(150deg,#ffb03a,#f06a00 65%,#c45200)}
+.vsbtn.duel{background:linear-gradient(150deg,#ff5a7a,#c2185b 55%,#5b2ee5)}
+.listenbtn{display:flex;align-items:center;gap:16px;width:100%;margin-top:16px;text-align:left;color:#fff;
+border:4px solid #fff;border-radius:28px;padding:18px 20px;min-height:92px;
+background:linear-gradient(120deg,#22b8e6,#2470e0 45%,#7b3cff 100%);
+box-shadow:0 8px 0 rgba(40,60,160,.45),0 18px 34px rgba(36,112,224,.35),inset 0 3px 0 rgba(255,255,255,.55)}
+.listenbtn:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(40,60,160,.45)}
+.listenbtn .lb-ico{font-size:46px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));animation:bob 2.2s ease-in-out infinite}
+.listenbtn .lb-main{flex:1;min-width:0}
+.listenbtn b{font-size:24px;letter-spacing:2px;text-shadow:0 2px 5px rgba(0,0,0,.35)}
+.listenbtn small{display:block;font-size:13.5px;font-weight:700;margin-top:4px;line-height:1.55;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.listenbtn .lb-go{background:#ffe94d;color:#5c2e00;border:3px solid #fff;border-radius:50%;width:52px;height:52px;flex:0 0 52px;
+display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 0 #c77400}
+.daily-item{border-bottom:2px dashed #e3d5ff}
+.bar{background:#e7ddff}
+.claim:disabled{background:#eee8fa;color:#9a8cbd;border-color:#ddd2f5}
+.howto{color:#4a3a75}.howto b{color:#c2185b}
+.foot{color:#5d5185;font-weight:600}.foot a{color:#006d9e}
+.srcbadge{background:#e6f0ff;color:#1756b8;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:800}
+/* 游戏 */
+.hud .cell{background:linear-gradient(180deg,#fff,#fff6df);border:3px solid #fff;outline:2px solid rgba(123,80,200,.22);border-radius:18px;box-shadow:0 4px 0 rgba(123,80,200,.25)}
+.hud .cell b{color:#37265e}
+#hearts{color:#e91e5a;text-shadow:none}
+.hudbtn{border:3px solid #fff;border-radius:18px;box-shadow:0 4px 0 rgba(60,40,120,.35)}
+.mapbox{border:5px solid #fff;border-radius:30px;background:#9fe3ff;box-shadow:0 8px 0 rgba(70,90,180,.3),0 20px 40px rgba(70,90,180,.3)}
+.dpad button{border:3px solid #fff;border-radius:20px;background:linear-gradient(150deg,#9b5cff,#5b2ee5);box-shadow:0 5px 0 rgba(60,40,120,.45)}
+.dpad button:active{background:#ffe94d;color:#5c2e00}
+#taskBtn:disabled{background:rgba(255,255,255,.85);color:#8a7db0;border-color:#ddd2f5}
+.tip{color:#5d5185;font-weight:700}
+#rotateTip{color:#b3124e!important}
+/* 弹窗 */
+.overlay{background:rgba(70,45,150,.5)}
+.modal{background:linear-gradient(180deg,#fffdf4,#fff3e0);border:4px solid #fff;outline:3px solid #ffd3a1;border-radius:32px;
+color:var(--ink);box-shadow:0 10px 0 rgba(90,60,160,.35),0 26px 60px rgba(60,40,130,.45)}
+.modal h2{color:#37265e}
+.xbtn{background:linear-gradient(150deg,#ff7ab0,#e91e7a);border:3px solid #fff;color:#fff;border-radius:50%;box-shadow:0 4px 0 rgba(160,10,80,.4);font-weight:900}
+.qword{color:#37265e;text-shadow:0 3px 0 #ffe0b8}
+.qhint{color:#5d5185;font-weight:600}
+.darkroom .qword{color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.6)}
+.darkroom .qhint{color:#ffe9c4}
+.opt{background:#fff;border:3px solid #b9d4ff;color:#37265e;border-radius:20px;box-shadow:0 4px 0 #b9d4ff}
+.opt:active{border-color:#2470e0}
+.opt.right{background:linear-gradient(150deg,#2ec4a6,#079e7e);border-color:#fff;color:#fff;box-shadow:0 4px 0 #05856d}
+.opt.wrong{background:linear-gradient(150deg,#ff5a7a,#d81b3c);border-color:#fff;color:#fff;box-shadow:0 4px 0 #a31230}
+.feedback.ok{background:#d9f7ec;border:3px solid #2ec4a6;color:#065f4c}
+.feedback.no{background:#ffe0e8;border:3px solid #ff7a9e;color:#8c0f30}
+.countbar{background:#e7ddff;border-color:#fff}
+.spellrow input{background:#fff;border-color:#b9d4ff;color:#37265e}
+.mitem{background:#fff;border:3px solid #b9d4ff;color:#37265e;border-radius:18px;box-shadow:0 4px 0 #b9d4ff}
+.mitem.sel{border-color:#f0a500;background:#fff3cf}
+.mitem.done{background:linear-gradient(150deg,#2ec4a6,#079e7e);border-color:#fff;color:#fff}
+.listrow{border-bottom:2px dashed #e3d5ff}
+.smallbtn{background:#efe7ff;border:2px solid #cdbcf5;color:#4b2ec4;border-radius:14px}
+.smallbtn.amber{color:#5c2e00}
+textarea,input[type=text],input[type=number],input[type=password]{background:#fff;border:3px solid #cdbcf5;color:#37265e;border-radius:18px}
+input::placeholder,textarea::placeholder{color:#a294c8}
+.ghostbtn{background:#fff;border:3px solid #cdbcf5;color:#4b2ec4;border-radius:20px;box-shadow:0 4px 0 #ddd2f5}
+.primarybtn,.nextbtn{border-radius:20px}
+.cluebox{background:#f1eaff;border:3px solid #d8c8ff;color:#37265e}
+.cluebox b{color:#c2185b}
+.result-num div{background:#fff;border:3px solid #ffe0b8;border-radius:20px}
+.suspect{border-color:#fff;box-shadow:0 5px 0 rgba(60,40,120,.3)}
+.belt{background:repeating-linear-gradient(90deg,#cdbcf5 0 34px,#b39df0 34px 68px);border-color:#fff}
+.delbtn{background:#ffe0e8;border-color:#ff7a9e;color:#a31230}
+.vs-row{background:#fff;border:3px solid #e3d5ff}
+.vs-row.top1{background:linear-gradient(100deg,#fff3cf,#ffe9a8);border-color:#f0a500}
+.vs-row.top2{background:#eef4ff;border-color:#b9d4ff}
+.vs-row.top3{background:#fff0e4;border-color:#ffc49a}
+.vs-row.mine{border-color:#22b8e6;box-shadow:0 0 0 2px rgba(34,184,230,.5)}
+.vs-pts b{color:#c96a00}.vs-pts small{color:#c96a00}
+.vs-me{background:#22b8e6;color:#04303c}
+.vs-compare{background:#f1eaff;border:3px solid #d8c8ff}
+.vs-side .vs-num{color:#c96a00}.vs-mid{color:#c2185b}
+.vs-banner{border-color:#fff}
+#comboCell b{color:#c96a00}
+/* 听读训练 */
+.lr-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:520px){.lr-modes{grid-template-columns:1fr}}
+.lr-mode{border:4px solid #fff;border-radius:26px;padding:20px 16px;color:#fff;text-align:left;min-height:136px;
+box-shadow:0 7px 0 rgba(60,40,120,.3),inset 0 3px 0 rgba(255,255,255,.5)}
+.lr-mode:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(60,40,120,.3)}
+.lr-mode.hear{background:linear-gradient(150deg,#22b8e6,#2470e0 65%,#1756b8)}
+.lr-mode.read{background:linear-gradient(150deg,#ff8fb2,#e91e7a 60%,#b3127e)}
+.lr-mode .m-ico{font-size:42px;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.lr-mode b{font-size:21px;display:block;margin:6px 0 4px;text-shadow:0 2px 4px rgba(0,0,0,.3)}
+.lr-mode span:not(.m-ico){font-size:13px;font-weight:700;line-height:1.6;display:block;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.lr-prog{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lr-prog .bar{flex:1;margin:0;height:14px;border:2px solid #fff}
+.lr-prog b{color:#6a5c94;font-size:13px;white-space:nowrap}
+.lr-speaker{display:block;margin:6px auto 4px;width:96px;height:96px;border-radius:50%;border:5px solid #fff;font-size:44px;
+background:linear-gradient(160deg,#4dc9ff,#2470e0 70%,#1756b8);box-shadow:0 8px 0 rgba(23,86,184,.55),0 18px 34px rgba(36,112,224,.4),inset 0 4px 0 rgba(255,255,255,.6);
+animation:bob 2s ease-in-out infinite}
+.lr-speaker:active{transform:translateY(5px) scale(.96);box-shadow:0 2px 0 rgba(23,86,184,.55)}
+.lr-playrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}
+.lr-playrow .speakbtn{margin:0}
+.speakbtn.slow{background:linear-gradient(150deg,#9b5cff,#5b2ee5)}
+.lr-sent{font-size:clamp(21px,5vw,29px);font-weight:900;text-align:center;line-height:1.65;color:#37265e;
+background:#fff;border:3px solid #b9d4ff;border-radius:24px;padding:20px 16px;margin:10px 0 14px}
+.lr-sent .blank{display:inline-block;min-width:96px;border-bottom:4px dashed #e91e7a;color:#e91e7a;padding:0 8px}
+.lr-sent .filled{color:#079e7e;border-bottom-color:#079e7e}
+.lr-zh{text-align:center;color:#6a5c94;font-weight:700;font-size:15px;margin:-4px 0 12px}
+.recbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:4px solid #fff;border-radius:22px;
+padding:16px;font-size:18px;font-weight:900;color:#fff;min-height:66px;
+background:linear-gradient(150deg,#ff7a5c,#e91e5a 65%,#b3124e);box-shadow:0 6px 0 rgba(160,10,60,.5)}
+.recbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(160,10,60,.5)}
+.recbtn.recording{animation:recpulse .8s ease-in-out infinite alternate}
+@keyframes recpulse{from{filter:brightness(.92)}to{filter:brightness(1.18)}}
+.recbtn .dot{width:16px;height:16px;border-radius:50%;background:#fff;flex:0 0 16px}
+.recbtn.recording .dot{background:#ffe94d}
+.lr-audio{width:100%;margin-top:12px}
+.lr-stars{display:flex;gap:10px;justify-content:center;margin:8px 0 4px}
+.lr-stars button{background:#fff;border:3px solid #ffe0b8;border-radius:20px;font-size:30px;padding:10px 6px;flex:1;max-width:130px;
+color:#d8c8ff;box-shadow:0 4px 0 #ffe0b8;line-height:1.2}
+.lr-stars button small{display:block;font-size:12px;font-weight:900;color:#6a5c94;margin-top:3px}
+.lr-stars button.on{background:#fff3cf;border-color:#f0a500;color:#f5a400;transform:scale(1.05)}
+.lr-note{background:#eef5ff;border:2px solid #b9d4ff;color:#3d4a7a;border-radius:16px;padding:11px 14px;font-size:13.5px;line-height:1.7;font-weight:600;margin-top:12px}
+@media(max-width:560px){.lr-speaker{width:84px;height:84px;font-size:38px}.lr-playrow{margin:8px 0 12px}.opt{min-height:52px;padding:12px 14px}}
+@media (prefers-reduced-motion:reduce){.listenbtn .lb-ico,.lr-speaker,.recbtn.recording{animation:none}}
 </style>
 </head>
 <body>
@@ -340,8 +532,9 @@ background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:2
   <circle cx="178" cy="140" r="11" fill="#ff4fa3" stroke="#fff" stroke-width="2.5"/>
   <circle cx="28" cy="104" r="9" fill="#2ee6ff" stroke="#fff" stroke-width="2.5"/>
 </svg>
+    <span class="verbadge">v2.0 · 下册+听读版</span>
     <h1>七年级英语<br><span class="hl">单词</span><span class="hl2">大冒险</span> 🚀</h1>
-    <p>影子潜进了彩虹校园！闯过 6 大关卡，在医院、超市、影院、电力室里做英语小机关，躲开追逐，开会投票揪出影子。人教版七年级上册全册词表，共 329 个词条。</p>
+    <p>影子潜进了糖果校园！闯过 6 大关卡做英语小机关，躲开追逐，开会投票揪出影子；还能进「听读训练」听单词、跟读录音。人教版七年级上册 329 词 + 下册 465 词，随便选。</p>
     <div class="statbar">
       <div class="stat"><b class="coin" id="stCoins">0</b><span>🪙 金币（小卖部兑换）</span></div>
       <div class="stat"><b class="rank" id="stRank">青铜侦探</b><span id="stXp">经验 0</span></div>
@@ -351,25 +544,32 @@ background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:2
   </div>
 
   <div class="card">
-    <h2>🗺️ 1. 选关卡</h2>
+    <h2>📚 1. 选课本</h2>
+    <p class="sub">上册、下册随你挑，也可以上下册混在一起练。闯关、听读训练、好友挑战都按这里选的册别出题。</p>
+    <div class="bookrow" id="bookRow"></div>
+    <div class="soonrow" id="soonRow"></div>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ 2. 选关卡</h2>
     <p class="sub">一关比一关刺激：机关更多、影子更快。通关一关解锁下一关，星星和进度都会保存。</p>
     <div class="levelpath" id="levelPath"></div>
   </div>
 
   <div class="card">
-    <h2>⚡ 2. 选难度</h2>
+    <h2>⚡ 3. 选难度</h2>
     <p class="sub">简单练手感，中等正常闯关，高难度金币×1.8——你敢挑战哪一档？</p>
     <div class="diffs" id="diffRow"></div>
   </div>
 
   <div class="card">
-    <h2>📚 3. 选练习范围</h2>
+    <h2>🎯 4. 选练习范围</h2>
     <p class="sub">选一个单元专练，或选「全册混合」随机抽。答错的词会自动进错词本。</p>
     <div class="chips" id="unitChips"></div>
   </div>
 
   <div class="card">
-    <h2>🎭 4. 选身份</h2>
+    <h2>🎭 5. 选身份</h2>
     <p class="sub">两种玩法，练的都是同一套单词。</p>
     <div class="roles">
       <button class="role det on" id="roleDetective"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#12c2a0"/><path d="M13 20 a20 17 0 0 1 34 0Z" fill="#ff4fa3"/><rect x="30" y="15" width="26" height="6" rx="3" fill="#ff4fa3" stroke="#fff"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><b>🔦 好蛋侦探</b>
@@ -380,6 +580,8 @@ background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:2
     <button class="bigbtn" id="startBtn">开始大冒险 ▶</button>
     <button class="speakbtn" id="testSpeakBtn" style="margin-top:14px">🔊 测试发音（点一下听听有没有声音）</button>
   </div>
+
+  <button class="listenbtn" id="listenBtn"><span class="lb-ico">🎧</span><span class="lb-main"><b>听读训练</b><small>听单词选意思、听句子填空，还能跟读录音和原音比一比</small></span><span class="lb-go">▶</span></button>
 
   <div class="vsrow">
     <button class="vsbtn board" id="boardBtn">🏆 排行榜<small>通关成绩排名，看你第几名</small></button>
@@ -410,9 +612,10 @@ background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:2
     </ol>
   </div>
 
-  <p class="foot">词表来源：2024 新版人教版七年级上册英语（Starter Unit 1–3、Unit 1–7），公开词表核对整理，见
-  <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">初中英语单词一站通</a>。
-  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先点上面的「测试发音」，并检查手机媒体音量。</p>
+  <p class="foot">词表来源：2024 新版人教版七年级英语——上册 Starter Unit 1–3、Unit 1–7 共 329 条，下册 Unit 1–8 共 465 条（含词性），公开词表核对整理，见
+  <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">上册词表</a> 与
+  <a href="https://www.vocabpark.com/cz/words/7b" target="_blank" rel="noopener">下册词表</a>（初中英语单词一站通）。
+  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先点上面的「测试发音」，并检查手机媒体音量。听读训练的录音只在这台设备上播放，不会上传。<br>版本 v2.0</p>
 </div>
 
 <div id="gameScreen" class="hidden">
@@ -451,19 +654,70 @@ background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:2
 <script>
 /* ===== 2024新版人教版七年级上册词表（Starter Unit 1-3, Unit 1-7）===== */
 var UNITS=[
-{id:"s1",name:"Starter 1",sub:"Hello!",words:"unit|单元;starter unit|过渡单元;section|部分；地区;greet|招呼；问候;Helen|海伦;Ella|埃拉;Emma|埃玛;Peter|彼得;oh|哦；啊;everyone|每人；所有人;Brown|布朗;PRC|中华人民共和国;PLA|中国人民解放军;VR|虚拟现实;WHO|世界卫生组织;UN|联合国;start|开始；着手;conversation|谈话；交谈;spell|用字母拼；拼写;bell|铃（声）；钟（声）;Miller|米勒"},
-{id:"s2",name:"Starter 2",sub:"Keep Tidy!",words:"bottle|瓶子;eraser|橡皮;key|钥匙；关键;thing|东西；事情;You're welcome|别客气；不用谢"},
-{id:"s3",name:"Starter 3",sub:"Welcome!",words:"fun|乐趣；快乐；有趣的;yard|院子；园圃;carrot|胡萝卜;goose|鹅;count|数数;another|另一；又一（人或事物）;else|其他的；别的;circle|圈出；圆形;look at|看；瞧"},
-{id:"u1",name:"Unit 1",sub:"You and Me",words:"make friends|交朋友;get to know|认识；了解;each|每个；各自;other|另外的人（或物）；其他的;each other|互相；彼此;full|完整的；满的;full name|全名;grade|年级；等级;last name|姓氏;Green|格林;UK|英国;US|美国;Smith|史密斯;classmate|同班同学;class teacher|班主任;first name|名字;mistake|错误；失误;country|国家;same|相同的;twin|双胞胎之一;pot|锅;tofu|豆腐;Lisa|莉萨;Tom|汤姆;hot pot|火锅;Sally|萨莉;Wood|伍德;Sydney|悉尼（澳大利亚城市）;Australia|澳大利亚;Mapo tofu|麻婆豆腐;need|需要;parrot|鹦鹉;guitar|吉他;tennis|网球；网球运动;play the guitar|弹吉他;Beijing roast duck|北京烤鸭;Singapore|新加坡;the Great Wall|长城;Pauline|保利娜;Lee|李;Coco|可可;London|伦敦（英国首都）;would|想；将会;would like to|愿意；喜欢;information|信息；消息;hobby|业余爱好;re|关于；事由"},
-{id:"u2",name:"Unit 2",sub:"We're Family!",words:"mean|意思是；打算;David|戴维;Jim|吉姆;husband|丈夫;bat|球棒；球拍;ping-pong bat|乒乓球拍;play ping-pong|打乒乓球;together|在一起；共同;every day|每天;spend|花（时间、钱等）;a lot of|大量；许多;hey|嘿；喂;really|非常；确实；真正地;member|成员；会员;activity|活动;chess|国际象棋;Chinese chess|中国象棋;a lot|很；非常;Kate|凯特;grandparent|祖父（母）；外祖父（母）;funny|好笑的；奇怪的;laugh|笑；发笑;different|不同的;have fun|玩得高兴;hat|帽子;handsome|英俊的;knee|膝；膝盖;at night|在夜晚;grandchild|（外）孙子；（外）孙女;Lily|莉莉;Ireland|爱尔兰;Fred|弗雷德;Sam|萨姆;Jane|简;Jack|杰克;Sarah|萨拉;Oscar|奥斯卡;Lucy|露西;son|儿子;listen to|听；倾听;next to|紧邻；在……近旁"},
-{id:"u3",name:"Unit 3",sub:"My School",words:"hall|礼堂；大厅;dining hall|餐厅;in front of|在……前面;building|建筑物；房子;in the middle of|在……中间;across|在对面；横过;across from|在对面;centre|中心；中央;gym|体育馆；健身房;field|场地；田地;sports field|运动场;office|办公室;large|大的；大号的;special|特别的；特殊的;smart|智能的；聪明的;whiteboard|白板；白色书写板;put up|张贴；搭建；举起;important|重要的;notice|通知；注意；注意到;locker|有锁存物柜；寄物柜;drawer|抽屉;at the back of|在（……）后面;corner|角；墙角；街角;bookcase|书架；书柜;screen|屏幕；银幕;at school|在学校;different from|与……不一样;modern|现代的；当代的;do exercises|做体操;amazing|令人惊奇的;raise|使升高；提高;flag|旗；旗帜;most|大多数；最多;change|改变；变化;seat|座位;delicious|美味的；可口的;How about|……怎么样？;yours|你的；您的;send|发送；邮寄;Flora|弗洛拉;similar|类似的；相像的;similar to|和……相似;sound|听起来；好像；声音;bye for now|再见"},
-{id:"u4",name:"Unit 4",sub:"My Favourite Subject",words:"biology|生物学;IT|信息技术;geography|地理（学）;history|历史；历史课;boring|乏味的；令人生厌的;useful|有用的；有益的;exciting|令人激动的；使人兴奋的;past|过去；过去的;good with|善于应付……的;number|数字；号码;help with|帮助做（某事）;reason|原因；理由;Baker|贝克;good at|擅长;remember|记住；记起;as|如同；作为;Mike|迈克;Davis|戴维斯;Canada|加拿大;AM|上午;PM|下午；午后;French|法语；法国的;excellent|优秀的；极好的;instrument|乐器；器械；工具;singer|歌手;future|将来；未来;in the future|将来；未来;term|学期;work out|计算出；解决;problem|难题；困难;in class|在课堂上;magic|魔法；魔力；魔术;life|生活；生命;scientist|科学家;both|两个；两个都"},
-{id:"u5",name:"Unit 5",sub:"Fun Clubs",words:"club|俱乐部；社团;join|参加；加入;choose|选择；挑选;drama|戏剧；戏剧表演;play Chinese chess|下中国象棋;feeling|感觉；情感;news|消息；新闻;musical|音乐的；有音乐天赋的;musical instrument|乐器;exactly|正是如此；准确地;violin|小提琴;drum|鼓;ability|能力；才能;paint|用颜料画；油漆;climb|攀登；爬;even|甚至；连；愈加;Linda|琳达;more|更多（的）;act|扮演；行动;act out|表演;at home|在家里;interested|感兴趣的;interested in|对……感兴趣;nature|自然界；大自然;hike|远足；徒步旅行;beef|牛肉;soon|不久；很快;than|比;more than|多于;mind|头脑；心思;fall|掉落；跌倒；秋天;fall in love with|爱上……;take photos|拍照;collect|收集；采集;insect|昆虫;discover|发现；发觉;wildlife|野生动物；野生生物;Alice|爱丽丝;Bill|比尔;Jenny|珍妮"},
-{id:"u6",name:"Unit 6",sub:"A Day in the Life",words:"make use of|使用……；利用……;quarter|一刻钟；四等份之一;shower|淋浴；淋浴器;take a shower|淋浴;get dressed|穿衣服;brush|刷；刷子；画笔;tooth|牙齿;duty|值班；职责;on duty|值班;usually|通常地；一般地;get up|起床；站起;reporter|记者;around|大约；环绕；到处;homework|家庭作业;go to bed|上床睡觉;saying|谚语；格言;rise|起床；升起；增长;stay|停留；保持;routine|常规;restaurant|餐馆；餐厅;housework|家务劳动;while|一段时间；一会儿;weekend|周末;at weekends|在周末;daily|每日的；日常的;daily routine|日常生活;only|只；仅;break|休息；间断;Finnish|芬兰语；芬兰的;finish|结束；完成;hockey|曲棍球;ice hockey|冰球运动;already|已经；早已;dark|昏暗的；深色的;outside|在外面；外面的;part|部分;everyday|每天的；日常的;prepare|把……预备好；准备;prepare for|为……做准备;Timo|蒂莫;Halla|哈拉;Helsinki|赫尔辛基（芬兰首都）;Finland|芬兰;home economics|家政学；家庭经济学"},
-{id:"u7",name:"Unit 7",sub:"Happy Birthday!",words:"celebrate|庆祝；庆贺;William Shakespeare|威廉·莎士比亚;Florence Nightingale|弗洛伦斯·南丁格尔;National Day|国庆节;CPC Founding Day|中国共产党建党纪念日;PLA Day|中国人民解放军建军节;surprise|惊奇；惊讶;something|某事；某物;sale|出售；销售;kilo|千克；公斤;yogurt|酸奶;total|总数；合计;price|价格;balloon|气球;chocolate|巧克力;pizza|比萨饼;list|名单；清单;own|自己的；本人的;example|例子；范例;for example|例如;language|语言;international|国际的;mark|做记号；纪念；打分;national|国家的；民族的;found|创建；创立;meaningful|有意义的；重要的;make a wish|许愿;celebration|庆典；庆祝（活动）;post|帖子；邮政；发布;contact|联系；接触;symbol|象征；符号;take a photo|拍照;village|村庄；村镇;grow|成长；长大；增长;blow|吹；刮;blow out|吹灭;Judy|朱迪;Clark|克拉克;enjoy|享受……的乐趣；喜欢;height|身高；高度;later|以后（的）；后来（的）;next time|下次;whom|谁；什么人"}
+{id:"s1",name:"Starter 1",sub:"Hello!",words:"unit|单元|n.;starter unit|过渡单元|短语;section|部分；地区|n.;greet|招呼；问候|v.;Helen|海伦|专有;Ella|埃拉|专有;Emma|埃玛|专有;Peter|彼得|专有;oh|哦；啊|interj.;everyone|每人；所有人|pron.;Brown|布朗|专有;PRC|中华人民共和国|专有;PLA|中国人民解放军|专有;VR|虚拟现实|专有;WHO|世界卫生组织|专有;UN|联合国|专有;start|开始；着手|v.;conversation|谈话；交谈|n.;spell|用字母拼；拼写|v.;bell|铃（声）；钟（声）|n.;Miller|米勒|专有"},
+{id:"s2",name:"Starter 2",sub:"Keep Tidy!",words:"bottle|瓶子|n.;eraser|橡皮|n.;key|钥匙；关键|n.;thing|东西；事情|n.;You're welcome|别客气；不用谢|"},
+{id:"s3",name:"Starter 3",sub:"Welcome!",words:"fun|乐趣；快乐；有趣的|n. / adj.;yard|院子；园圃|n.;carrot|胡萝卜|n.;goose|鹅|n.;count|数数|v.;another|另一；又一（人或事物）|adj. & pron.;else|其他的；别的|adv.;circle|圈出；圆形|v. / n.;look at|看；瞧|短语"},
+{id:"u1",name:"Unit 1",sub:"You and Me",words:"make friends|交朋友|短语;get to know|认识；了解|短语;each|每个；各自|adj. & pron.;other|另外的人（或物）；其他的|pron. / adj.;each other|互相；彼此|短语;full|完整的；满的|adj.;full name|全名|短语;grade|年级；等级|n.;last name|姓氏|短语;Green|格林|专有;UK|英国|专有;US|美国|专有;Smith|史密斯|专有;classmate|同班同学|n.;class teacher|班主任|短语;first name|名字|短语;mistake|错误；失误|n.;country|国家|n.;same|相同的|adj.;twin|双胞胎之一|n. / adj.;pot|锅|n.;tofu|豆腐|n.;Lisa|莉萨|专有;Tom|汤姆|专有;hot pot|火锅|短语;Sally|萨莉|专有;Wood|伍德|专有;Sydney|悉尼（澳大利亚城市）|专有;Australia|澳大利亚|专有;Mapo tofu|麻婆豆腐|短语;need|需要|v. & n.;parrot|鹦鹉|n.;guitar|吉他|n.;tennis|网球；网球运动|n.;play the guitar|弹吉他|短语;Beijing roast duck|北京烤鸭|短语;Singapore|新加坡|专有;the Great Wall|长城|短语;Pauline|保利娜|专有;Lee|李|专有;Coco|可可|专有;London|伦敦（英国首都）|专有;would|想；将会|modal v.;would like to|愿意；喜欢|;information|信息；消息|n.;hobby|业余爱好|n.;re|关于；事由|prep."},
+{id:"u2",name:"Unit 2",sub:"We're Family!",words:"mean|意思是；打算|v.;David|戴维|专有;Jim|吉姆|专有;husband|丈夫|n.;bat|球棒；球拍|n.;ping-pong bat|乒乓球拍|短语;play ping-pong|打乒乓球|短语;together|在一起；共同|adv.;every day|每天|短语;spend|花（时间、钱等）|v.;a lot of|大量；许多|;hey|嘿；喂|interj.;really|非常；确实；真正地|adv.;member|成员；会员|n.;activity|活动|n.;chess|国际象棋|n.;Chinese chess|中国象棋|短语;a lot|很；非常|短语;Kate|凯特|专有;grandparent|祖父（母）；外祖父（母）|n.;funny|好笑的；奇怪的|adj.;laugh|笑；发笑|v. / n.;different|不同的|adj.;have fun|玩得高兴|短语;hat|帽子|n.;handsome|英俊的|adj.;knee|膝；膝盖|n.;at night|在夜晚|短语;grandchild|（外）孙子；（外）孙女|n.;Lily|莉莉|专有;Ireland|爱尔兰|专有;Fred|弗雷德|专有;Sam|萨姆|专有;Jane|简|专有;Jack|杰克|专有;Sarah|萨拉|专有;Oscar|奥斯卡|专有;Lucy|露西|专有;son|儿子|n.;listen to|听；倾听|短语;next to|紧邻；在……近旁|短语"},
+{id:"u3",name:"Unit 3",sub:"My School",words:"hall|礼堂；大厅|n.;dining hall|餐厅|短语;in front of|在……前面|短语;building|建筑物；房子|n.;in the middle of|在……中间|短语;across|在对面；横过|adv. & prep.;across from|在对面|短语;centre|中心；中央|n.;gym|体育馆；健身房|n.;field|场地；田地|n.;sports field|运动场|短语;office|办公室|n.;large|大的；大号的|adj.;special|特别的；特殊的|adj.;smart|智能的；聪明的|adj.;whiteboard|白板；白色书写板|n.;put up|张贴；搭建；举起|短语;important|重要的|adj.;notice|通知；注意；注意到|n. / v.;locker|有锁存物柜；寄物柜|n.;drawer|抽屉|n.;at the back of|在（……）后面|;corner|角；墙角；街角|n.;bookcase|书架；书柜|n.;screen|屏幕；银幕|n.;at school|在学校|短语;different from|与……不一样|短语;modern|现代的；当代的|adj.;do exercises|做体操|短语;amazing|令人惊奇的|adj.;raise|使升高；提高|v.;flag|旗；旗帜|n.;most|大多数；最多|adj. & pron. / adv.;change|改变；变化|v. & n.;seat|座位|n.;delicious|美味的；可口的|adj.;How about|……怎么样？|;yours|你的；您的|pron.;send|发送；邮寄|v.;Flora|弗洛拉|专有;similar|类似的；相像的|adj.;similar to|和……相似|短语;sound|听起来；好像；声音|v. / n.;bye for now|再见|短语"},
+{id:"u4",name:"Unit 4",sub:"My Favourite Subject",words:"biology|生物学|n.;IT|信息技术|;geography|地理（学）|n.;history|历史；历史课|n.;boring|乏味的；令人生厌的|adj.;useful|有用的；有益的|adj.;exciting|令人激动的；使人兴奋的|adj.;past|过去；过去的|n. / adj. / prep.;good with|善于应付……的|短语;number|数字；号码|n.;help with|帮助做（某事）|;reason|原因；理由|n.;Baker|贝克|专有;good at|擅长|短语;remember|记住；记起|v.;as|如同；作为|prep. / conj.;Mike|迈克|专有;Davis|戴维斯|专有;Canada|加拿大|专有;AM|上午|;PM|下午；午后|;French|法语；法国的|n. / adj.;excellent|优秀的；极好的|adj.;instrument|乐器；器械；工具|n.;singer|歌手|n.;future|将来；未来|n.;in the future|将来；未来|短语;term|学期|n.;work out|计算出；解决|短语;problem|难题；困难|n.;in class|在课堂上|短语;magic|魔法；魔力；魔术|n. / adj.;life|生活；生命|n.;scientist|科学家|n.;both|两个；两个都|pron. & adj."},
+{id:"u5",name:"Unit 5",sub:"Fun Clubs",words:"club|俱乐部；社团|n.;join|参加；加入|v.;choose|选择；挑选|v.;drama|戏剧；戏剧表演|n.;play Chinese chess|下中国象棋|短语;feeling|感觉；情感|n.;news|消息；新闻|n.;musical|音乐的；有音乐天赋的|adj.;musical instrument|乐器|短语;exactly|正是如此；准确地|adv.;violin|小提琴|n.;drum|鼓|n.;ability|能力；才能|n.;paint|用颜料画；油漆|v. / n.;climb|攀登；爬|v.;even|甚至；连；愈加|adv.;Linda|琳达|专有;more|更多（的）|adj. & pron.;act|扮演；行动|v. / n.;act out|表演|短语;at home|在家里|短语;interested|感兴趣的|adj.;interested in|对……感兴趣|短语;nature|自然界；大自然|n.;hike|远足；徒步旅行|v. & n.;beef|牛肉|n.;soon|不久；很快|adv.;than|比|prep. & conj.;more than|多于|短语;mind|头脑；心思|n.;fall|掉落；跌倒；秋天|v. & n. / n.;fall in love with|爱上……|短语;take photos|拍照|短语;collect|收集；采集|v.;insect|昆虫|n.;discover|发现；发觉|v.;wildlife|野生动物；野生生物|n.;Alice|爱丽丝|专有;Bill|比尔|专有;Jenny|珍妮|专有"},
+{id:"u6",name:"Unit 6",sub:"A Day in the Life",words:"make use of|使用……；利用……|短语;quarter|一刻钟；四等份之一|n.;shower|淋浴；淋浴器|n. / v.;take a shower|淋浴|短语;get dressed|穿衣服|短语;brush|刷；刷子；画笔|v. / n.;tooth|牙齿|n.;duty|值班；职责|n.;on duty|值班|短语;usually|通常地；一般地|adv.;get up|起床；站起|短语;reporter|记者|n.;around|大约；环绕；到处|adv. & prep.;homework|家庭作业|n.;go to bed|上床睡觉|短语;saying|谚语；格言|n.;rise|起床；升起；增长|v. / n.;stay|停留；保持|v.;routine|常规|n.;restaurant|餐馆；餐厅|n.;housework|家务劳动|n.;while|一段时间；一会儿|n. / conj.;weekend|周末|n.;at weekends|在周末|短语;daily|每日的；日常的|adj.;daily routine|日常生活|短语;only|只；仅|adv.;break|休息；间断|n. / v.;Finnish|芬兰语；芬兰的|n. / adj.;finish|结束；完成|v.;hockey|曲棍球|n.;ice hockey|冰球运动|短语;already|已经；早已|adv.;dark|昏暗的；深色的|adj.;outside|在外面；外面的|adv. & prep. / adj.;part|部分|n.;everyday|每天的；日常的|adj.;prepare|把……预备好；准备|v.;prepare for|为……做准备|;Timo|蒂莫|专有;Halla|哈拉|专有;Helsinki|赫尔辛基（芬兰首都）|专有;Finland|芬兰|专有;home economics|家政学；家庭经济学|短语"},
+{id:"u7",name:"Unit 7",sub:"Happy Birthday!",words:"celebrate|庆祝；庆贺|v.;William Shakespeare|威廉·莎士比亚|专有;Florence Nightingale|弗洛伦斯·南丁格尔|专有;National Day|国庆节|短语;CPC Founding Day|中国共产党建党纪念日|短语;PLA Day|中国人民解放军建军节|短语;surprise|惊奇；惊讶|n. / v.;something|某事；某物|pron.;sale|出售；销售|n.;kilo|千克；公斤|n.;yogurt|酸奶|n.;total|总数；合计|n. / adj.;price|价格|n.;balloon|气球|n.;chocolate|巧克力|n.;pizza|比萨饼|n.;list|名单；清单|n. / v.;own|自己的；本人的|adj. & pron.;example|例子；范例|n.;for example|例如|短语;language|语言|n.;international|国际的|adj.;mark|做记号；纪念；打分|v. / n.;national|国家的；民族的|adj.;found|创建；创立|v.;meaningful|有意义的；重要的|adj.;make a wish|许愿|短语;celebration|庆典；庆祝（活动）|n.;post|帖子；邮政；发布|n. / v.;contact|联系；接触|n. / v.;symbol|象征；符号|n.;take a photo|拍照|短语;village|村庄；村镇|n.;grow|成长；长大；增长|v.;blow|吹；刮|v.;blow out|吹灭|短语;Judy|朱迪|专有;Clark|克拉克|专有;enjoy|享受……的乐趣；喜欢|v.;height|身高；高度|n.;later|以后（的）；后来（的）|adv. & adj.;next time|下次|短语;whom|谁；什么人|pron."}
 ];
-UNITS.forEach(function(u){u.list=u.words.split(";").map(function(s){var p=s.split("|");return{en:p[0],zh:p[1],unit:u.id};});});
-var ALL_WORDS=[];UNITS.forEach(function(u){ALL_WORDS=ALL_WORDS.concat(u.list);});
+/* ===== 2024新版人教版七年级下册词表（Unit 1-8，共465条，含词性）=====
+   来源：初中英语单词一站通 vocabpark.com/cz/words/7b（与上册同一词库，2026-12-09同步），
+   单元标题与电子课本目录交叉核对（Animal Friends / No Rules, No Order / Keep Fit / Eat Well /
+   Here and Now / Rain or Shine / A Day to Remember / Once upon a Time）。 */
+var UNITS_7B=[
+{id:"u1",name:"Unit 1",sub:"Animal Friends",words:"fox|狐狸|n.;giraffe|长颈鹿|n.;eagle|雕；鹰|n.;wolf|狼|n.;penguin|企鹅|n.;care|照顾；护理 / 关心；在乎|n. / v.;take care of|照顾；处理|短语;sandwich|三明治|n.;snake|蛇|n.;scary|吓人的；恐怖的|adj.;neck|脖子|n.;guess|猜测；估计|v.;shark|鲨鱼|n.;whale|鲸|n.;huge|巨大的；极多的|adj.;dangerous|危险的；有危害的|adj.;save|救；储蓄；保存|v.;luck|幸运；运气|n.;Thai|泰国的；泰国人的 / 泰国人；泰语|adj. / n.;trunk|象鼻|n.;pick|捡；摘|v.;pick up|拿起；举起；接载|短语;carry|拿；提|v.;playful|爱嬉戏的；爱玩的|adj.;swimmer|游泳者|n.;one another|互相|短语;look after|照顾|短语;culture|文化；文明|n.;however|然而；不过|adv.;danger|危险|n.;in danger|处于危险之中|短语;forest|森林|n.;cut down|砍伐；减少|短语;too many|太多|短语;kill|杀死；弄死|v.;ivory|象牙|n.;made of|由……制成的|短语;friendly|友好的|adj.;quite|相当；完全|adv.;quite a|相当；非常|短语;not ... at all|一点也不；完全不|短语;fur|（动物浓厚的）软毛|n.;blind|瞎的；失明的|adj.;hearing|听力；听觉|n.;Antarctica|南极洲|专有;Africa|非洲|专有;Malee|马莉|专有;Thailand|泰国|专有"},
+{id:"u2",name:"Unit 2",sub:"No Rules, No Order",words:"rule|规则；规章|n.;order|秩序；命令 / 点菜；命令|n. / v.;follow|遵循；跟随|v.;late for|迟到|短语;arrive|到达|v.;on time|准时|短语;hallway|走廊|n.;uniform|校服；制服|n.;litter|乱扔 / 垃圾|v. / n.;polite|有礼貌的|adj.;treat|对待；招待；治疗 / 款待|v. / n.;respect|尊敬|n. & v.;if|如果|conj.;jacket|夹克衫；短上衣|n.;have to|不得不|短语;everything|每件事；一切|pron.;lend|借给；借出|v.;sweet|糖果 / 甜的|n. / adj.;snack|点心；小吃|n.;of course|当然|短语;mobile|可移动的|adj.;mobile phone|手机|短语;turn off|关掉（水、电或煤气）|短语;queue|队|n.;jump the queue|插队|短语;feed|喂养；饲养|v.;leave|离开；留下|v.;absent|缺席的；不在的|adj.;absent from|缺席；不在|短语;shh|嘘（用以让别人安静下来）|interj.;quietly|轻声地；安静地|adv.;put on|戴上；穿上；增加|短语;belt|安全带；腰带；皮带|n.;noise|声音；噪声|n.;unhappy|不快乐的|adj.;Dr|博士；医生|;make sb's/the bed|整理床铺；铺床|短语;either|也（用于否定词组后）|adv.;practise|训练；练习|v.;hang|悬挂|v.;hang out|闲逛；常去某处|短语;weekday|工作日（星期一至星期五的任何一天）|n.;awful|糟糕的；讨厌的|adj.;become|变成；成为|v.;better|较好的 / 较好地|adj. / adv.;person|人|n.;focus|集中（注意力、精力等）；聚焦|v.;focus on|集中（注意力、精力等）于|短语;build|创建；建造|v.;spirit|精神；情绪|n.;think about|思考；考虑|短语;relax|放松；休息|v.;advice|建议；意见|n.;understand|理解；领会|v.;untidy|不整洁的|adj.;Mary|玛丽|专有;Tony|托尼|专有;Anne|安妮|专有;Eric|埃里克|专有"},
+{id:"u3",name:"Unit 3",sub:"Keep Fit",words:"fit|健康的；健壮的 / 适合|adj. / v.;baseball|棒球（运动）|n.;glove|（手指分开的）手套|n.;mat|垫子|n.;rope|绳子；粗绳|n.;jump rope|跳绳用的绳子；跳绳（运动）|短语;racket|（网球、羽毛球等的）球拍|n.;hardly|几乎不；几乎没有|adv.;ever|在任何时候；从来；曾经|adv.;hardly ever|几乎从不|短语;once|一次；曾经 / 一旦|adv. / conj.;twice|两次；两倍|adv.;mine|我的（所有物）|pron.;hers|她的（所有物）|pron.;maybe|也许；大概|adv.;well-used|使用得多的|adj.;practice|练习；实践|n.;perfect|完美的；极好的|adj.;seldom|很少；不常|adv.;badminton|羽毛球运动|n.;double|双打（doubles）；两倍 / 成双的；两倍的|n. / adj.;sometime|在某个时候|adv.;volleyball|排球（运动）|n.;theirs|他们的，她们的，它们的（所有物）|pron.;ours|我们的（所有物）|pron.;jog|慢跑|v.;few|（表示否定的）很少的；几乎没有的|adj.;a few|少数；几个|短语;excuse|原谅；宽恕|v.;excuse me|劳驾；请原谅|短语;over there|在那边|短语;just|只是；正好|adv.;T-shirt|T恤衫|n.;belong|应在（某处）|v.;belong to|属于（某人）|短语;working|工作的|adj.;working day|工作日|短语;full of|有许多；充满|短语;energy|精力；能量|n.;group|组；群|n.;skateboard|滑板|n.;encourage|鼓励；激励|v.;trick|技巧；戏法|n.;succeed|成功；达到目标|v.;skateboarding|滑板运动|n.;goal|目标；目的|n.;sit-up|仰卧起坐|n.;work out|锻炼|短语;app|应用程序|n.;progress|进步；进展|n.;match|比赛；竞赛|n.;team|队；组|n.;lose|输掉；丢失|v.;teenager|青少年|n.;Steve|史蒂夫|专有"},
+{id:"u4",name:"Unit 4",sub:"Eat Well",words:"watermelon|西瓜|n.;cabbage|卷心菜|n.;mutton|羊肉|n.;cookie|曲奇饼|n.;onion|洋葱；葱头|n.;dumpling|饺子|n.;coffee|咖啡|n.;bean|豆|n.;chip|炸薯条|n.;fish and chips|炸鱼薯条|短语;salad|沙拉；色拉|n.;porridge|粥；麦片粥|n.;waiter|（男）服务员|n.;What about ...?|……怎么样？|短语;taste|有……味道；尝 / 味道|v. / n.;anything|某事物；任何事物|pron.;dish|一道菜；盘子|n.;choice|选择|n.;meal|一餐所吃的食物；一餐|n.;pork|猪肉|n.;strawberry|草莓|n.;menu|菜单|n.;customer|顾客|n.;serve|提供；服务|v.;waitress|女服务员|n.;sir|先生|n.;bill|账单；钞票|n.;go with|搭配；相配|短语;instead|反而；代替|adv.;pear|梨|n.;too much|太多|短语;sugar|糖|n.;newsletter|内部通讯；简讯|n.;improve|改进；改善|v.;habit|习惯|n.;fast food|快餐|短语;salt|盐|n.;fat|脂肪 / 肥胖的|n. / adj.;weight|体重；重量|n.;hamburger|汉堡包|n.;cause|造成；导致|v.;heart|心脏；中心|n.;balanced|均衡的；平衡的|adj.;too ... to|太……以至于不能|短语;sleepy|困倦的；想睡的|adj.;after all|毕竟；终归|短语;away|离开；在别处|adv.;poor|不好的；贫穷的；可怜的|adj.;result|后果；结果|n.;article|文章；冠词|n.;common|共同的；普遍的|adj.;among|在……中；……之一|prep.;soft|柔和的；柔软的|adj.;soft drink|软饮料（不含酒精）|短语;enough|足够的；充足的 / 足够地；充分地 / 足够；充分|adj. / adv. / pron.;thirsty|渴的|adj.;Gongbao chicken|宫保鸡丁|短语;America|美国；美洲|专有;Dongpo pork|东坡肉|短语;Joy Clinic|快乐诊所|短语"},
+{id:"u5",name:"Unit 5",sub:"Here and Now",words:"right now|现在；立刻|短语;ride|骑 / 旅程|v. / n.;moment|某个时刻；片刻；瞬间|n.;at the moment|现在；此刻|短语;work on|做；从事|短语;dragon|龙|n.;festival|节日|n.;hold|拿着；抓住|v.;hold on|别挂断电话；等一等|短语;voice|嗓音；声音|n.;race|比赛；竞赛|n.;darling|亲爱的；宝贝|n.;somebody|某人；有人|pron.;could|能；可以|modal v.;message|消息；信息|n.;take a message|捎个口信|短语;leave a message|留个口信|短语;call back|回电话|短语;kick|踢；踹|v.;wow|哇；呀|interj.;online|在线的|adj.;shuttlecock|羽毛球|n.;sight|名胜；风景；视力|n.;exam|考试|n.;hope|希望|v. & n.;forward|向前|adv.;look forward to|盼望|短语;skate|滑冰|v.;happen|发生|v.;zone|地区；地带；区域|n.;time zone|时区|短语;around the world|世界各地|短语;rush|冲；奔|v. & n.;in a hurry|匆忙|短语;shine|发光；照耀 / 光亮|v. / n.;brightly|明亮地|adv.;colourful|色彩鲜艳的|adj.;slowly|缓慢地|adv.;such|这样的；那样的 / 这样（那样）的人或事物|adj. / pron.;such as|例如|短语;painting|绘画作品；绘画；油画|n.;market|市场|n.;side|边；侧|n.;side by side|并排；并肩地|短语;rush hour|（上下班时的）交通高峰期|短语;subway|地铁|n.;bright|鲜艳的；明亮的；聪明的|adj.;drop|运送；落下 / 滴；下降|v. / n.;drop off|（开车）把某人送到某处|短语;passenger|乘客|n.;central|中心的；中央的|adj.;explain|解释；说明|v.;take part in|参加|短语;tour|旅行；旅游|n. & v.;sunshine|阳光|n.;drive|开车；驾驶|v.;Adam|亚当|专有;Dragon Boat Festival|端午节|短语;Beth|贝丝|专有;Nairobi|内罗毕（肯尼亚首都）|专有;New York|纽约|短语;Kenya|肯尼亚|专有;USA|美国|专有;Central Park|中央公园|短语"},
+{id:"u6",name:"Unit 6",sub:"Rain or Shine",words:"rain or shine|不论是雨或是晴；不管发生什么事|短语;affect|影响|v.;dry|干的；干旱的|adj.;lightning|闪电|n.;stormy|有暴风雨（或暴风雪）的|adj.;north|北部；北；北方|n.;west|西部；西；西方|n.;south|南部；南；南方|n.;east|东部；东；东方|n.;stay in|待在家里；没有外出|短语;lucky|运气好的；带来好运的|adj.;lucky you|你真幸运|短语;sunbathe|沐日光浴；晒太阳|v.;some day|将来；有朝一日|短语;temperature|温度|n.;snowman|雪人|n.;heavily|大量地；沉重地|adv.;snowy|下雪的；雪白的|adj.;beach volleyball|沙滩排球|短语;high|高|adv. & adj.;freezing|极冷的；冰冻的|adj.;tourist|旅行者；观光客|n.;mount|（在现代英语里仅用于地名）山；山峰|n.;cloud|云；云彩|n.;feel like|感觉像|短语;magical|魔法的；神奇的|adj.;rock|岩石|n.;rest|休息；剩余部分|n.;area|场地；地区|n.;rest area|休息区|短语;make progress|取得进展|短语;although|虽然；尽管|conj.;still|还；仍然|adv.;in high spirits|情绪高涨；兴高采烈|短语;experience|经历；经验 / 经历|n. / v.;through|穿过；凭借|prep.;glad|高兴的|adj.;peak|山顶；顶点|n.;grey|灰色的|adj.;because of|因为|短语;fog|雾|n.;ground|地面|n.;wet|湿的|adj.;tiring|令人疲倦的；累人的|adj.;seem|似乎；好像|v.;sunlight|阳光；日光|n.;at the top|在顶部；在顶端|短语;description|描述；说明|n.;mountain|山；高山|n.;at the start|开始；起初|短语;end|末尾；结束|n.;at the end|最后；在末尾|短语;storm|暴风雨；暴风雪|n.;pour|倾倒；倒出|v.;wind|风|n.;shout|喊叫；呼唤|v. & n.;run after|追逐|短语;Anna|安娜|专有;John|约翰|专有;Stockholm|斯德哥尔摩（瑞典首都）|专有;Mount Huangshan|黄山|短语;Bright Peak|光明顶|短语"},
+{id:"u7",name:"Unit 7",sub:"A Day to Remember",words:"meet up|碰头；相聚|短语;museum|博物馆|n.;exhibition|展览|n.;direction|方向|n.;trip|旅行|n.;wastewater|废水|n.;plant|工厂|n.;into|到……里面；进入|prep.;screen|滤网；隔板；屏障|n.;remove|移开；拿走|v.;piece|片；块|n.;waste|废弃物 / 浪费|n. / v.;machine|机器|n.;germ|微生物；细菌|n.;step|步骤；脚步|n.;used to|过去常常（做）|短语;realize|认识到；实现|v.;inside|在……里面 / 在里面|prep. / adv.;go on a trip|去旅行|短语;process|过程|n.;theatre|戏院；剧场；电影院|n.;factory|工厂|n.;terrible|糟糕的|adj.;actor|演员|n.;gun|枪|n.;try on|试穿|短语;along|沿着；顺着|prep.;road|道路|n.;create|创造|v.;record|记录 / 记录|v. / n.;thought|想法|n.;skill|技能|n.;write down|写下；记下|短语;explore|探索|v.;tent|帐篷|n.;cucumber|黄瓜|n.;from ... to ...|从……到……|短语;straight|直接；立即；笔直地 / 直的|adv. / adj.;fill|装满；盛满|v.;basket|篮子；筐|n.;teach|教|v.;branch|分支；树枝|n.;leaf|叶；叶子|n.;finally|终于|adv.;think of|考虑；想起|短语;grain|谷物；谷粒|n.;fresh|新鲜的|adj.;certainly|肯定；当然|adv.;diary|日记；日记本|n.;entry|（日记的）一则；入口|n.;agree|赞成；同意|v.;agree with|赞成；同意|短语"},
+{id:"u8",name:"Unit 8",sub:"Once upon a Time",words:"upon|在……上|prep.;once upon a time|从前；很久以前|短语;bite|咬；咬伤|v.;bite through|咬穿|短语;net|网；网状物|n.;hunter|猎人；搜寻者|n.;promise|承诺；保证 / 承诺；诺言|v. / n.;long ago|很久以前|短语;war|战争|n.;neighbour|邻居|n.;wise|明智的；高明的|adj.;emperor|皇帝|n.;lie|撒谎 / 谎言|v. / n.;pretend|假装；伪装|v.;official|官员；高级职员|n.;silly|愚蠢的；傻的|adj.;decide|决定|v.;praise|赞美；表扬|v. & n.;afraid|害怕的；担心的|adj.;suddenly|突然地；出乎意料地|adv.;at first|起初；最初|短语;truth|真相；事实|n.;tell the truth|说实话|短语;make money|赚钱|短语;true|符合事实的；真正的|adj.;hate|不喜欢；厌恶；讨厌|v.;get out|逃脱；离开|短语;king|君主；国王|n.;artist|美术家；艺术家|n.;quickly|快速地；很快|adv.;smile|微笑 / 微笑；笑容|v. / n.;all over|到处；遍及|短语;ugly|丑陋的；难看的|adj.;duckling|小鸭子|n.;real|真的；真正的|adj.;laugh at|嘲笑|短语;go away|走开|短语;search|寻找；搜寻|v.;search for|寻找|短语;hen|母鸡|n.;hopefully|有希望地|adv.;purr|（猫）发出呼噜声|v.;lay|下（蛋）；放置；搁|v.;swan|天鹅|n.;feather|羽毛|n.;to sb's surprise|出乎某人的意料|短语;size|大小；尺寸|n.;only if|只有|短语;fisherman|渔夫|n.;fishing|钓鱼；捕鱼|n.;come out|出现；盛开|短语;genie|妖怪；鬼|n.;die|死亡；消失|v.;make a promise|许下诺言|短语;someone|某人；有人|pron.;set|使处于某种状况；使开始|v.;set ... free|释放|短语;rich|富有的；富含……的|adj.;powerful|强大的；有影响力的|adj.;anyone|任何人；某个人|pron.;instead of|而不是；代替|短语;succeed in doing sth|成功做成某事|短语;himself|他自己；他本人|pron.;in the end|最后；终究|短语;Hans Christian Andersen|汉斯·克里斯蒂安·安徒生|专有"}
+];
+
+/* ===== 课本注册表：以后加八/九年级，只往这里填 units 并把 available 改成 true ===== */
+var BOOKS=[
+ {id:"grade7-upper",grade:7,label:"七年级上册",short:"七上",icon:"📗",available:true,units:UNITS,
+  source:"2024新版人教版 · Starter 1–3 + Unit 1–7"},
+ {id:"grade7-lower",grade:7,label:"七年级下册",short:"七下",icon:"📘",available:true,units:UNITS_7B,
+  source:"2024新版人教版 · Unit 1–8"},
+ {id:"grade8-upper",grade:8,label:"八年级上册",short:"八上",icon:"📙",available:false,units:[]},
+ {id:"grade8-lower",grade:8,label:"八年级下册",short:"八下",icon:"📙",available:false,units:[]},
+ {id:"grade9-upper",grade:9,label:"九年级上册",short:"九上",icon:"📕",available:false,units:[]},
+ {id:"grade9-lower",grade:9,label:"九年级下册",short:"九下",icon:"📕",available:false,units:[]}];
+/* 首页能选的组合：单册，或同年级上下册混合 */
+var BOOK_SELS=[
+ {id:"grade7-upper",label:"七年级上册",icon:"📗",books:["grade7-upper"],desc:"Starter + Unit 1–7"},
+ {id:"grade7-lower",label:"七年级下册",icon:"📘",books:["grade7-lower"],desc:"Unit 1–8 · 新内容！"},
+ {id:"grade7-all",label:"上下册混合",icon:"🌈",books:["grade7-upper","grade7-lower"],desc:"七年级全册一起练"}];
+BOOKS.forEach(function(b){
+  b.words=[];
+  b.units.forEach(function(u){
+    u.book=b.id;u.key=b.id+":"+u.id;
+    u.list=u.words.split(";").map(function(t){var q=t.split("|");
+      return{en:q[0],zh:q[1],pos:q[2]||"",unit:u.id,book:b.id,unitKey:u.key};});
+    b.words=b.words.concat(u.list);
+  });
+});
+var ALL_WORDS=BOOKS[0].words; /* 兼容旧代码的默认词池（七年级上册） */
+function bookById(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id===id)return BOOKS[i];return null;}
+function bookSelById(id){for(var i=0;i<BOOK_SELS.length;i++)if(BOOK_SELS[i].id===id)return BOOK_SELS[i];return BOOK_SELS[0];}
+function bookLabel(id){
+  if(id==="custom")return "我的词表";
+  var b=bookById(id);if(b)return b.label;
+  return bookSelById(id).label;
+}
+function selUnits(selId){
+  var out=[];bookSelById(selId).books.forEach(function(bid){out=out.concat(bookById(bid).units);});return out;
+}
+function selWords(selId){
+  var out=[];bookSelById(selId).books.forEach(function(bid){out=out.concat(bookById(bid).words);});return out;
+}
 
 </script>
 <script>
@@ -515,7 +769,8 @@ function freshSave(){return{coins:0,xp:0,wrong:{},custom:[],rewards:JSON.parse(J
   redeemed:[],pin:null,stats:{games:0,wins:0,answered:0,correct:0,bestCombo:0},
   daily:{date:todayStr(),answered:0,correct:0,wins:0,claimed:{}},
   unlockedLevel:1,levelStars:{},selLevel:1,selDiff:"normal",
-  nickname:"",localScores:[],pendingScores:[],lastUploadAt:0};}
+  nickname:"",localScores:[],pendingScores:[],lastUploadAt:0,selBook:"grade7-upper",
+  listen:{sessions:0,stars:0,answered:0,correct:0,read:0}};}
 function loadSave(){
   try{var raw=localStorage.getItem(LS_KEY);save=raw?JSON.parse(raw):freshSave();}
   catch(e){save=freshSave();}
@@ -528,6 +783,8 @@ function loadSave(){
   if(!Array.isArray(save.localScores))save.localScores=[];
   if(!Array.isArray(save.pendingScores))save.pendingScores=[];
   if(typeof save.nickname!=="string")save.nickname="";
+  if(!BOOK_SELS.some(function(x){return x.id===save.selBook;}))save.selBook="grade7-upper";
+  if(!save.listen||typeof save.listen!=="object")save.listen={sessions:0,stars:0,answered:0,correct:0,read:0};
   persist();
 }
 function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify(save));}catch(e){}}
@@ -564,7 +821,7 @@ if(window.speechSynthesis){
   if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",refreshVoices);
   else speechSynthesis.onvoiceschanged=refreshVoices;
 }
-function ttsSpeak(text,seq,onFail){
+function ttsSpeak(text,seq,onFail,slow){
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){onFail();return;}
   refreshVoices();
   try{
@@ -576,7 +833,7 @@ function ttsSpeak(text,seq,onFail){
     if(seq!==speakSeq)return;
     try{
       var u=new SpeechSynthesisUtterance(text);
-      u.lang="en-US";u.rate=0.88;u.pitch=1;u.volume=1;
+      u.lang="en-US";u.rate=slow?0.62:0.88;u.pitch=1;u.volume=1;
       if(enVoice)u.voice=enVoice;
       var started=false;
       u.onstart=function(){started=true;};
@@ -594,7 +851,7 @@ function ttsSpeak(text,seq,onFail){
     }catch(e){if(seq===speakSeq)onFail();}
   },70);
 }
-function speak(text){
+function speak(text,slow){
   var t=cleanSpeakText(text);
   if(!t)return;
   var seq=++speakSeq;
@@ -611,7 +868,7 @@ function speak(text){
     ttsSpeak(t,seq,function(){
       if(seq===speakSeq)
         toast("🔇 发音没播出来：检查网络和手机媒体音量，再点一次 🔊");
-    });
+    },slow);
   }
   a.onplaying=function(){
     if(seq!==speakSeq)return;
@@ -620,7 +877,7 @@ function speak(text){
   a.onerror=function(){fallback();};
   timer=setTimeout(function(){if(!started)fallback();},2600);
   try{
-    a.muted=false;a.volume=1;
+    a.muted=false;a.volume=1;try{a.playbackRate=slow?0.7:1;}catch(e){}
     a.src="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(t)+"&type=2";
     var p=a.play();
     if(p&&p.catch)p.catch(function(){fallback();});
@@ -646,12 +903,47 @@ function sndFanfare(){[523,659,784,1046].forEach(function(f,i){setTimeout(functi
 
 /* ================= 首页 ================= */
 var selUnit="all", selRole="detective";
-function unitPool(id){
-  if(id==="all")return ALL_WORDS.slice();
-  if(id==="custom")return save.custom.map(function(w){return{en:w.en,zh:w.zh,unit:"custom"};});
+/* id 可以是 "all" / "custom" / "wrong" / "册别:单元"（如 grade7-lower:u1）；
+   旧挑战链接只有单元号（如 u1）、没册别，按七年级上册处理 */
+function resolveUnitKey(id,bookSel){
+  if(!id||id==="all"||id==="custom"||id==="wrong")return id||"all";
+  if(id.indexOf(":")>=0)return id;
+  var books=bookSelById(bookSel||"grade7-upper").books;
+  return books[0]+":"+id;
+}
+function findUnit(key){
+  for(var i=0;i<BOOKS.length;i++)for(var j=0;j<BOOKS[i].units.length;j++)
+    if(BOOKS[i].units[j].key===key)return BOOKS[i].units[j];
+  return null;
+}
+function unitPool(id,bookSel){
+  bookSel=bookSel||save.selBook;
+  if(id==="all")return selWords(bookSel).slice();
+  if(id==="custom")return save.custom.map(function(w){return{en:w.en,zh:w.zh,pos:"",unit:"custom",book:"custom",unitKey:"custom"};});
   if(id==="wrong")return Object.keys(save.wrong).map(function(k){return save.wrong[k];});
-  for(var i=0;i<UNITS.length;i++)if(UNITS[i].id===id)return UNITS[i].list.slice();
-  return ALL_WORDS.slice();
+  var u=findUnit(resolveUnitKey(id,bookSel));
+  return u?u.list.slice():selWords(bookSel).slice();
+}
+function renderBooks(){
+  var html=BOOK_SELS.map(function(b){
+    var n=selWords(b.id).length;
+    return '<button class="bookcard'+(save.selBook===b.id?" on":"")+'" data-book="'+b.id+'">'+
+      '<span class="bk-ico">'+b.icon+'</span><b>'+b.label+'</b>'+
+      '<span>'+b.desc+'</span><small>'+n+' 个词条</small></button>';
+  }).join("");
+  $("bookRow").innerHTML=html;
+  $("soonRow").innerHTML=[8,9].map(function(g){
+    return '<span class="soonchip">🔒 '+(g===8?"八年级":"九年级")+'上下册 · 敬请期待</span>';
+  }).join("");
+  Array.prototype.forEach.call($("bookRow").querySelectorAll("[data-book]"),function(b){
+    b.onclick=function(){
+      if(save.selBook===b.dataset.book)return;
+      save.selBook=b.dataset.book;selUnit="all";persist();
+      beep(880,.07,"sine",.06);confetti(14);renderHome();
+      toast(b.dataset.book==="grade7-lower"?"📘 已切到七年级下册，465 个新词等你来战！":
+            b.dataset.book==="grade7-all"?"🌈 上下册混合，七年级全册一起练！":"📗 已切到七年级上册");
+    };
+  });
 }
 function renderLevels(){
   $("levelPath").innerHTML=LEVELS.map(function(L){
@@ -679,9 +971,10 @@ function renderDiffs(){
   });
 }
 function renderChips(){
-  var html='<button class="chip'+(selUnit==="all"?" on":"")+'" data-unit="all">🌈 全册混合<small>'+ALL_WORDS.length+'词</small></button>';
-  UNITS.forEach(function(u){
-    html+='<button class="chip'+(selUnit===u.id?" on":"")+'" data-unit="'+u.id+'">'+u.name+'<small>'+u.sub+' · '+u.list.length+'词</small></button>';
+  var units=selUnits(save.selBook),mixed=bookSelById(save.selBook).books.length>1;
+  var html='<button class="chip'+(selUnit==="all"?" on":"")+'" data-unit="all">🌈 '+(mixed?"上下册全混合":"全册混合")+'<small>'+selWords(save.selBook).length+'词</small></button>';
+  units.forEach(function(u){
+    html+='<button class="chip'+(selUnit===u.key?" on":"")+'" data-unit="'+u.key+'">'+(mixed?bookById(u.book).short+" ":"")+u.name+'<small>'+u.sub+' · '+u.list.length+'词</small></button>';
   });
   html+='<button class="chip'+(selUnit==="custom"?" on":"")+'" data-unit="custom">⭐ 我的词表<small>'+save.custom.length+'词</small></button>';
   $("unitChips").innerHTML=html;
@@ -705,7 +998,7 @@ function renderHome(){
   $("stAcc").textContent=save.stats.answered?Math.round(save.stats.correct/save.stats.answered*100)+"%":"—";
   var wn=Object.keys(save.wrong).length;
   $("wrongBadge").textContent=wn;$("wrongBadge").classList.toggle("hidden",wn===0);
-  renderLevels();renderDiffs();renderChips();
+  renderBooks();renderLevels();renderDiffs();renderChips();
   $("dailyList").innerHTML=DAILY_DEFS.map(function(d){
     var cur=Math.min(save.daily[d.key],d.goal),done=cur>=d.goal,claimed=!!save.daily.claimed[d.id];
     return '<div class="daily-item"><div class="grow"><b>'+d.name+'</b> <span style="color:var(--amber)">+'+d.reward+' 金币</span>'+
@@ -735,8 +1028,10 @@ function openWrong(){
   var list=Object.keys(save.wrong).map(function(k){return save.wrong[k];})
     .sort(function(a,b){return b.count-a.count;});
   var body=list.length?list.map(function(w,i){
+    var u=w.unitKey?findUnit(w.unitKey):null;
+    var src=w.book==="custom"?"我的词表":(bookLabel(w.book||"grade7-upper")+(u?" · "+u.name:""));
     return '<div class="listrow"><div class="grow"><b>'+esc(w.en)+'</b> <span class="zh">'+esc(w.zh)+'</span>'+
-      '<div class="zh">错了 '+w.count+' 次</div></div>'+
+      '<div class="zh"><span class="srcbadge">'+esc(src)+'</span> 错了 '+w.count+' 次</div></div>'+
       '<button class="smallbtn" data-speak="'+i+'">🔊 发音</button>'+
       '<button class="smallbtn" data-del="'+i+'">已掌握</button></div>';
   }).join(""):'<p class="sub">错词本是空的，太棒了！答错的单词会自动收进来，复习答对后会自动划掉。</p>';
@@ -748,7 +1043,7 @@ function openWrong(){
   Array.prototype.forEach.call(m.querySelectorAll("[data-speak]"),function(b){
     b.onclick=function(){speak(list[+b.dataset.speak].en);};});
   Array.prototype.forEach.call(m.querySelectorAll("[data-del]"),function(b){
-    b.onclick=function(){delete save.wrong[list[+b.dataset.del].en.toLowerCase()];persist();renderHome();openWrong();};});
+    b.onclick=function(){var w=list[+b.dataset.del];delete save.wrong[wrongKey(w)];delete save.wrong[w.en.toLowerCase()];persist();renderHome();openWrong();};});
   var wp=m.querySelector("#wrongPlay");
   if(wp)wp.onclick=function(){closeModal();startGame("wrong");};
 }
@@ -850,7 +1145,7 @@ function openParentEditor(){
     '<label class="flabel">修改家长密码（4 位数字，留空不改）</label>'+
     '<input type="password" id="pinChange" inputmode="numeric" maxlength="4" placeholder="新密码">'+
     '<button class="ghostbtn" id="pinSave">保存新密码</button>'+
-    '<button class="ghostbtn" id="resetAll" style="color:#ff8b98">清空全部进度（金币/段位/错词本/关卡）</button>',true);
+    '<button class="ghostbtn" id="resetAll" style="color:#d81b3c">清空全部进度（金币/段位/错词本/关卡）</button>',true);
   m.querySelector("#mClose").onclick=closeModal;
   function collect(){
     var out=[];
@@ -933,11 +1228,11 @@ function ensureNickname(onDone,onCancel){
 }
 function openNicknameModal(onDone,onCancel){
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🥚 起个游戏昵称</h2>'+
-    '<p class="sub">排行榜和挑战链接里会显示这个昵称，同学就是靠它认出你的。起个蛋仔风的名字吧，最多 8 个字。<b style="color:#ffe94d">不要写真名、学校和电话号码。</b></p>'+
+    '<p class="sub">排行榜和挑战链接里会显示这个昵称，同学就是靠它认出你的。起个蛋仔风的名字吧，最多 8 个字。<b style="color:#d97c00">不要写真名、学校和电话号码。</b></p>'+
     '<input type="text" id="nickIn" maxlength="12" placeholder="例如：闪电小蛋" value="'+esc(save.nickname||"")+'">'+
     '<div class="chips" style="margin-top:12px">'+NICK_SUGGESTIONS.map(function(n){
       return '<button class="chip" data-nick="'+esc(n)+'">'+esc(n)+'</button>';}).join("")+'</div>'+
-    '<p class="sub" id="nickErr" style="color:#ff8b98;margin:10px 0 0"></p>'+
+    '<p class="sub" id="nickErr" style="color:#d81b3c;margin:10px 0 0"></p>'+
     '<button class="primarybtn" id="nickGo">就叫这个 ▶</button>');
   var inp=m.querySelector("#nickIn");
   Array.prototype.forEach.call(m.querySelectorAll("[data-nick]"),function(b){
@@ -970,16 +1265,16 @@ function b64urlDecode(s){
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
-function unitLabel(id){
-  if(id==="all")return "全册混合";
-  for(var i=0;i<UNITS.length;i++)if(UNITS[i].id===id)return UNITS[i].name;
-  return id;
+function unitLabel(id,bookSel){
+  if(id==="all")return bookSel==="grade7-all"?"上下册全混合":"全册混合";
+  var u=findUnit(resolveUnitKey(id,bookSel));
+  return u?((bookSel==="grade7-all"?bookById(u.book).short+" ":"")+u.name):id;
 }
 function challengeableUnit(id){
-  return id==="all"||UNITS.some(function(u){return u.id===id;});
+  return id==="all"||!!findUnit(resolveUnitKey(id,save.selBook));
 }
 function makeChallengeLink(c){
-  var payload={v:1,seed:c.seed>>>0,level:c.level,diff:c.diff,unit:c.unit,role:c.role||"detective",
+  var payload={v:2,seed:c.seed>>>0,level:c.level,diff:c.diff,unit:c.unit,book:c.book||"grade7-upper",role:c.role||"detective",
     name:c.name,score:c.score,stars:c.stars||0,ts:Date.now()};
   return location.href.split("#")[0]+"#challenge="+b64urlEncode(JSON.stringify(payload));
 }
@@ -990,10 +1285,11 @@ function parseChallengeHash(){
     var c=JSON.parse(b64urlDecode(mm[1]));
     var level=Math.min(6,Math.max(1,parseInt(c.level,10)||1));
     var diff=DIFFS[c.diff]?c.diff:"normal";
-    var unit=challengeableUnit(c.unit)?c.unit:"all";
+    var book=BOOK_SELS.some(function(x){return x.id===c.book;})?c.book:"grade7-upper"; /* 旧链接没册别=上册 */
+    var unit=(c.unit==="all"||findUnit(resolveUnitKey(c.unit,book)))?resolveUnitKey(c.unit,book):"all";
     var name=checkNickname(c.name).name||"神秘小蛋";
     var score=Math.max(0,Math.min(20000,parseInt(c.score,10)||0));
-    return{seed:(c.seed>>>0),level:level,diff:diff,unit:unit,
+    return{seed:(c.seed>>>0),level:level,diff:diff,unit:unit,book:book,
       role:c.role==="shadow"?"shadow":"detective",name:name,score:score,
       stars:Math.min(3,Math.max(0,parseInt(c.stars,10)||0))};
   }catch(e){return null;}
@@ -1009,16 +1305,16 @@ function renderChallengeBanner(){
   box.innerHTML='<div class="vs-banner">'+
     '<div class="vs-banner-egg">'+eggSvg("#ff4fa3","#2470ff")+'</div>'+
     '<div class="vs-banner-main"><b>⚔️ '+esc(c.name)+' 向你挑战！</b>'+
-    '<p>第'+c.level+'关「'+L.name+'」· '+d.icon+" "+diffName(d)+' · '+esc(unitLabel(c.unit))+
+    '<p>第'+c.level+'关「'+L.name+'」· '+d.icon+" "+diffName(d)+' · '+esc(bookLabel(c.book)+' · '+unitLabel(c.unit,c.book))+
     '，他得了 <b class="vs-score">'+c.score+' 分</b>'+(c.stars?" "+"★".repeat(c.stars):"")+'。同一套题，敢不敢来战？</p>'+
     '<div class="vs-banner-btns"><button class="vs-accept" id="vsAccept">⚔️ 接受挑战</button>'+
     '<button class="vs-later" id="vsLater">先看看</button></div></div></div>';
   $("vsAccept").onclick=function(){
-    selUnit=c.unit;selRole=c.role;
+    save.selBook=c.book;persist();selUnit=c.unit;selRole=c.role;renderHome();
     $("roleDetective").classList.toggle("on",c.role==="detective");
     $("roleShadow").classList.toggle("on",c.role==="shadow");
     beep(880,.08,"sine",.06);confetti(26);
-    startGame(c.unit,{seed:c.seed,level:c.level,diff:c.diff,role:c.role,challenge:c});
+    startGame(c.unit,{seed:c.seed,level:c.level,diff:c.diff,role:c.role,challenge:c,book:c.book});
   };
   $("vsLater").onclick=function(){box.classList.add("hidden");};
 }
@@ -1028,8 +1324,8 @@ function eggSvg(hat,body){
 function openChallengeLink(c,onBack){
   var link=makeChallengeLink(c),L=LEVELS[c.level-1],d=DIFFS[c.diff];
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>⚔️ 挑战链接做好了！</h2>'+
-    '<p class="sub">第'+c.level+'关「'+L.name+'」· '+d.icon+" "+diffName(d)+' · '+esc(unitLabel(c.unit))+
-    '，你的分数 <b style="color:#ffe94d">'+c.score+' 分</b>已经藏在链接里。复制下来发微信给同学，他打开就能打<b>和你一模一样的一套题</b>，打完当场比输赢。不用注册账号。</p>'+
+    '<p class="sub">第'+c.level+'关「'+L.name+'」· '+d.icon+" "+diffName(d)+' · '+esc(bookLabel(c.book||save.selBook)+' · '+unitLabel(c.unit,c.book))+
+    '，你的分数 <b style="color:#d97c00">'+c.score+' 分</b>已经藏在链接里。复制下来发微信给同学，他打开就能打<b>和你一模一样的一套题</b>，打完当场比输赢。不用注册账号。</p>'+
     '<textarea id="vsLink" readonly rows="3" style="min-height:76px;font-size:12.5px;word-break:break-all">'+esc(link)+'</textarea>'+
     '<button class="primarybtn" id="vsCopy">📋 复制挑战链接</button>'+
     '<p class="sub" id="vsCopyTip" style="text-align:center;margin-top:10px">复制好后，打开微信粘贴发给同学就行</p>'+
@@ -1039,7 +1335,7 @@ function openChallengeLink(c,onBack){
   m.querySelector("#vsBack").onclick=back;
   m.querySelector("#vsCopy").onclick=function(){
     var ta=m.querySelector("#vsLink"),tip=m.querySelector("#vsCopyTip");
-    function ok(){tip.textContent="✓ 已复制！打开微信，粘贴发给同学吧";tip.style.color="#5ffbe0";sndCoin();confetti(18);}
+    function ok(){tip.textContent="✓ 已复制！打开微信，粘贴发给同学吧";tip.style.color="#07876a";sndCoin();confetti(18);}
     function manual(){
       ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length);}catch(e){}
       var done=false;
@@ -1059,7 +1355,7 @@ function openChallengeHome(){
   var L=LEVELS[save.selLevel-1],d=DIFFS[save.selDiff];
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>⚔️ 好友挑战</h2>'+
     '<p class="sub">你先打一局，打完游戏会把<b>这局的题目和你的分数</b>藏进一个链接。把链接发微信给同学，他打开打同一套题，当场比谁分高。不用服务器，不用注册。</p>'+
-    '<div class="cluebox">这一局按你首页选的来：<br>🗺️ 第'+L.n+'关「'+L.name+'」　'+d.icon+" "+diffName(d)+'<br>📚 '+esc(unitLabel(selUnit))+'　🎭 '+(selRole==="detective"?"好蛋侦探":"隐藏影子")+
+    '<div class="cluebox">这一局按你首页选的来：<br>🗺️ 第'+L.n+'关「'+L.name+'」　'+d.icon+" "+diffName(d)+'<br>📚 '+esc(bookLabel(save.selBook)+' · '+unitLabel(selUnit,save.selBook))+'　🎭 '+(selRole==="detective"?"好蛋侦探":"隐藏影子")+
     '<br><span style="color:var(--muted);font-size:13px">想换关卡/难度，关掉这里在首页重新选就行。</span></div>'+
     '<button class="primarybtn" id="vsStart">⚔️ 开始挑战局</button>');
   m.querySelector("#mClose").onclick=closeModal;
@@ -1166,7 +1462,7 @@ function flushPendingScores(){
     batch.forEach(function(s){
       chain=chain.then(function(){
         return col.add({name:s.name,score:s.score,level:s.level,diff:s.diff,stars:s.stars,
-          time:s.time,correct:s.correct,answered:s.answered,unit:s.unit,ts:s.ts});
+          time:s.time,correct:s.correct,answered:s.answered,unit:s.unit,book:s.book||"grade7-upper",ts:s.ts});
       }).then(function(){
         save.pendingScores=save.pendingScores.filter(function(x){return x!==s&&x.ts!==s.ts;});
         persist();
@@ -1195,7 +1491,7 @@ function fetchCloudScores(level,diff){
 function dedupeScores(list){
   var best={};
   list.forEach(function(s){
-    var k=s.name+"|"+s.level+"|"+s.diff;
+    var k=s.name+"|"+(s.book||"grade7-upper")+"|"+s.level+"|"+s.diff;
     if(!best[k]||s.score>best[k].score||(s.score===best[k].score&&s.time<best[k].time))best[k]=s;
   });
   return Object.keys(best).map(function(k){return best[k];})
@@ -1205,13 +1501,14 @@ function fmtDate(ts){
   var d=new Date(ts);if(isNaN(d))return "";
   return (d.getMonth()+1)+"月"+d.getDate()+"日";
 }
-var boardFilter={level:0,diff:""};
+var boardFilter={level:0,diff:"",book:""};
 function openLeaderboard(){
   var cloud=cloudConfigured();
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🏆 排行榜</h2>'+
     '<p class="sub" id="boardMode">'+(cloud?
       "云端排行榜：和同学比同一关的最高分。每人每关每难度只留最好的一次。":
       "现在是<b>本机成绩榜</b>，只记这台设备上的通关。家长开通云排行榜后，就能和同学一起比，旧成绩也会自动补传。")+'</p>'+
+    '<div class="chips" id="boardBooks" style="margin-bottom:8px"></div>'+
     '<div class="chips" id="boardLevels" style="margin-bottom:8px"></div>'+
     '<div class="chips" id="boardDiffs"></div>'+
     '<div id="boardBody" style="margin-top:12px"><p class="sub">正在加载…</p></div>'+
@@ -1228,6 +1525,13 @@ function openLeaderboard(){
     openNicknameModal(function(){openLeaderboard();},openLeaderboard);
   };
   function chips(){
+    var bh='<button class="chip'+(boardFilter.book===""?" on":"")+'" data-bb="">全部册别</button>';
+    BOOK_SELS.forEach(function(b){
+      bh+='<button class="chip'+(boardFilter.book===b.id?" on":"")+'" data-bb="'+b.id+'">'+b.icon+" "+b.label+'</button>';
+    });
+    m.querySelector("#boardBooks").innerHTML=bh;
+    Array.prototype.forEach.call(m.querySelectorAll("[data-bb]"),function(b){
+      b.onclick=function(){boardFilter.book=b.dataset.bb;chips();load();};});
     var lh='<button class="chip'+(boardFilter.level===0?" on":"")+'" data-bl="0">🌈 总榜</button>';
     LEVELS.forEach(function(L){
       lh+='<button class="chip'+(boardFilter.level===L.n?" on":"")+'" data-bl="'+L.n+'">'+L.icon+' 第'+L.n+'关</button>';
@@ -1247,7 +1551,8 @@ function openLeaderboard(){
     var body=m.querySelector("#boardBody");if(!body)return;
     var f=list.filter(function(s){
       return (!boardFilter.level||s.level===boardFilter.level)&&
-             (!boardFilter.diff||s.diff===boardFilter.diff);
+             (!boardFilter.diff||s.diff===boardFilter.diff)&&
+             (!boardFilter.book||(s.book||"grade7-upper")===boardFilter.book);
     });
     var top=dedupeScores(f);
     if(!top.length){
@@ -1260,7 +1565,7 @@ function openLeaderboard(){
       return '<div class="vs-row'+(mine?" mine":"")+(i<3?" top"+(i+1):"")+'">'+
         '<div class="vs-rank">'+(medals[i]||(i+1))+'</div>'+
         '<div class="vs-who"><b>'+esc(s.name)+(mine?' <span class="vs-me">我</span>':"")+'</b>'+
-        '<small>第'+s.level+'关「'+LEVELS[s.level-1].name+'」· '+DIFFS[s.diff].name+
+        '<small>'+esc(bookLabel(s.book||"grade7-upper"))+' · 第'+s.level+'关「'+LEVELS[s.level-1].name+'」· '+DIFFS[s.diff].name+
         ' · ⏱ '+fmtTime(s.time)+' · '+fmtDate(s.ts)+'</small></div>'+
         '<div class="vs-pts"><b>'+s.score+'</b><small>'+("★".repeat(s.stars||0)||"—")+'</small></div></div>';
     }).join("");
@@ -1304,7 +1609,8 @@ var G=null, keys={}, rafId=null, lastTs=0;
 
 function startGame(poolId,opts){
   opts=opts||{};
-  var pool=unitPool(poolId||selUnit);
+  var bookSel=opts.book||save.selBook;
+  var pool=unitPool(poolId||selUnit,bookSel);
   if(pool.length<4){toast("这个范围词太少，换一个试试");return;}
   /* 挑战局可以指定关卡/难度/身份（同学没解锁也能打，但不替他解锁） */
   var level=LEVELS[(opts.level||save.selLevel)-1],diff=DIFFS[opts.diff||save.selDiff];
@@ -1314,7 +1620,7 @@ function startGame(poolId,opts){
      这样谁中途被抓几次，都不会打乱机关那套题，两人题目完全一样 */
   var streams={room:mulberry32(seed),crisis:mulberry32(seed^0x9E3779B9),meeting:mulberry32(seed^0x85EBCA6B)};
   CUR_RNG=streams.room;
-  G={pool:pool,poolId:poolId||selUnit,role:opts.role||selRole,level:level,diff:diff,
+  G={pool:pool,poolId:poolId||selUnit,book:bookSel,bookWords:selWords(bookSel),role:opts.role||selRole,level:level,diff:diff,
     seed:seed,streams:streams,challenge:opts.challenge||null,challengeRun:!!opts.challengeRun,startedAt:Date.now(),
     playing:true,busy:false,paused:false,over:false,
     timeLeft:level.time+diff.timeDelta,tasksDone:0,tasksNeed:tasksNeed,lives:3,score:0,combo:0,bestCombo:0,coins:0,
@@ -1336,7 +1642,7 @@ function startGame(poolId,opts){
   document.body.classList.add("playing");
   window.scrollTo(0,0);
   $("hudLevel").textContent="第"+level.n+"关 "+level.name;
-  $("hudDiff").textContent=diff.icon+" "+diffName(diff);
+  $("hudDiff").textContent=diff.icon+" "+diffName(diff)+" · "+bookLabel(bookSel);
   showBanner(G.challenge?("⚔️ 挑战 "+G.challenge.name+"：第"+level.n+"关，他得了 "+G.challenge.score+" 分，超过他！"):
     ((G.role==="detective"?"🔦 ":"🌑 ")+"第"+level.n+"关「"+level.name+"」· "+diffName(diff)+"，做完 "+tasksNeed+" 个机关！"),3400,true);
   updateHUD();updateTaskBtn(true);
@@ -1523,17 +1829,17 @@ function draw(){
   var cv=$("map"),ctx=cv.getContext("2d");
   var t=performance.now()/1000;
   var bg=ctx.createLinearGradient(0,0,960,600);
-  bg.addColorStop(0,"#34107e");bg.addColorStop(.5,"#4b1196");bg.addColorStop(1,"#123a9e");
+  bg.addColorStop(0,"#7ed6ff");bg.addColorStop(.45,"#a8ecff");bg.addColorStop(.72,"#b5f0c8");bg.addColorStop(1,"#7fdc96");
   ctx.fillStyle=bg;ctx.fillRect(0,0,960,600);
   /* 走廊地毯 */
-  ctx.fillStyle="#ff4fa3";ctx.fillRect(0,240,960,120);
-  ctx.fillStyle="#e83a92";for(var i=0;i<24;i++)ctx.fillRect(i*40,240,20,120);
-  ctx.fillStyle="#ffe94d";ctx.fillRect(0,240,960,6);ctx.fillRect(0,354,960,6);
+  ctx.fillStyle="#ffd9a0";ctx.fillRect(0,240,960,120);
+  ["#ff8fb2","#ffd166","#7fe3c0","#7ec8ff","#c4a8ff"].forEach(function(c,ci){ctx.fillStyle=c;for(var i=ci;i<24;i+=5)ctx.fillRect(i*40,240,20,120);});
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,240,960,6);ctx.fillRect(0,354,960,6);
   ctx.font="20px sans-serif";ctx.textAlign="center";
   for(var s2=0;s2<8;s2++)ctx.fillText("⭐",70+s2*118,268+((s2%2)*72));
-  ctx.fillStyle="#fff";ctx.font="900 19px sans-serif";
-  ctx.shadowColor="rgba(0,0,0,.4)";ctx.shadowBlur=4;
-  ctx.fillText("🌈 彩 虹 走 廊 🌈",480,306);ctx.shadowBlur=0;
+  ctx.fillStyle="#5b2e8c";ctx.font="900 19px sans-serif";
+  ctx.shadowColor="rgba(255,255,255,.9)";ctx.shadowBlur=6;
+  ctx.fillText("🌈 糖 果 走 廊 🌈",480,306);ctx.shadowBlur=0;
   /* 房间 */
   G.rooms.forEach(function(r){
     ctx.save();ctx.shadowColor="rgba(0,0,0,.4)";ctx.shadowBlur=12;ctx.shadowOffsetY=5;
@@ -1721,16 +2027,16 @@ function distractors(word,n,field){
   var cand;
   if(G&&G.diff.hardDistract){
     /* 高难度：优先同单元、长度相近、首字母相同的干扰项 */
-    cand=ALL_WORDS.slice().sort(function(a,b){
+    cand=(G.bookWords||ALL_WORDS).slice().sort(function(a,b){
       function score(w){var s=0;
-        if(w.unit&&word.unit&&w.unit===word.unit)s+=3;
+        if(w.unitKey&&word.unitKey&&w.unitKey===word.unitKey)s+=3;
         if(Math.abs(w.en.length-word.en.length)<=2)s+=2;
         if(w.en[0]&&word.en[0]&&w.en[0].toLowerCase()===word.en[0].toLowerCase())s+=2;
         return s;}
       return score(b)-score(a);
     });
     cand=cand.slice(0,40);cand=shuffle(cand);
-  }else cand=shuffle(G.pool.concat(ALL_WORDS));
+  }else cand=shuffle(G.pool.concat(G.bookWords||ALL_WORDS));
   for(var i=0;i<cand.length&&out.length<n;i++){
     var v=cand[i][field];
     if(!seen[v]){seen[v]=1;out.push(cand[i]);}
@@ -1738,6 +2044,17 @@ function distractors(word,n,field){
   return out;
 }
 function coinMul(){return G.level.coin*G.diff.coin;}
+function wrongKey(word){return (word.book||"grade7-upper")+"|"+String(word.en).toLowerCase();}
+function markWord(word,correct){
+  var k=wrongKey(word),old=String(word.en).toLowerCase();
+  if(correct){
+    [k,old].forEach(function(key){
+      if(save.wrong[key]){save.wrong[key].count--;if(save.wrong[key].count<=0)delete save.wrong[key];}});
+  }else{
+    if(save.wrong[k])save.wrong[k].count++;
+    else save.wrong[k]={en:word.en,zh:word.zh,pos:word.pos||"",unit:word.unit||"",book:word.book||"grade7-upper",unitKey:word.unitKey||"",count:1};
+  }
+}
 function recordAnswer(word,correct){
   G.answered++;save.stats.answered++;save.daily.answered++;
   if(correct){
@@ -1746,13 +2063,10 @@ function recordAnswer(word,correct){
     G.score+=100+G.combo*10;
     G.coins+=Math.round((6+(G.combo%5===0?10:0))*coinMul());
     G.player.happyT=1.1;
-    var key=word.en.toLowerCase();
-    if(save.wrong[key]){save.wrong[key].count--;if(save.wrong[key].count<=0)delete save.wrong[key];}
+    markWord(word,true);
   }else{
     G.combo=0;
-    var k=word.en.toLowerCase();
-    if(save.wrong[k])save.wrong[k].count++;
-    else save.wrong[k]={en:word.en,zh:word.zh,unit:word.unit||"",count:1};
+    markWord(word,false);
   }
   persist();updateHUD();
   return correct;
@@ -1813,11 +2127,11 @@ function askQuestion(kind,onDone){
   }else if(type==="sentence"){
     var tpl=pick(SENT_TEMPLATES);
     html+='<div class="qword" style="font-size:clamp(24px,5.5vw,34px)">'+esc(tpl)+'</div>'+
-      '<p class="qhint">选一个词填进句子，意思要是「<b style="color:#ffe94d">'+esc(word.zh)+'</b>」</p>'+
+      '<p class="qhint">选一个词填进句子，意思要是「<b style="color:#d97c00">'+esc(word.zh)+'</b>」</p>'+
       '<button class="speakbtn" id="qSpeak">🔊 听发音提示</button><div class="opts" id="qOpts"></div>';
   }else{ /* spell 拼词开灯 */
     html+='<div class="darkroom" id="darkRoom"><div class="qword" style="letter-spacing:3px">'+esc(masked(word))+'</div>'+
-      '<p class="qhint">💡 电力室停电了！中文意思：<b style="color:#ffe94d">'+esc(word.zh)+'</b><br>把完整单词拼出来就能开灯'+
+      '<p class="qhint">💡 电力室停电了！中文意思：<b style="color:#d97c00">'+esc(word.zh)+'</b><br>把完整单词拼出来就能开灯'+
       (G.diff.spellHint?"":"（高难度：没有首字母提示）")+'</p></div>'+
       '<button class="speakbtn" id="qSpeak">🔊 听发音提示</button>'+
       '<div class="spellrow"><input id="spellIn" type="text" autocomplete="off" autocapitalize="off" placeholder="输入完整单词">'+
@@ -2024,7 +2338,7 @@ function openMeeting(){
     var m=openModal('<span class="qtype danger">🚨 紧急会议</span><h2>谁是影子？投票！</h2>'+
       '<div class="cluebox">监控线索：<br>1️⃣ 影子最后出现在 <b>'+shadow.room.icon+" "+shadow.room.name+'</b> 附近。<br>'+
       '2️⃣ 影子忙着追人，<b>没做完</b>自己的机关。<br>两条都对得上的，就是影子。</div>'+
-      (msg?'<p class="sub" style="margin-top:12px;color:#ff8b98">'+msg+'</p>':"")+
+      (msg?'<p class="sub" style="margin-top:12px;color:#d81b3c">'+msg+'</p>':"")+
       '<div class="suspects">'+cards+'</div>',true);
     Array.prototype.forEach.call(m.querySelectorAll("[data-vote]"),function(b){
       b.onclick=function(){
@@ -2089,7 +2403,7 @@ function settle(win,reason){
       }
       /* 通关成绩先记本机榜；有昵称就进待传队列，云端配好/有网时自动上传 */
       myScore={name:save.nickname||"我",score:G.score,level:G.level.n,diff:G.diff.id,stars:stars,
-        time:usedTime,correct:G.correct,answered:G.answered,unit:G.poolId,ts:Date.now()};
+        time:usedTime,correct:G.correct,answered:G.answered,unit:G.poolId,book:G.book,ts:Date.now()};
       recordLocalScore(myScore);
       if(save.nickname)queueScore(myScore);
     }
@@ -2113,7 +2427,7 @@ function settle(win,reason){
       '<div class="vs-mid">VS</div>'+
       '<div class="vs-side'+(c.score>mine?" winner":" loser")+'"><div class="vs-egg">'+eggSvg("#2470ff","#7b3cff")+'</div>'+
       '<b>'+esc(c.name)+'</b><div class="vs-num">'+c.score+'</div><small>他的分数'+(c.stars?" · "+"★".repeat(c.stars):"")+'</small></div></div>'+
-      '<p class="sub" style="text-align:center;font-size:17px;font-weight:900;color:#ffe94d;margin-bottom:2px">'+verdict+'</p>'+
+      '<p class="sub" style="text-align:center;font-size:17px;font-weight:900;color:#d97c00;margin-bottom:2px">'+verdict+'</p>'+
       '<p class="sub" style="text-align:center">'+sub+'</p>';
   }
   function uploadLine(){
@@ -2121,20 +2435,20 @@ function settle(win,reason){
     if(uploadState==="nonick")
       return '<p class="sub" style="text-align:center">这局已记到本机排行榜。起个昵称，就能和同学一起排名。</p>'+
         '<button class="ghostbtn" id="nickScoreBtn">🥚 起昵称，上排行榜</button>';
-    if(uploadState==="ok")return '<p class="sub" style="text-align:center;color:#5ffbe0">🏆 成绩已上传云排行榜！</p>';
-    if(uploadState==="fail")return '<p class="sub" style="text-align:center;color:#ffd3a1">成绩已存在本机，云端暂时连不上，下次打开游戏会自动补传，不用担心。</p>';
+    if(uploadState==="ok")return '<p class="sub" style="text-align:center;color:#07876a">🏆 成绩已上传云排行榜！</p>';
+    if(uploadState==="fail")return '<p class="sub" style="text-align:center;color:#b95e00">成绩已存在本机，云端暂时连不上，下次打开游戏会自动补传，不用担心。</p>';
     if(uploadState==="local")return '<p class="sub" style="text-align:center">🏆 已记到本机排行榜。家长开通云排行榜后，成绩会自动补传，就能和同学比了。</p>';
     return '<p class="sub" style="text-align:center" id="uploadLine">🏆 正在把成绩记上排行榜…</p>';
   }
 
   function render(){
     var m=openModal('<h2 style="text-align:center;font-size:29px">'+(win?"🏆 通关啦！":"💀 失败")+'</h2>'+
-      (win?'<div style="text-align:center;font-size:38px;letter-spacing:8px;color:#ffe94d;text-shadow:0 3px 10px rgba(0,0,0,.4)">'+
+      (win?'<div style="text-align:center;font-size:38px;letter-spacing:8px;color:#d97c00;text-shadow:0 3px 10px rgba(0,0,0,.4)">'+
         "★".repeat(stars)+'<span style="color:rgba(255,255,255,.35)">'+"★".repeat(3-stars)+"</span></div>":"")+
       '<p class="sub" style="text-align:center">'+esc(reason)+'</p>'+
       '<p class="sub" style="text-align:center;margin-top:-6px">第'+G.level.n+'关「'+G.level.name+'」· '+G.diff.icon+" "+diffName(G.diff)+' · '+(G.role==="detective"?"好蛋侦探":"隐藏影子")+' · 用时 '+fmtTime(usedTime)+'</p>'+
-      (newUnlock?'<p class="sub" style="text-align:center;color:#ffe94d;font-weight:900;font-size:16px">🔓 新关卡解锁：第'+(G.level.n+1)+'关「'+LEVELS[G.level.n].name+'」！</p>':"")+
-      (win&&G.level.n===6?'<p class="sub" style="text-align:center;color:#ffe94d;font-weight:900;font-size:16px">👑 你打穿了全部 6 关，是真正的单词之王！</p>':"")+
+      (newUnlock?'<p class="sub" style="text-align:center;color:#d97c00;font-weight:900;font-size:16px">🔓 新关卡解锁：第'+(G.level.n+1)+'关「'+LEVELS[G.level.n].name+'」！</p>':"")+
+      (win&&G.level.n===6?'<p class="sub" style="text-align:center;color:#d97c00;font-weight:900;font-size:16px">👑 你打穿了全部 6 关，是真正的单词之王！</p>':"")+
       compareHtml()+
       '<div class="result-num">'+
       '<div><b>'+G.score+'</b><span>得分</span></div>'+
@@ -2160,20 +2474,20 @@ function settle(win,reason){
     if(db)db.onclick=function(){
       ensureNickname(function(name){
         if(myScore&&myScore.name==="我"){myScore.name=name;queueScore(myScore);persist();}
-        openChallengeLink({seed:G.seed,level:G.level.n,diff:G.diff.id,unit:G.poolId,
+        openChallengeLink({seed:G.seed,level:G.level.n,diff:G.diff.id,unit:G.poolId,book:G.book,
           role:G.role,name:name,score:G.score,stars:stars},render);
       },render);
     };
     var nl=m.querySelector("#nextLevelBtn");
     if(nl)nl.onclick=function(){
       save.selLevel=Math.min(save.unlockedLevel,G.level.n+1);persist();
-      var pid=G.poolId,diff=G.diff.id,role=G.role,n=G.level.n+1;closeModal();
-      startGame(pid,{level:n,diff:diff,role:role});
+      var pid=G.poolId,diff=G.diff.id,role=G.role,n=G.level.n+1,bk=G.book;closeModal();
+      startGame(pid,{level:n,diff:diff,role:role,book:bk});
     };
     m.querySelector("#againBtn").onclick=function(){
       var pid=G.poolId,c=G.challenge,run=G.challengeRun;
-      var o=c?{seed:c.seed,level:c.level,diff:c.diff,role:c.role,challenge:c}
-             :{level:G.level.n,diff:G.diff.id,role:G.role,challengeRun:run};
+      var o=c?{seed:c.seed,level:c.level,diff:c.diff,role:c.role,challenge:c,book:c.book}
+             :{level:G.level.n,diff:G.diff.id,role:G.role,challengeRun:run,book:G.book};
       closeModal();startGame(pid,o);
     };
     m.querySelector("#homeBtn").onclick=function(){closeModal();endToHome();};
@@ -2189,6 +2503,324 @@ function settle(win,reason){
   render();
   if(G.challenge&&G.score>G.challenge.score)confetti(70);
   tryUpload();
+}
+
+/* ================= 🎧 听读训练（独立小游戏） =================
+   听力：听词选中文 / 听音选英文 / 听句填空，带慢速重播
+   跟读：听原音 → 录自己的声音回放对比 → 自评打星
+   录音用 getUserMedia+MediaRecorder，只在本机播放不上传；
+   微信/学习机不支持或没授权时自动降级成「听音+大声跟读+自评」，不报错不卡死。 */
+var LR_SENT_NOUN=[
+ "We talked about the ___ today.","I read about the ___ in my book.",
+ "Can you tell me about the ___?","Look! The ___ is over there.",
+ "The ___ is very important to us.","My teacher showed us a ___ in class.",
+ "Do you know this ___?","I want to learn more about the ___."];
+var LR_SENT_ADJ=[
+ "This book is really ___.","My friend is very ___.","Today is a ___ day.",
+ "That sounds ___, doesn't it?","I think it is quite ___."];
+var LR_SENT_VERB=[
+ "I want to ___ after school.","We should ___ every day.","Let's ___ together!",
+ "She can ___ very well.","Don't forget to ___."];
+function lrPosKind(w){
+  var p=w.pos||"";
+  if(/(^|[/&]\s*)adj\./.test(p)&&p.indexOf("n.")<0)return "adj";
+  if(/(^|[/&]\s*)v\./.test(p)&&p.indexOf("n.")<0)return "verb";
+  if(p.indexOf("n.")>=0)return "noun";
+  return "";
+}
+function lrSentenceWord(w){ /* 能自然塞进句子的词：单个小写词 + 词性明确 */
+  return /^[a-z]{3,}$/.test(w.en)&&!!lrPosKind(w)&&!/pron|prep|adv/.test(w.pos||"");
+}
+function lrMakeSentence(w){
+  var kind=lrPosKind(w)||"noun";
+  var t=pick(kind==="adj"?LR_SENT_ADJ:kind==="verb"?LR_SENT_VERB:LR_SENT_NOUN);
+  /* a/an 自动修正 */
+  if(/^[aeiou]/.test(w.en))t=t.replace(" a ___"," an ___");
+  return{template:t,full:t.replace("___",w.en)};
+}
+function lrPool(){
+  var pool=unitPool(selUnit,save.selBook);
+  return pool.length>=6?pool:selWords(save.selBook);
+}
+function lrOptions(word,pool,n,field){
+  var seen={},out=[word];seen[word[field]]=1;
+  var same=pool.filter(function(w){return w.unitKey===word.unitKey;});
+  var cand=shuffle(same).concat(shuffle(pool)).concat(shuffle(selWords(save.selBook)));
+  for(var i=0;i<cand.length&&out.length<n;i++){
+    if(!seen[cand[i][field]]){seen[cand[i][field]]=1;out.push(cand[i]);}
+  }
+  return shuffle(out);
+}
+function lrScopeText(){
+  return bookLabel(save.selBook)+" · "+unitLabel(selUnit,save.selBook);
+}
+function openListenHome(){
+  var d=DIFFS[save.selDiff],L=save.listen;
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🎧 听读训练</h2>'+
+    '<p class="sub">不追影子、不扣生命，专门练耳朵和嘴巴。题目按你首页选的来：<b>'+esc(lrScopeText())+'</b> · '+d.icon+" "+diffName(d)+
+    '。'+(save.selDiff==="easy"?"简单档只听单词，慢慢来。":save.selDiff==="hard"?"高难度直接上句子，耳朵要跟上！":"中等档单词、短语和短句轮着来。")+'</p>'+
+    '<div class="lr-modes">'+
+    '<button class="lr-mode hear" id="lrHear"><span class="m-ico">👂</span><b>听力闯关</b><span>听发音选中文、选英文，听整句把空填上。听不清可以慢速重播。</span></button>'+
+    '<button class="lr-mode read" id="lrRead"><span class="m-ico">🎤</span><b>跟读练声</b><span>先听原音，再大声跟读。设备支持录音的话，还能录下来和原音比一比。</span></button></div>'+
+    '<div class="cluebox" style="font-size:13.5px">🏅 听读战绩：练过 <b>'+L.sessions+'</b> 轮 · 听力答对 <b>'+L.correct+" / "+L.answered+'</b> · 跟读 <b>'+L.read+'</b> 条 · 累计 <b>'+L.stars+' ⭐</b><br>'+
+    '<span style="color:var(--muted)">练完一轮给金币和星星，听错的词会自动进错词本。想换册别或难度，关掉这里在首页选。</span></div>',true);
+  m.querySelector("#mClose").onclick=closeModal;
+  m.querySelector("#lrHear").onclick=function(){startListenSession("hear");};
+  m.querySelector("#lrRead").onclick=function(){startListenSession("read");};
+}
+function lrBuildItems(mode){
+  var pool=lrPool(),diff=save.selDiff;
+  var singles=pool.filter(function(w){return w.en.indexOf(" ")<0;});
+  var phrases=pool.filter(function(w){return w.en.indexOf(" ")>=0;});
+  var sentWords=pool.filter(lrSentenceWord);
+  if(sentWords.length<4)sentWords=selWords(save.selBook).filter(lrSentenceWord);
+  if(singles.length<4)singles=pool;
+  var used={},items=[];
+  function take(list){
+    var c=shuffle(list);
+    for(var i=0;i<c.length;i++)if(!used[c[i].en.toLowerCase()]){used[c[i].en.toLowerCase()]=1;return c[i];}
+    return c[0];
+  }
+  if(mode==="hear"){
+    /* 简单：全是单词听音；中等：词+短语+2句；高难度：句子占大头 */
+    var plan=diff==="easy"?["zh","en","zh","en","zh","en","zh","en"]:
+             diff==="hard"?["sent","en","sent","zh","sent","en","sent","sent"]:
+                           ["zh","en","phrase","sent","zh","phrase","sent","en"];
+    plan.forEach(function(t){
+      if(t==="sent"){var w=take(sentWords);items.push({type:"sent",word:w,sent:lrMakeSentence(w)});}
+      else if(t==="phrase"&&phrases.length)items.push({type:Math.random()<.5?"zh":"en",word:take(phrases)});
+      else items.push({type:t==="phrase"?"zh":t,word:take(singles)});
+    });
+  }else{
+    var rplan=diff==="easy"?["word","word","word","word","word","word"]:
+              diff==="hard"?["sent","sent","sent","sent","sent","sent"]:
+                            ["word","phrase","sent","word","phrase","sent"];
+    rplan.forEach(function(t){
+      if(t==="sent"){var w=take(sentWords);items.push({type:"sent",word:w,sent:lrMakeSentence(w)});}
+      else if(t==="phrase"&&phrases.length)items.push({type:"word",word:take(phrases)});
+      else items.push({type:"word",word:take(singles)});
+    });
+  }
+  return items;
+}
+var LR=null;
+function startListenSession(mode){
+  LR={mode:mode,items:lrBuildItems(mode),i:0,right:0,coins:0,stars:0,recorder:null,stream:null,recUrl:null,recTimer:null};
+  beep(880,.08,"sine",.06);
+  if(mode==="hear")lrHearQuestion();else lrReadItem();
+}
+function lrHeader(title){
+  return '<button class="xbtn" id="mClose">✕</button><h2>'+title+'</h2>'+
+    '<div class="lr-prog"><div class="bar"><i style="width:'+(LR.i/LR.items.length*100)+'%"></i></div>'+
+    '<b>'+(LR.i+1)+" / "+LR.items.length+' · 🪙 '+LR.coins+'</b></div>';
+}
+function lrQuit(){
+  lrStopRecording(true);
+  if(LR&&LR.recUrl){try{URL.revokeObjectURL(LR.recUrl);}catch(e){}}
+  LR=null;closeModal();renderHome();
+}
+function lrHearQuestion(){
+  var it=LR.items[LR.i],w=it.word,diff=DIFFS[save.selDiff];
+  var speakText=it.type==="sent"?it.sent.full:w.en;
+  var titles={zh:"👂 听发音，选中文意思",en:"👂 听发音，选你听到的英文",sent:"👂 听整句，把空填上"};
+  var m=openModal(lrHeader("🎧 听力闯关")+
+    '<span class="qtype">'+titles[it.type]+'</span>'+
+    '<button class="lr-speaker" id="lrPlay" aria-label="播放发音">🔊</button>'+
+    '<div class="lr-playrow"><button class="speakbtn" id="lrAgain">🔊 再听一遍</button>'+
+    '<button class="speakbtn slow" id="lrSlow">🐢 慢速重播</button></div>'+
+    (it.type==="sent"?'<div class="lr-sent" id="lrSent">'+esc(it.sent.template).replace("___",'<span class="blank" id="lrBlank">？？？</span>')+'</div>':"")+
+    '<div class="opts" id="lrOpts"></div>'+
+    '<div class="feedback" id="lrFb"></div>'+
+    '<button class="nextbtn" id="lrNext">'+(LR.i+1>=LR.items.length?"看成绩 🏁":"下一题 ▶")+'</button>',true);
+  m.querySelector("#mClose").onclick=lrQuit;
+  function play(slow){unlockAudio();speak(speakText,slow);}
+  m.querySelector("#lrPlay").onclick=function(){play(false);};
+  m.querySelector("#lrAgain").onclick=function(){play(false);};
+  m.querySelector("#lrSlow").onclick=function(){play(true);};
+  var field=it.type==="zh"?"zh":"en";
+  var opts=lrOptions(w,lrPool(),diff.opts,field);
+  var box=m.querySelector("#lrOpts"),done=false;
+  opts.forEach(function(o){
+    var b=document.createElement("button");
+    b.className="opt";b.textContent=o[field];
+    b.onclick=function(){
+      if(done)return;done=true;
+      var correct=o[field]===w[field];
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x){x.disabled=true;
+        if(x.textContent===w[field])x.classList.add("right");});
+      if(!correct)b.classList.add("wrong");
+      save.listen.answered++;save.stats.answered++;save.daily.answered++;
+      if(correct){
+        LR.right++;save.listen.correct++;save.stats.correct++;save.daily.correct++;
+        LR.coins+=Math.round((it.type==="sent"?10:7)*diff.coin);
+        sndRight();confetti(16);
+      }else sndWrong();
+      markWord(w,correct);persist();
+      var blank=m.querySelector("#lrBlank");
+      if(blank){blank.textContent=w.en;blank.classList.add("filled");}
+      var fb=m.querySelector("#lrFb");
+      fb.className="feedback "+(correct?"ok":"no");
+      fb.innerHTML=(correct?"✅ 听对啦！":"❌ 差一点，正确答案是 <b>"+esc(w[field])+"</b>。")+
+        " <b>"+esc(w.en)+"</b>"+(w.pos?' <span style="opacity:.75">'+esc(w.pos)+"</span>":"")+" — "+esc(w.zh)+
+        (it.type==="sent"?'<br>整句：'+esc(it.sent.full):"")+
+        (correct?"":'<br>这个词已放进错词本，之后会再考你。');
+      m.querySelector("#lrNext").classList.add("show");
+      if(!correct)setTimeout(function(){speak(speakText,true);},450);
+    };
+    box.appendChild(b);
+  });
+  m.querySelector("#lrNext").onclick=function(){
+    LR.i++;
+    if(LR.i>=LR.items.length)lrFinish();else lrHearQuestion();
+  };
+  setTimeout(function(){if(LR&&document.body.contains(m))play(false);},350);
+}
+function lrCanRecord(){
+  return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+}
+function lrStopRecording(discard){
+  if(!LR)return;
+  clearTimeout(LR.recTimer);
+  if(LR.recorder&&LR.recorder.state!=="inactive"){
+    LR.discardRec=!!discard;
+    try{LR.recorder.stop();}catch(e){}
+  }
+  if(LR.stream){LR.stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});LR.stream=null;}
+}
+function lrReadItem(){
+  var it=LR.items[LR.i],w=it.word,diff=DIFFS[save.selDiff];
+  var text=it.type==="sent"?it.sent.full:w.en;
+  var rated=0,played=false;
+  var m=openModal(lrHeader("🎤 跟读练声")+
+    '<span class="qtype">'+(it.type==="sent"?"🗣️ 跟读这句话":"🗣️ 跟读这个词")+'</span>'+
+    '<div class="lr-sent" style="font-size:'+(it.type==="sent"?"clamp(21px,5vw,29px)":"clamp(30px,7vw,44px)")+'">'+esc(text)+'</div>'+
+    '<p class="lr-zh">'+esc(w.en)+(w.pos?" "+esc(w.pos):"")+" — "+esc(w.zh)+'</p>'+
+    '<div class="lr-playrow"><button class="speakbtn" id="lrPlay">🔊 听原音</button>'+
+    '<button class="speakbtn slow" id="lrSlow">🐢 慢速听</button></div>'+
+    '<div id="lrRecArea"></div>'+
+    '<p class="qhint" style="margin:16px 0 2px"><b>大声跟读两遍</b>，然后给自己打星（诚实打，读得越像星越多）</p>'+
+    '<div class="lr-stars" id="lrStars">'+
+    '<button data-star="1">⭐<small>有点卡</small></button>'+
+    '<button data-star="2">⭐⭐<small>读顺了</small></button>'+
+    '<button data-star="3">⭐⭐⭐<small>和原音一样！</small></button></div>'+
+    '<button class="primarybtn" id="lrNext" disabled style="opacity:.45">先听原音、跟读打星</button>',true);
+  m.querySelector("#mClose").onclick=lrQuit;
+  var next=m.querySelector("#lrNext");
+  function refreshNext(){
+    var ok=played&&rated>0;
+    next.disabled=!ok;next.style.opacity=ok?1:.45;
+    next.textContent=ok?(LR.i+1>=LR.items.length?"练完啦，看成绩 🏁":"下一条 ▶"):
+      (!played?"先点「听原音」":"跟读完，给自己打个星");
+  }
+  function play(slow){unlockAudio();speak(text,slow);played=true;refreshNext();}
+  m.querySelector("#lrPlay").onclick=function(){play(false);};
+  m.querySelector("#lrSlow").onclick=function(){play(true);};
+  Array.prototype.forEach.call(m.querySelectorAll("[data-star]"),function(b){
+    b.onclick=function(){
+      rated=+b.dataset.star;
+      Array.prototype.forEach.call(m.querySelectorAll("[data-star]"),function(x){
+        x.classList.toggle("on",x===b);});
+      sndCoin();if(rated===3)confetti(14);
+      refreshNext();
+    };
+  });
+  /* 录音区：支持才给按钮；不支持/没授权就换成一句降级提示，跟读照常进行 */
+  var area=m.querySelector("#lrRecArea");
+  function recFallback(msg){
+    area.innerHTML='<div class="lr-note">🎙️ '+msg+'没关系——点「听原音」，跟着<b>大声读两遍</b>，再给自己打星，效果一样好。</div>';
+  }
+  if(!lrCanRecord()){
+    recFallback("这台设备的浏览器不支持网页录音（微信里很常见）。");
+  }else{
+    area.innerHTML='<button class="recbtn" id="lrRec"><span class="dot"></span><span id="lrRecTxt">点这里，录下我的跟读</span></button>'+
+      '<div id="lrRecOut"></div>'+
+      '<p class="qhint" style="font-size:12.5px;margin:8px 0 0">录音只在这台设备上播放，不会上传。最长录 15 秒。</p>';
+    var recBtn=area.querySelector("#lrRec"),recTxt=area.querySelector("#lrRecTxt");
+    recBtn.onclick=function(){
+      if(LR.recorder&&LR.recorder.state==="recording"){lrStopRecording(false);return;}
+      unlockAudio();
+      recTxt.textContent="正在打开麦克风…（弹出授权要点「允许」）";
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+        if(!LR||!document.body.contains(m)){stream.getTracks().forEach(function(t){t.stop();});return;}
+        LR.stream=stream;LR.discardRec=false;
+        var chunks=[];
+        var rec;
+        try{rec=new MediaRecorder(stream);}catch(e){lrStopRecording(true);recFallback("这台设备录音没能启动。");return;}
+        LR.recorder=rec;
+        rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+        rec.onstop=function(){
+          clearTimeout(LR.recTimer);
+          if(LR.stream){LR.stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});LR.stream=null;}
+          LR.recorder=null;
+          if(LR.discardRec||!document.body.contains(m))return;
+          recBtn.classList.remove("recording");
+          recTxt.textContent="再录一遍";
+          if(!chunks.length){toast("没录到声音，离麦克风近一点再试");return;}
+          if(LR.recUrl){try{URL.revokeObjectURL(LR.recUrl);}catch(e){}}
+          LR.recUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||"audio/webm"}));
+          area.querySelector("#lrRecOut").innerHTML=
+            '<p class="qhint" style="margin:12px 0 0"><b>👇 这是你的声音</b>，听听和原音像不像；不像就再听原音、再录一遍。</p>'+
+            '<audio class="lr-audio" controls src="'+LR.recUrl+'"></audio>';
+          var au=area.querySelector("audio");
+          if(au){var pp=au.play();if(pp&&pp.catch)pp.catch(function(){});}
+        };
+        rec.start();
+        recBtn.classList.add("recording");
+        recTxt.textContent="🔴 正在录…大声读！读完点这里停止";
+        LR.recTimer=setTimeout(function(){lrStopRecording(false);},15000);
+      }).catch(function(){
+        recFallback("麦克风没能打开（可能没授权，或微信里不让网页用麦克风）。");
+      });
+    };
+  }
+  next.onclick=function(){
+    if(!played||!rated)return;
+    lrStopRecording(true);
+    LR.stars+=rated;
+    LR.coins+=Math.round((4+rated*3)*diff.coin);
+    save.listen.read++;save.listen.stars+=rated;
+    if(rated===1)markWord(w,false); /* 读得卡的词进错词本，之后重点练 */
+    persist();
+    LR.i++;
+    if(LR.i>=LR.items.length)lrFinish();else lrReadItem();
+  };
+  refreshNext();
+}
+function lrFinish(){
+  var total=LR.items.length,bonus=0,stars,headline,sub;
+  if(LR.mode==="hear"){
+    var acc=total?LR.right/total:0;
+    stars=acc>=0.9?3:acc>=0.65?2:acc>0?1:0;
+    bonus=stars*10;
+    headline=acc>=0.9?"🏆 耳朵超神！":acc>=0.65?"🎧 听得很准！":"💪 耳朵在变强";
+    sub="听力答对 "+LR.right+" / "+total+" 题。"+(LR.right<total?"听错的词已经进错词本了，去闯关里把它们打回来。":"全对，影子都骗不了你的耳朵！");
+    save.listen.stars+=stars;
+  }else{
+    stars=LR.stars>=total*2.5?3:LR.stars>=total*1.6?2:1;
+    bonus=stars*10;
+    headline=stars===3?"🏆 小小播音员！":stars===2?"🎤 读得越来越顺":"💪 敢开口就是赢";
+    sub="跟读了 "+total+" 条，自己打了 "+LR.stars+" ⭐。读得卡的词放进错词本了，下次重点练它们。";
+  }
+  LR.coins+=bonus;
+  save.listen.sessions++;save.coins+=LR.coins;save.xp+=LR.coins*2;persist();
+  sndFanfare();confetti(70);
+  var mode=LR.mode,coins=LR.coins;
+  var m=openModal('<h2 style="text-align:center;font-size:28px">'+headline+'</h2>'+
+    '<div style="text-align:center;font-size:40px;letter-spacing:8px;color:#f5a400">'+
+    "★".repeat(stars)+'<span style="color:#e3d5ff">'+"★".repeat(3-stars)+'</span></div>'+
+    '<p class="sub" style="text-align:center">'+esc(sub)+'</p>'+
+    '<p class="sub" style="text-align:center;margin-top:-6px">'+esc(lrScopeText())+' · '+DIFFS[save.selDiff].icon+" "+diffName(DIFFS[save.selDiff])+'</p>'+
+    '<div class="result-num"><div><b style="color:var(--amber)">+'+coins+'</b><span>金币入账</span></div>'+
+    '<div><b>+'+(coins*2)+'</b><span>经验</span></div>'+
+    '<div><b>'+save.listen.sessions+'</b><span>听读总轮数</span></div></div>'+
+    '<p class="sub" style="text-align:center">金币共 '+save.coins+'，去小卖部看看能换什么。</p>'+
+    '<button class="primarybtn" id="lrAgain2">再来一轮 ▶</button>'+
+    '<button class="ghostbtn" id="lrSwitch">'+(mode==="hear"?"🎤 换跟读练声":"👂 换听力闯关")+'</button>'+
+    '<button class="ghostbtn" id="lrHome">回首页</button>');
+  m.querySelector("#lrAgain2").onclick=function(){startListenSession(mode);};
+  m.querySelector("#lrSwitch").onclick=function(){startListenSession(mode==="hear"?"read":"hear");};
+  m.querySelector("#lrHome").onclick=lrQuit;
+  renderHome();
 }
 
 /* ================= 操作绑定 ================= */
@@ -2316,6 +2948,7 @@ $("importBtn").onclick=openImport;
 $("parentBtn").onclick=openParent;
 $("boardBtn").onclick=openLeaderboard;
 $("duelBtn").onclick=openChallengeHome;
+$("listenBtn").onclick=openListenHome;
 incomingChallenge=parseChallengeHash();
 renderChallengeBanner();
 if(cloudConfigured()&&save.pendingScores.length)flushPendingScores();
