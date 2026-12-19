@@ -247,11 +247,64 @@ padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:800;opacity:0
 @media (prefers-reduced-motion:reduce){
   #vignette.pulse,.mitem.shake,.modal.shakeit,.bigbtn,#comboCell.fire b,.hero-art,.bubble{animation:none}
   #floaters{display:none}}
+
+/* ===== 排行榜 + 好友挑战 ===== */
+.vs-banner{display:flex;gap:14px;align-items:center;border:3px solid #fff;border-radius:24px;padding:16px 18px;margin-bottom:14px;
+background:linear-gradient(120deg,#d81b3c,#ff5a3c 45%,#ff9d0a);box-shadow:0 14px 34px rgba(216,27,60,.45);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.vs-banner-egg{flex:0 0 64px;width:64px;animation:vsjump 1s ease-in-out infinite}
+.vs-banner-egg svg{display:block;width:100%}
+.vs-banner-main{flex:1;min-width:0}
+.vs-banner-main>b{font-size:19px;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.vs-banner-main p{margin:5px 0 12px;font-size:14px;line-height:1.65;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+.vs-score{color:#ffe94d;font-size:17px}
+.vs-banner-btns{display:flex;gap:10px;flex-wrap:wrap}
+.vs-accept{border:3px solid #fff;border-radius:16px;padding:12px 26px;font-size:17px;font-weight:900;min-height:52px;
+background:linear-gradient(180deg,#ffe94d,#ff9d0a);color:#4a1600;box-shadow:0 5px 0 #b95e00}
+.vs-accept:active{transform:translateY(4px);box-shadow:0 1px 0 #b95e00}
+.vs-later{border:2px solid rgba(255,255,255,.6);border-radius:16px;padding:12px 20px;font-size:15px;font-weight:800;min-height:52px;background:rgba(0,0,0,.25);color:#fff}
+@keyframes vsjump{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px) rotate(-3deg)}}
+@media(max-width:480px){.vs-banner{padding:14px}.vs-banner-egg{flex-basis:50px;width:50px}.vs-accept{flex:1}}
+.vsrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:480px){.vsrow{grid-template-columns:1fr}}
+.vsbtn{border:3px solid rgba(255,255,255,.5);color:#fff;border-radius:20px;padding:16px 12px;font-size:19px;font-weight:900;min-height:82px;line-height:1.35;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .12s}
+.vsbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.vsbtn small{display:block;font-weight:600;font-size:12.5px;margin-top:4px;opacity:.94}
+.vsbtn.board{background:linear-gradient(145deg,#ffb020,#f05a00)}
+.vsbtn.duel{background:linear-gradient(145deg,#d81b3c,#7b3cff)}
+.vs-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;margin-bottom:7px;
+background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18)}
+.vs-row.top1{background:linear-gradient(100deg,rgba(255,233,77,.4),rgba(255,157,10,.22));border-color:#ffe94d}
+.vs-row.top2{background:linear-gradient(100deg,rgba(220,230,255,.32),rgba(160,180,230,.16));border-color:rgba(255,255,255,.55)}
+.vs-row.top3{background:linear-gradient(100deg,rgba(255,170,100,.3),rgba(200,110,50,.16));border-color:rgba(255,180,120,.6)}
+.vs-row.mine{border-color:#2ee6ff;box-shadow:0 0 0 2px rgba(46,230,255,.55)}
+.vs-rank{flex:0 0 38px;text-align:center;font-size:20px;font-weight:900}
+.vs-who{flex:1;min-width:0}
+.vs-who b{font-size:16.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-who small{color:var(--muted);font-size:12px;display:block;margin-top:2px;line-height:1.5}
+.vs-me{background:#2ee6ff;color:#04303c;border-radius:999px;font-size:11px;padding:1px 8px;vertical-align:2px}
+.vs-pts{text-align:right;flex:0 0 auto}
+.vs-pts b{font-size:20px;color:#ffe94d;display:block;line-height:1.1}
+.vs-pts small{color:#ffe94d;font-size:12px;letter-spacing:1px}
+.vs-board-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:13.5px}
+.vs-board-foot span{flex:1;min-width:140px}
+.vs-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:14px 0;
+background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:20px;padding:14px 10px}
+.vs-side{text-align:center;min-width:0}
+.vs-side .vs-egg{width:62px;margin:0 auto}
+.vs-side .vs-egg svg{display:block;width:100%}
+.vs-side.winner .vs-egg{animation:vsjump .8s ease-in-out infinite}
+.vs-side.loser{opacity:.75}
+.vs-side b{display:block;font-size:15px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-side .vs-num{font-size:27px;font-weight:900;color:#ffe94d;line-height:1.15}
+.vs-side small{color:var(--muted);font-size:11.5px}
+.vs-mid{font-size:20px;font-weight:900;color:#ff8fb2;text-align:center}
+@media (prefers-reduced-motion:reduce){.vs-banner,.vs-banner-egg,.vs-side.winner .vs-egg{animation:none}}
 </style>
 </head>
 <body>
 <div id="floaters" aria-hidden="true"></div>
 <div class="wrap" id="homeScreen">
+  <div id="challengeBanner" class="hidden"></div>
   <div class="hero">
     <svg class="hero-art" viewBox="0 0 320 215" aria-hidden="true">
   <ellipse cx="105" cy="200" rx="48" ry="9" fill="rgba(0,0,0,.28)"/>
@@ -326,6 +379,11 @@ padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:800;opacity:0
     </div>
     <button class="bigbtn" id="startBtn">开始大冒险 ▶</button>
     <button class="speakbtn" id="testSpeakBtn" style="margin-top:14px">🔊 测试发音（点一下听听有没有声音）</button>
+  </div>
+
+  <div class="vsrow">
+    <button class="vsbtn board" id="boardBtn">🏆 排行榜<small>通关成绩排名，看你第几名</small></button>
+    <button class="vsbtn duel" id="duelBtn">⚔️ 好友挑战<small>打一局生成链接，发微信给同学比同一套题</small></button>
   </div>
 
   <div class="btnrow">
@@ -412,8 +470,8 @@ var ALL_WORDS=[];UNITS.forEach(function(u){ALL_WORDS=ALL_WORDS.concat(u.list);})
 /* ================= 基础工具与存档（兼容旧存档） ================= */
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(rnd()*a.length)];}
 function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 var toastTimer=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);
@@ -456,7 +514,8 @@ var save=null;
 function freshSave(){return{coins:0,xp:0,wrong:{},custom:[],rewards:JSON.parse(JSON.stringify(DEFAULT_REWARDS)),
   redeemed:[],pin:null,stats:{games:0,wins:0,answered:0,correct:0,bestCombo:0},
   daily:{date:todayStr(),answered:0,correct:0,wins:0,claimed:{}},
-  unlockedLevel:1,levelStars:{},selLevel:1,selDiff:"normal"};}
+  unlockedLevel:1,levelStars:{},selLevel:1,selDiff:"normal",
+  nickname:"",localScores:[],pendingScores:[],lastUploadAt:0};}
 function loadSave(){
   try{var raw=localStorage.getItem(LS_KEY);save=raw?JSON.parse(raw):freshSave();}
   catch(e){save=freshSave();}
@@ -466,6 +525,9 @@ function loadSave(){
   save.unlockedLevel=Math.min(6,Math.max(1,save.unlockedLevel||1));
   if(!DIFFS[save.selDiff])save.selDiff="normal";
   save.selLevel=Math.min(save.unlockedLevel,Math.max(1,save.selLevel||1));
+  if(!Array.isArray(save.localScores))save.localScores=[];
+  if(!Array.isArray(save.pendingScores))save.pendingScores=[];
+  if(typeof save.nickname!=="string")save.nickname="";
   persist();
 }
 function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify(save));}catch(e){}}
@@ -819,6 +881,410 @@ function openParentEditor(){
     persist();closeModal();renderHome();toast("进度已清空");
   };
 }
+/* ================= 排行榜 + 好友挑战 =================
+   好友挑战：纯链接，题目种子/关卡/难度/范围/昵称/分数编码进 URL hash，
+   同学打开打同一套题，不用服务器、不用账号。
+   排行榜：腾讯云开发 CloudBase 文档型数据库（匿名登录）。
+   ★ 家长开通 CloudBase 后，只需要填下面第一行环境 ID（新版环境再填第二行
+     publishable key / accessKey），其余不用改。环境 ID 和 publishable key 是
+     公开配置，可以放前端；绝不要把 SecretId / SecretKey / API 密钥写进来。
+   配置为空时自动用本机成绩榜（localStorage），填好后自动切云端榜。 */
+var CLOUDBASE_ENV_ID="";          /* 例："word-game-1a2b3c4d" */
+var CLOUDBASE_ACCESS_KEY="";      /* 新版 CloudBase 的 publishable key，旧环境可留空 */
+var CLOUDBASE_COLLECTION="scores";
+var CLOUDBASE_SDK_URLS=[
+  "https://static.cloudbase.net/cloudbase-js-sdk/2.17.0/cloudbase.full.js",
+  "https://imgcache.qq.com/qcloud/cloudbase-js-sdk/1.4.0/cloudbase.full.js"];
+function cloudConfigured(){return !!CLOUDBASE_ENV_ID;}
+function diffName(d){return d.id==="hard"?"高难度":d.name+"难度";}
+
+/* ---------- 种子随机数：同一 seed 生成同一套题 ---------- */
+var CUR_RNG=null;
+function rnd(){return CUR_RNG?CUR_RNG():Math.random();}
+function mulberry32(a){
+  a=a>>>0;
+  return function(){
+    a=(a+0x6D2B79F5)>>>0;
+    var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+function newSeed(){return (Math.random()*4294967296)>>>0;}
+
+/* ---------- 昵称：只存昵称，不收集真名/学校/电话 ---------- */
+var NICK_SUGGESTIONS=["闪电小蛋","糖果侦探","彩虹蛋仔侠","泡泡勇士","星星猎手","奶黄包大侠","旋风小圆蛋","月光侦探"];
+var NICK_BLOCK=["傻逼","傻b","操你","草泥马","妈的","他妈","你妈","贱人","婊子","王八蛋","去死","死全家","fuck","shit","bitch","asshole","nigger","cnm","nmsl","sb"];
+function checkNickname(raw){
+  var name=String(raw==null?"":raw).trim().replace(/\s+/g," ");
+  if(!name)return{err:"先给自己起个昵称吧"};
+  if(Array.from(name).length>8)return{err:"昵称最多 8 个字，短一点更酷"};
+  if(!/^[一-鿿A-Za-z0-9_\-· ]+$/.test(name))return{err:"昵称只能用中文、字母和数字哦"};
+  var digits=name.replace(/\D/g,"");
+  if(digits.length>=7||/1[3-9]\d{9}/.test(name))return{err:"昵称里不要写电话号码，换个蛋仔风名字吧"};
+  var flat=name.toLowerCase().replace(/[\s_\-·]/g,"");
+  for(var i=0;i<NICK_BLOCK.length;i++){
+    if(flat.indexOf(NICK_BLOCK[i])>=0)return{err:"这个昵称不太合适，换一个吧"};
+  }
+  return{name:name};
+}
+function ensureNickname(onDone,onCancel){
+  if(save.nickname&&checkNickname(save.nickname).name){onDone(save.nickname);return;}
+  openNicknameModal(onDone,onCancel);
+}
+function openNicknameModal(onDone,onCancel){
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🥚 起个游戏昵称</h2>'+
+    '<p class="sub">排行榜和挑战链接里会显示这个昵称，同学就是靠它认出你的。起个蛋仔风的名字吧，最多 8 个字。<b style="color:#ffe94d">不要写真名、学校和电话号码。</b></p>'+
+    '<input type="text" id="nickIn" maxlength="12" placeholder="例如：闪电小蛋" value="'+esc(save.nickname||"")+'">'+
+    '<div class="chips" style="margin-top:12px">'+NICK_SUGGESTIONS.map(function(n){
+      return '<button class="chip" data-nick="'+esc(n)+'">'+esc(n)+'</button>';}).join("")+'</div>'+
+    '<p class="sub" id="nickErr" style="color:#ff8b98;margin:10px 0 0"></p>'+
+    '<button class="primarybtn" id="nickGo">就叫这个 ▶</button>');
+  var inp=m.querySelector("#nickIn");
+  Array.prototype.forEach.call(m.querySelectorAll("[data-nick]"),function(b){
+    b.onclick=function(){inp.value=b.dataset.nick;beep(990,.07,"sine",.06);};});
+  m.querySelector("#mClose").onclick=function(){closeModal();if(onCancel)onCancel();};
+  m.querySelector("#nickGo").onclick=function(){
+    var r=checkNickname(inp.value);
+    if(r.err){m.querySelector("#nickErr").textContent=r.err;sndWrong();return;}
+    var old=save.nickname;
+    save.nickname=r.name;
+    /* 以前没昵称时记的本机成绩（叫「我」）和改名前的成绩，一起换成新昵称 */
+    save.localScores.forEach(function(s){if(s.name==="我"||s.name===old)s.name=r.name;});
+    save.pendingScores.forEach(function(s){if(s.name==="我"||s.name===old)s.name=r.name;});
+    persist();sndCoin();confetti(20);
+    closeModal();onDone(r.name);
+  };
+  setTimeout(function(){try{inp.focus();}catch(e){}},80);
+}
+
+/* ---------- 挑战链接编码/解码 ---------- */
+function b64urlEncode(str){
+  var bytes=new TextEncoder().encode(str),bin="";
+  bytes.forEach(function(b){bin+=String.fromCharCode(b);});
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64urlDecode(s){
+  s=String(s).replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4)s+="=";
+  var bin=atob(s),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function unitLabel(id){
+  if(id==="all")return "全册混合";
+  for(var i=0;i<UNITS.length;i++)if(UNITS[i].id===id)return UNITS[i].name;
+  return id;
+}
+function challengeableUnit(id){
+  return id==="all"||UNITS.some(function(u){return u.id===id;});
+}
+function makeChallengeLink(c){
+  var payload={v:1,seed:c.seed>>>0,level:c.level,diff:c.diff,unit:c.unit,role:c.role||"detective",
+    name:c.name,score:c.score,stars:c.stars||0,ts:Date.now()};
+  return location.href.split("#")[0]+"#challenge="+b64urlEncode(JSON.stringify(payload));
+}
+function parseChallengeHash(){
+  var mm=String(location.hash||"").match(/#challenge=([A-Za-z0-9\-_]+)/);
+  if(!mm)return null;
+  try{
+    var c=JSON.parse(b64urlDecode(mm[1]));
+    var level=Math.min(6,Math.max(1,parseInt(c.level,10)||1));
+    var diff=DIFFS[c.diff]?c.diff:"normal";
+    var unit=challengeableUnit(c.unit)?c.unit:"all";
+    var name=checkNickname(c.name).name||"神秘小蛋";
+    var score=Math.max(0,Math.min(20000,parseInt(c.score,10)||0));
+    return{seed:(c.seed>>>0),level:level,diff:diff,unit:unit,
+      role:c.role==="shadow"?"shadow":"detective",name:name,score:score,
+      stars:Math.min(3,Math.max(0,parseInt(c.stars,10)||0))};
+  }catch(e){return null;}
+}
+var incomingChallenge=null;
+function renderChallengeBanner(){
+  var box=$("challengeBanner");
+  if(!box)return;
+  var c=incomingChallenge;
+  if(!c){box.classList.add("hidden");box.innerHTML="";return;}
+  var L=LEVELS[c.level-1],d=DIFFS[c.diff];
+  box.classList.remove("hidden");
+  box.innerHTML='<div class="vs-banner">'+
+    '<div class="vs-banner-egg">'+eggSvg("#ff4fa3","#2470ff")+'</div>'+
+    '<div class="vs-banner-main"><b>⚔️ '+esc(c.name)+' 向你挑战！</b>'+
+    '<p>第'+c.level+'关「'+L.name+'」· '+d.icon+" "+diffName(d)+' · '+esc(unitLabel(c.unit))+
+    '，他得了 <b class="vs-score">'+c.score+' 分</b>'+(c.stars?" "+"★".repeat(c.stars):"")+'。同一套题，敢不敢来战？</p>'+
+    '<div class="vs-banner-btns"><button class="vs-accept" id="vsAccept">⚔️ 接受挑战</button>'+
+    '<button class="vs-later" id="vsLater">先看看</button></div></div></div>';
+  $("vsAccept").onclick=function(){
+    selUnit=c.unit;selRole=c.role;
+    $("roleDetective").classList.toggle("on",c.role==="detective");
+    $("roleShadow").classList.toggle("on",c.role==="shadow");
+    beep(880,.08,"sine",.06);confetti(26);
+    startGame(c.unit,{seed:c.seed,level:c.level,diff:c.diff,role:c.role,challenge:c});
+  };
+  $("vsLater").onclick=function(){box.classList.add("hidden");};
+}
+function eggSvg(hat,body){
+  return '<svg viewBox="0 0 60 72" aria-hidden="true"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="'+body+'"/><path d="M13 20 a20 17 0 0 1 34 0Z" fill="'+hat+'"/><rect x="30" y="15" width="26" height="6" rx="3" fill="'+hat+'" stroke="#fff"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+}
+function openChallengeLink(c,onBack){
+  var link=makeChallengeLink(c),L=LEVELS[c.level-1],d=DIFFS[c.diff];
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>⚔️ 挑战链接做好了！</h2>'+
+    '<p class="sub">第'+c.level+'关「'+L.name+'」· '+d.icon+" "+diffName(d)+' · '+esc(unitLabel(c.unit))+
+    '，你的分数 <b style="color:#ffe94d">'+c.score+' 分</b>已经藏在链接里。复制下来发微信给同学，他打开就能打<b>和你一模一样的一套题</b>，打完当场比输赢。不用注册账号。</p>'+
+    '<textarea id="vsLink" readonly rows="3" style="min-height:76px;font-size:12.5px;word-break:break-all">'+esc(link)+'</textarea>'+
+    '<button class="primarybtn" id="vsCopy">📋 复制挑战链接</button>'+
+    '<p class="sub" id="vsCopyTip" style="text-align:center;margin-top:10px">复制好后，打开微信粘贴发给同学就行</p>'+
+    '<button class="ghostbtn" id="vsBack">返回</button>');
+  function back(){closeModal();if(onBack)onBack();}
+  m.querySelector("#mClose").onclick=back;
+  m.querySelector("#vsBack").onclick=back;
+  m.querySelector("#vsCopy").onclick=function(){
+    var ta=m.querySelector("#vsLink"),tip=m.querySelector("#vsCopyTip");
+    function ok(){tip.textContent="✓ 已复制！打开微信，粘贴发给同学吧";tip.style.color="#5ffbe0";sndCoin();confetti(18);}
+    function manual(){
+      ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length);}catch(e){}
+      var done=false;
+      try{done=document.execCommand("copy");}catch(e){}
+      if(done)ok();else tip.textContent="链接已经全选了，长按它选「复制」，再发微信给同学";
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(ok).catch(manual);
+    }else manual();
+  };
+}
+function openChallengeHome(){
+  if(!challengeableUnit(selUnit)){
+    toast("挑战要用课本词表，同学那边才有同一套题。先在「选练习范围」选一个单元或全册混合");
+    return;
+  }
+  var L=LEVELS[save.selLevel-1],d=DIFFS[save.selDiff];
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>⚔️ 好友挑战</h2>'+
+    '<p class="sub">你先打一局，打完游戏会把<b>这局的题目和你的分数</b>藏进一个链接。把链接发微信给同学，他打开打同一套题，当场比谁分高。不用服务器，不用注册。</p>'+
+    '<div class="cluebox">这一局按你首页选的来：<br>🗺️ 第'+L.n+'关「'+L.name+'」　'+d.icon+" "+diffName(d)+'<br>📚 '+esc(unitLabel(selUnit))+'　🎭 '+(selRole==="detective"?"好蛋侦探":"隐藏影子")+
+    '<br><span style="color:var(--muted);font-size:13px">想换关卡/难度，关掉这里在首页重新选就行。</span></div>'+
+    '<button class="primarybtn" id="vsStart">⚔️ 开始挑战局</button>');
+  m.querySelector("#mClose").onclick=closeModal;
+  m.querySelector("#vsStart").onclick=function(){
+    ensureNickname(function(){
+      closeModal();
+      startGame(selUnit,{seed:newSeed(),challengeRun:true});
+    },openChallengeHome);
+  };
+}
+
+/* ---------- 成绩校验（防刷） ---------- */
+function scoreCeiling(levelN,diffId,correct){
+  var L=LEVELS[levelN-1],d=DIFFS[diffId];
+  var totalTime=L.time+d.timeDelta;
+  /* 每道对题 100+连对×10（连对最多等于答对数），加会议 300、剩余时间奖励 2/秒，再留余量 */
+  var byCorrect=100*correct+10*correct*(correct+1)/2+300+2*totalTime+200;
+  var tasks=Math.max(3,Math.min(8,L.tasks+d.taskDelta));
+  var maxCorrect=tasks+3+16+2; /* 机关（含消消乐多出的配对）+ 危机 + 会议 */
+  var absolute=100*maxCorrect+10*maxCorrect*(maxCorrect+1)/2+300+2*totalTime+200;
+  return Math.min(byCorrect,absolute);
+}
+function validScore(s){
+  if(!s||!LEVELS[s.level-1]||!DIFFS[s.diff])return false;
+  if(!checkNickname(s.name).name)return false;
+  if(!(s.score>=0)||s.score>scoreCeiling(s.level,s.diff,Math.max(0,s.correct||0)))return false;
+  if((s.correct||0)<1||(s.correct||0)>(s.answered||0))return false;
+  var tasks=Math.max(3,Math.min(8,LEVELS[s.level-1].tasks+DIFFS[s.diff].taskDelta));
+  if((s.time||0)<Math.max(20,tasks*5))return false;      /* 用时下限：快得不像真打的 */
+  if((s.time||0)>3600)return false;
+  if(s.stars<0||s.stars>3)return false;
+  return true;
+}
+function recordLocalScore(s){
+  save.localScores.push(s);
+  if(save.localScores.length>300)save.localScores=save.localScores.slice(-300);
+  persist();
+}
+function queueScore(s){
+  if(!validScore(s))return false;
+  var key=s.name+"|"+s.level+"|"+s.diff+"|"+s.ts;
+  if(save.pendingScores.some(function(x){return x.name+"|"+x.level+"|"+x.diff+"|"+x.ts===key;}))return true;
+  save.pendingScores.push(s);
+  if(save.pendingScores.length>50)save.pendingScores=save.pendingScores.slice(-50);
+  persist();return true;
+}
+
+/* ---------- CloudBase：SDK 懒加载 + 匿名登录，失败一律降级 ---------- */
+var cloudAppPromise=null;
+function loadScript(src){
+  return new Promise(function(res,rej){
+    var el=document.createElement("script");el.src=src;el.async=true;
+    var t=setTimeout(function(){rej(new Error("sdk timeout"));},12000);
+    el.onload=function(){clearTimeout(t);res();};
+    el.onerror=function(){clearTimeout(t);rej(new Error("sdk load fail"));};
+    document.head.appendChild(el);
+  });
+}
+function cloudApp(){
+  if(cloudAppPromise)return cloudAppPromise;
+  cloudAppPromise=(function(){
+    var i=0;
+    function trySdk(){
+      if(window.cloudbase)return Promise.resolve();
+      if(i>=CLOUDBASE_SDK_URLS.length)return Promise.reject(new Error("SDK 加载失败"));
+      return loadScript(CLOUDBASE_SDK_URLS[i++]).then(function(){
+        if(!window.cloudbase)throw new Error("SDK 不完整");
+      }).catch(trySdk);
+    }
+    return trySdk().then(function(){
+      var cfg={env:CLOUDBASE_ENV_ID};
+      if(CLOUDBASE_ACCESS_KEY)cfg.accessKey=CLOUDBASE_ACCESS_KEY;
+      var app=window.cloudbase.init(cfg);
+      var auth=app.auth({persistence:"local"});
+      function signIn(){
+        if(auth.anonymousAuthProvider)return auth.anonymousAuthProvider().signIn();
+        if(auth.signInAnonymously)return auth.signInAnonymously();
+        if(auth.signInWithAnonymous)return auth.signInWithAnonymous();
+        return Promise.reject(new Error("SDK 不支持匿名登录"));
+      }
+      var p=(auth.getLoginState?auth.getLoginState():Promise.resolve(null));
+      return Promise.resolve(p).catch(function(){return null;}).then(function(state){
+        return state?app:Promise.resolve(signIn()).then(function(){return app;});
+      });
+    }).catch(function(e){cloudAppPromise=null;throw e;});
+  })();
+  return cloudAppPromise;
+}
+var flushing=false;
+function flushPendingScores(){
+  /* 返回 Promise<'local'|'ok'|'fail'|'busy'>；没配云端就先攒在待传队列，配好后自动补传 */
+  if(!cloudConfigured())return Promise.resolve("local");
+  if(flushing||!save.pendingScores.length)return Promise.resolve(flushing?"busy":"ok");
+  var since=Date.now()-(save.lastUploadAt||0);
+  if(since<15000){ /* 同一设备上传频率限制 */
+    setTimeout(function(){flushPendingScores();},15500-since);
+    return Promise.resolve("busy");
+  }
+  flushing=true;
+  return cloudApp().then(function(app){
+    var col=app.database().collection(CLOUDBASE_COLLECTION);
+    var batch=save.pendingScores.filter(validScore).slice(0,10);
+    var chain=Promise.resolve();
+    batch.forEach(function(s){
+      chain=chain.then(function(){
+        return col.add({name:s.name,score:s.score,level:s.level,diff:s.diff,stars:s.stars,
+          time:s.time,correct:s.correct,answered:s.answered,unit:s.unit,ts:s.ts});
+      }).then(function(){
+        save.pendingScores=save.pendingScores.filter(function(x){return x!==s&&x.ts!==s.ts;});
+        persist();
+      });
+    });
+    return chain.then(function(){
+      save.lastUploadAt=Date.now();persist();flushing=false;
+      return "ok";
+    });
+  }).catch(function(){flushing=false;return "fail";});
+}
+function fetchCloudScores(level,diff){
+  return cloudApp().then(function(app){
+    var q=app.database().collection(CLOUDBASE_COLLECTION);
+    var where={};
+    if(level)where.level=level;
+    if(diff)where.diff=diff;
+    if(level||diff)q=q.where(where);
+    return q.orderBy("score","desc").limit(200).get();
+  }).then(function(res){
+    return (res&&res.data?res.data:[]).filter(validScore);
+  });
+}
+
+/* ---------- 排行榜界面 ---------- */
+function dedupeScores(list){
+  var best={};
+  list.forEach(function(s){
+    var k=s.name+"|"+s.level+"|"+s.diff;
+    if(!best[k]||s.score>best[k].score||(s.score===best[k].score&&s.time<best[k].time))best[k]=s;
+  });
+  return Object.keys(best).map(function(k){return best[k];})
+    .sort(function(a,b){return b.score-a.score||a.time-b.time;}).slice(0,50);
+}
+function fmtDate(ts){
+  var d=new Date(ts);if(isNaN(d))return "";
+  return (d.getMonth()+1)+"月"+d.getDate()+"日";
+}
+var boardFilter={level:0,diff:""};
+function openLeaderboard(){
+  var cloud=cloudConfigured();
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🏆 排行榜</h2>'+
+    '<p class="sub" id="boardMode">'+(cloud?
+      "云端排行榜：和同学比同一关的最高分。每人每关每难度只留最好的一次。":
+      "现在是<b>本机成绩榜</b>，只记这台设备上的通关。家长开通云排行榜后，就能和同学一起比，旧成绩也会自动补传。")+'</p>'+
+    '<div class="chips" id="boardLevels" style="margin-bottom:8px"></div>'+
+    '<div class="chips" id="boardDiffs"></div>'+
+    '<div id="boardBody" style="margin-top:12px"><p class="sub">正在加载…</p></div>'+
+    '<div class="vs-board-foot"><span id="boardNick"></span>'+
+    '<button class="smallbtn" id="boardNickBtn"></button>'+
+    (cloud?'<button class="smallbtn" id="boardRefresh">🔄 刷新</button>':"")+'</div>',true);
+  m.querySelector("#mClose").onclick=closeModal;
+  function nickLine(){
+    m.querySelector("#boardNick").textContent=save.nickname?("🥚 我的昵称："+save.nickname):"还没起昵称，通关成绩先记作「我」";
+    m.querySelector("#boardNickBtn").textContent=save.nickname?"改昵称":"起昵称";
+  }
+  nickLine();
+  m.querySelector("#boardNickBtn").onclick=function(){
+    openNicknameModal(function(){openLeaderboard();},openLeaderboard);
+  };
+  function chips(){
+    var lh='<button class="chip'+(boardFilter.level===0?" on":"")+'" data-bl="0">🌈 总榜</button>';
+    LEVELS.forEach(function(L){
+      lh+='<button class="chip'+(boardFilter.level===L.n?" on":"")+'" data-bl="'+L.n+'">'+L.icon+' 第'+L.n+'关</button>';
+    });
+    m.querySelector("#boardLevels").innerHTML=lh;
+    var dh='<button class="chip'+(boardFilter.diff===""?" on":"")+'" data-bd="">全部难度</button>';
+    ["easy","normal","hard"].forEach(function(id){
+      dh+='<button class="chip'+(boardFilter.diff===id?" on":"")+'" data-bd="'+id+'">'+DIFFS[id].icon+" "+DIFFS[id].name+'</button>';
+    });
+    m.querySelector("#boardDiffs").innerHTML=dh;
+    Array.prototype.forEach.call(m.querySelectorAll("[data-bl]"),function(b){
+      b.onclick=function(){boardFilter.level=+b.dataset.bl;chips();load();};});
+    Array.prototype.forEach.call(m.querySelectorAll("[data-bd]"),function(b){
+      b.onclick=function(){boardFilter.diff=b.dataset.bd;chips();load();};});
+  }
+  function rows(list,isCloud){
+    var body=m.querySelector("#boardBody");if(!body)return;
+    var f=list.filter(function(s){
+      return (!boardFilter.level||s.level===boardFilter.level)&&
+             (!boardFilter.diff||s.diff===boardFilter.diff);
+    });
+    var top=dedupeScores(f);
+    if(!top.length){
+      body.innerHTML='<p class="sub" style="text-align:center;padding:18px 0">这个榜还空着 🥚<br>通关一局，你就是第一名！</p>';
+      return;
+    }
+    var medals=["🥇","🥈","🥉"];
+    body.innerHTML=top.map(function(s,i){
+      var mine=isCloud&&save.nickname&&s.name===save.nickname;
+      return '<div class="vs-row'+(mine?" mine":"")+(i<3?" top"+(i+1):"")+'">'+
+        '<div class="vs-rank">'+(medals[i]||(i+1))+'</div>'+
+        '<div class="vs-who"><b>'+esc(s.name)+(mine?' <span class="vs-me">我</span>':"")+'</b>'+
+        '<small>第'+s.level+'关「'+LEVELS[s.level-1].name+'」· '+DIFFS[s.diff].name+
+        ' · ⏱ '+fmtTime(s.time)+' · '+fmtDate(s.ts)+'</small></div>'+
+        '<div class="vs-pts"><b>'+s.score+'</b><small>'+("★".repeat(s.stars||0)||"—")+'</small></div></div>';
+    }).join("");
+  }
+  function load(){
+    if(!cloud){rows(save.localScores.slice(),false);return;}
+    var body=m.querySelector("#boardBody");
+    body.innerHTML='<p class="sub">正在连云排行榜…</p>';
+    flushPendingScores().then(function(){
+      return fetchCloudScores(boardFilter.level,boardFilter.diff);
+    }).then(function(list){
+      if(!document.body.contains(m))return;
+      rows(list,true);
+    }).catch(function(){
+      if(!document.body.contains(m))return;
+      m.querySelector("#boardMode").innerHTML="云排行榜暂时连不上，先看<b>本机成绩榜</b>。检查网络后点「刷新」再试，成绩不会丢。";
+      rows(save.localScores.slice(),false);
+    });
+  }
+  var rb=m.querySelector("#boardRefresh");
+  if(rb)rb.onclick=load;
+  chips();load();
+}
+
 /* ================= 游戏引擎 ================= */
 var ROOMS=[
  {name:"医院",theme:"hospital",x:24,y:24,w:208,h:210,icon:"🏥",floor:"#bfefff",floor2:"#8fd8f7",wall:"#ff5a7a",plate:"#ff5a7a"},
@@ -836,12 +1302,20 @@ var NPC_DEFS=[
  {name:"可乐",face:"🎸",color:"#ff8fb2",hat:"bow",hatColor:"#d81b72",skin:"#fff3e0"}];
 var G=null, keys={}, rafId=null, lastTs=0;
 
-function startGame(poolId){
+function startGame(poolId,opts){
+  opts=opts||{};
   var pool=unitPool(poolId||selUnit);
   if(pool.length<4){toast("这个范围词太少，换一个试试");return;}
-  var level=LEVELS[save.selLevel-1],diff=DIFFS[save.selDiff];
+  /* 挑战局可以指定关卡/难度/身份（同学没解锁也能打，但不替他解锁） */
+  var level=LEVELS[(opts.level||save.selLevel)-1],diff=DIFFS[opts.diff||save.selDiff];
   var tasksNeed=Math.max(3,Math.min(8,level.tasks+diff.taskDelta));
-  G={pool:pool,poolId:poolId||selUnit,role:selRole,level:level,diff:diff,
+  var seed=(opts.seed!=null?opts.seed:newSeed())>>>0;
+  /* 三条题目流分开：机关题、被抓题、会议题各自按 seed 走，
+     这样谁中途被抓几次，都不会打乱机关那套题，两人题目完全一样 */
+  var streams={room:mulberry32(seed),crisis:mulberry32(seed^0x9E3779B9),meeting:mulberry32(seed^0x85EBCA6B)};
+  CUR_RNG=streams.room;
+  G={pool:pool,poolId:poolId||selUnit,role:opts.role||selRole,level:level,diff:diff,
+    seed:seed,streams:streams,challenge:opts.challenge||null,challengeRun:!!opts.challengeRun,startedAt:Date.now(),
     playing:true,busy:false,paused:false,over:false,
     timeLeft:level.time+diff.timeDelta,tasksDone:0,tasksNeed:tasksNeed,lives:3,score:0,combo:0,bestCombo:0,coins:0,
     answered:0,correct:0,recent:[],banked:false,gameBag:shuffle(["choice","listen","spell","match","flash","sentence","belt","rhythm"]),
@@ -855,14 +1329,16 @@ function startGame(poolId){
         x:room.x+60+Math.random()*80,y:room.y+80+Math.random()*70,tx:0,ty:0,wait:Math.random()*2,dir:1,moving:false,walkT:Math.random()*6};
     }),
     curRoom:null,heartT:0,elapsed:0,danger:0};
+  CUR_RNG=null;
   G.npcs.forEach(function(n){n.tx=n.x;n.ty=n.y;});
   $("homeScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   document.body.classList.add("playing");
   window.scrollTo(0,0);
   $("hudLevel").textContent="第"+level.n+"关 "+level.name;
-  $("hudDiff").textContent=diff.icon+" "+diff.name+"难度";
-  showBanner((G.role==="detective"?"🔦 ":"🌑 ")+"第"+level.n+"关「"+level.name+"」· "+diff.name+"难度，做完 "+tasksNeed+" 个机关！",3200,true);
+  $("hudDiff").textContent=diff.icon+" "+diffName(diff);
+  showBanner(G.challenge?("⚔️ 挑战 "+G.challenge.name+"：第"+level.n+"关，他得了 "+G.challenge.score+" 分，超过他！"):
+    ((G.role==="detective"?"🔦 ":"🌑 ")+"第"+level.n+"关「"+level.name+"」· "+diffName(diff)+"，做完 "+tasksNeed+" 个机关！"),3400,true);
   updateHUD();updateTaskBtn(true);
   lastTs=performance.now();
   cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);
@@ -1301,12 +1777,13 @@ var SENT_TEMPLATES=[
 /* 通用答题弹窗：kind 'room'|'crisis'|'meeting' */
 function askQuestion(kind,onDone){
   G.busy=true;
+  CUR_RNG=G.streams[kind]||G.streams.room;
   var type;
   if(kind==="room"){
     if(!G.gameBag.length)G.gameBag=shuffle(["choice","listen","spell","match","flash","sentence","belt","rhythm"]);
     type=G.gameBag.pop();
-  }else type=Math.random()<0.6?"choice":"listen";
-  if(type==="match")return askMatch(onDone);
+  }else type=rnd()<0.6?"choice":"listen";
+  if(type==="match"){var _r=askMatch(onDone);CUR_RNG=null;return _r;}
   var word=nextWord();
   if(type==="spell"&&!spellable(word))type="choice";
   var title=kind==="crisis"?"🚨 被抓住了！答对才能逃脱":
@@ -1436,6 +1913,7 @@ function askQuestion(kind,onDone){
       }
     },100);
   }
+  CUR_RNG=null; /* 出题结束，后面的撒花/走动随机不许动题目流 */
 }
 function askMatch(onDone){
   var pairs=G.diff.id==="easy"?3:4;
@@ -1524,15 +2002,17 @@ function openMeeting(){
   G.busy=true;
   $("vignette").style.opacity=0;$("vignette").classList.remove("pulse");
   if(G.role==="shadow")return shadowMeeting(0,0);
+  CUR_RNG=G.streams.meeting;
   var roomA=pick(G.rooms),roomB=pick(G.rooms.filter(function(r){return r!==roomA;}));
-  var shadowIdx=Math.floor(Math.random()*4);
+  var shadowIdx=Math.floor(rnd()*4);
   var suspects=NPC_DEFS.map(function(n,i){
-    return{name:n.name,face:n.face,color:n.color,room:(i<2?roomA:roomB),done:Math.random()<0.6,elim:false};
+    return{name:n.name,face:n.face,color:n.color,room:(i<2?roomA:roomB),done:rnd()<0.6,elim:false};
   });
   suspects[shadowIdx].done=false;
   var mate=shadowIdx<2?1-shadowIdx:5-shadowIdx;
   suspects[mate].done=true;
   suspects=shuffle(suspects.map(function(s,i){s.isShadow=(i===shadowIdx);return s;}));
+  CUR_RNG=null;
   var shadow=suspects.filter(function(s){return s.isShadow;})[0];
   function render(msg){
     var cards=suspects.map(function(s,i){
@@ -1595,6 +2075,8 @@ function settle(win,reason){
     stars=1+(G.lives>=2?1:0)+(acc0>=0.8?1:0);
   }
   var xpGain=Math.floor(G.score/5)+(win?100:20);
+  var usedTime=Math.max(1,Math.round((Date.now()-G.startedAt)/1000));
+  var myScore=null;
   if(!G.banked){
     G.banked=true;
     save.coins+=G.coins;save.xp+=xpGain;
@@ -1602,42 +2084,111 @@ function settle(win,reason){
     save.stats.bestCombo=Math.max(save.stats.bestCombo,G.bestCombo);
     if(win){
       if(stars>(save.levelStars[G.level.n]||0))save.levelStars[G.level.n]=stars;
-      if(G.level.n>=save.unlockedLevel&&save.unlockedLevel<6){
+      if(G.level.n===save.unlockedLevel&&save.unlockedLevel<6){ /* 挑战局跳关通关不替他解锁后面的关 */
         save.unlockedLevel=G.level.n+1;newUnlock=true;
       }
+      /* 通关成绩先记本机榜；有昵称就进待传队列，云端配好/有网时自动上传 */
+      myScore={name:save.nickname||"我",score:G.score,level:G.level.n,diff:G.diff.id,stars:stars,
+        time:usedTime,correct:G.correct,answered:G.answered,unit:G.poolId,ts:Date.now()};
+      recordLocalScore(myScore);
+      if(save.nickname)queueScore(myScore);
     }
     persist();
   }
   if(win){sndFanfare();confetti(90);}else sndWrong();
   var acc=G.answered?Math.round(G.correct/G.answered*100):0;
-  var hasNext=win&&G.level.n<6;
-  var m=openModal('<h2 style="text-align:center;font-size:29px">'+(win?"🏆 通关啦！":"💀 失败")+'</h2>'+
-    (win?'<div style="text-align:center;font-size:38px;letter-spacing:8px;color:#ffe94d;text-shadow:0 3px 10px rgba(0,0,0,.4)">'+
-      "★".repeat(stars)+'<span style="color:rgba(255,255,255,.35)">'+"★".repeat(3-stars)+"</span></div>":"")+
-    '<p class="sub" style="text-align:center">'+esc(reason)+'</p>'+
-    '<p class="sub" style="text-align:center;margin-top:-6px">第'+G.level.n+'关「'+G.level.name+'」· '+G.diff.icon+" "+G.diff.name+'难度 · '+(G.role==="detective"?"好蛋侦探":"隐藏影子")+'</p>'+
-    (newUnlock?'<p class="sub" style="text-align:center;color:#ffe94d;font-weight:900;font-size:16px">🔓 新关卡解锁：第'+(G.level.n+1)+'关「'+LEVELS[G.level.n].name+'」！</p>':"")+
-    (win&&G.level.n===6?'<p class="sub" style="text-align:center;color:#ffe94d;font-weight:900;font-size:16px">👑 你打穿了全部 6 关，是真正的单词之王！</p>':"")+
-    '<div class="result-num">'+
-    '<div><b>'+G.score+'</b><span>得分</span></div>'+
-    '<div><b style="color:var(--amber)">+'+G.coins+'</b><span>金币入账</span></div>'+
-    '<div><b style="color:var(--cyan)">+'+xpGain+'</b><span>经验</span></div>'+
-    '<div><b>'+G.correct+"/"+G.answered+'</b><span>答对 / 总题数</span></div>'+
-    '<div><b>'+acc+'%</b><span>正确率</span></div>'+
-    '<div><b>×'+G.bestCombo+'</b><span>最高连对</span></div></div>'+
-    '<p class="sub" style="text-align:center">当前段位：<b style="color:var(--cyan)">'+rankOf(save.xp).name+'</b> · 金币共 '+save.coins+'，去小卖部看看能换什么。</p>'+
-    (hasNext?'<button class="primarybtn" id="nextLevelBtn">▶ 下一关：第'+(G.level.n+1)+'关「'+LEVELS[G.level.n].name+'」</button>':"")+
-    '<button class="'+(hasNext?"ghostbtn":"primarybtn")+'" id="againBtn">再来一局 ▶</button>'+
-    '<button class="ghostbtn" id="homeBtn">回首页选关</button>');
-  var nl=m.querySelector("#nextLevelBtn");
-  if(nl)nl.onclick=function(){
-    save.selLevel=G.level.n+1;persist();
-    var pid=G.poolId;closeModal();startGame(pid);
-  };
-  m.querySelector("#againBtn").onclick=function(){
-    var pid=G.poolId;closeModal();startGame(pid);
-  };
-  m.querySelector("#homeBtn").onclick=function(){closeModal();endToHome();};
+  var hasNext=win&&G.level.n<6&&!G.challenge;
+  var canDuel=challengeableUnit(G.poolId)&&(win||G.challengeRun||G.challenge);
+  var uploadState=win?(save.nickname?"pending":"nonick"):"";
+
+  function compareHtml(){
+    var c=G.challenge;if(!c)return "";
+    var mine=G.score,verdict,sub;
+    if(mine>c.score){verdict="🎉 你赢了！";sub="同一套题，你比 "+esc(c.name)+" 高 "+(mine-c.score)+" 分，太强了！";}
+    else if(mine<c.score){verdict="💪 就差一点！";sub=esc(c.name)+" 高你 "+(c.score-mine)+" 分。错词本里复习一下，再来一局反超他！";}
+    else{verdict="🤝 平局！";sub="一模一样的分，你们是约好的吧？再来一局分胜负！";}
+    return '<div class="vs-compare">'+
+      '<div class="vs-side'+(mine>=c.score?" winner":" loser")+'"><div class="vs-egg">'+eggSvg("#ff4fa3","#12c2a0")+'</div>'+
+      '<b>'+esc(save.nickname||"我")+'</b><div class="vs-num">'+mine+'</div><small>我的分数'+(stars?" · "+"★".repeat(stars):"")+'</small></div>'+
+      '<div class="vs-mid">VS</div>'+
+      '<div class="vs-side'+(c.score>mine?" winner":" loser")+'"><div class="vs-egg">'+eggSvg("#2470ff","#7b3cff")+'</div>'+
+      '<b>'+esc(c.name)+'</b><div class="vs-num">'+c.score+'</div><small>他的分数'+(c.stars?" · "+"★".repeat(c.stars):"")+'</small></div></div>'+
+      '<p class="sub" style="text-align:center;font-size:17px;font-weight:900;color:#ffe94d;margin-bottom:2px">'+verdict+'</p>'+
+      '<p class="sub" style="text-align:center">'+sub+'</p>';
+  }
+  function uploadLine(){
+    if(!win)return "";
+    if(uploadState==="nonick")
+      return '<p class="sub" style="text-align:center">这局已记到本机排行榜。起个昵称，就能和同学一起排名。</p>'+
+        '<button class="ghostbtn" id="nickScoreBtn">🥚 起昵称，上排行榜</button>';
+    if(uploadState==="ok")return '<p class="sub" style="text-align:center;color:#5ffbe0">🏆 成绩已上传云排行榜！</p>';
+    if(uploadState==="fail")return '<p class="sub" style="text-align:center;color:#ffd3a1">成绩已存在本机，云端暂时连不上，下次打开游戏会自动补传，不用担心。</p>';
+    if(uploadState==="local")return '<p class="sub" style="text-align:center">🏆 已记到本机排行榜。家长开通云排行榜后，成绩会自动补传，就能和同学比了。</p>';
+    return '<p class="sub" style="text-align:center" id="uploadLine">🏆 正在把成绩记上排行榜…</p>';
+  }
+
+  function render(){
+    var m=openModal('<h2 style="text-align:center;font-size:29px">'+(win?"🏆 通关啦！":"💀 失败")+'</h2>'+
+      (win?'<div style="text-align:center;font-size:38px;letter-spacing:8px;color:#ffe94d;text-shadow:0 3px 10px rgba(0,0,0,.4)">'+
+        "★".repeat(stars)+'<span style="color:rgba(255,255,255,.35)">'+"★".repeat(3-stars)+"</span></div>":"")+
+      '<p class="sub" style="text-align:center">'+esc(reason)+'</p>'+
+      '<p class="sub" style="text-align:center;margin-top:-6px">第'+G.level.n+'关「'+G.level.name+'」· '+G.diff.icon+" "+diffName(G.diff)+' · '+(G.role==="detective"?"好蛋侦探":"隐藏影子")+' · 用时 '+fmtTime(usedTime)+'</p>'+
+      (newUnlock?'<p class="sub" style="text-align:center;color:#ffe94d;font-weight:900;font-size:16px">🔓 新关卡解锁：第'+(G.level.n+1)+'关「'+LEVELS[G.level.n].name+'」！</p>':"")+
+      (win&&G.level.n===6?'<p class="sub" style="text-align:center;color:#ffe94d;font-weight:900;font-size:16px">👑 你打穿了全部 6 关，是真正的单词之王！</p>':"")+
+      compareHtml()+
+      '<div class="result-num">'+
+      '<div><b>'+G.score+'</b><span>得分</span></div>'+
+      '<div><b style="color:var(--amber)">+'+G.coins+'</b><span>金币入账</span></div>'+
+      '<div><b style="color:var(--cyan)">+'+xpGain+'</b><span>经验</span></div>'+
+      '<div><b>'+G.correct+"/"+G.answered+'</b><span>答对 / 总题数</span></div>'+
+      '<div><b>'+acc+'%</b><span>正确率</span></div>'+
+      '<div><b>×'+G.bestCombo+'</b><span>最高连对</span></div></div>'+
+      '<p class="sub" style="text-align:center">当前段位：<b style="color:var(--cyan)">'+rankOf(save.xp).name+'</b> · 金币共 '+save.coins+'，去小卖部看看能换什么。</p>'+
+      uploadLine()+
+      (canDuel?'<button class="primarybtn" id="duelMakeBtn">⚔️ '+(G.challenge?"生成我的挑战链接（回敬他）":"生成好友挑战，发微信给同学")+'</button>':"")+
+      (hasNext?'<button class="'+(canDuel?"ghostbtn":"primarybtn")+'" id="nextLevelBtn">▶ 下一关：第'+(G.level.n+1)+'关「'+LEVELS[G.level.n].name+'」</button>':"")+
+      '<button class="'+((hasNext||canDuel)?"ghostbtn":"primarybtn")+'" id="againBtn">'+(G.challenge?"再来一局（还是这套题）▶":"再来一局 ▶")+'</button>'+
+      '<button class="ghostbtn" id="homeBtn">回首页选关</button>');
+    var ns=m.querySelector("#nickScoreBtn");
+    if(ns)ns.onclick=function(){
+      ensureNickname(function(name){
+        if(myScore){myScore.name=name;queueScore(myScore);persist();}
+        uploadState="pending";render();tryUpload();
+      },render);
+    };
+    var db=m.querySelector("#duelMakeBtn");
+    if(db)db.onclick=function(){
+      ensureNickname(function(name){
+        if(myScore&&myScore.name==="我"){myScore.name=name;queueScore(myScore);persist();}
+        openChallengeLink({seed:G.seed,level:G.level.n,diff:G.diff.id,unit:G.poolId,
+          role:G.role,name:name,score:G.score,stars:stars},render);
+      },render);
+    };
+    var nl=m.querySelector("#nextLevelBtn");
+    if(nl)nl.onclick=function(){
+      save.selLevel=Math.min(save.unlockedLevel,G.level.n+1);persist();
+      var pid=G.poolId,diff=G.diff.id,role=G.role,n=G.level.n+1;closeModal();
+      startGame(pid,{level:n,diff:diff,role:role});
+    };
+    m.querySelector("#againBtn").onclick=function(){
+      var pid=G.poolId,c=G.challenge,run=G.challengeRun;
+      var o=c?{seed:c.seed,level:c.level,diff:c.diff,role:c.role,challenge:c}
+             :{level:G.level.n,diff:G.diff.id,role:G.role,challengeRun:run};
+      closeModal();startGame(pid,o);
+    };
+    m.querySelector("#homeBtn").onclick=function(){closeModal();endToHome();};
+    return m;
+  }
+  function tryUpload(){
+    if(!win||!save.nickname)return;
+    flushPendingScores().then(function(r){
+      if(r==="busy"){setTimeout(tryUpload,16000);return;} uploadState=r;
+      if(G&&G.over&&modalOpen()&&document.getElementById("uploadLine"))render();
+    });
+  }
+  render();
+  if(G.challenge&&G.score>G.challenge.score)confetti(70);
+  tryUpload();
 }
 
 /* ================= 操作绑定 ================= */
@@ -1763,6 +2314,11 @@ $("wrongBtn").onclick=openWrong;
 $("shopBtn").onclick=openShop;
 $("importBtn").onclick=openImport;
 $("parentBtn").onclick=openParent;
+$("boardBtn").onclick=openLeaderboard;
+$("duelBtn").onclick=openChallengeHome;
+incomingChallenge=parseChallengeHash();
+renderChallengeBanner();
+if(cloudConfigured()&&save.pendingScores.length)flushPendingScores();
 refreshVoices();
 
 </script>
