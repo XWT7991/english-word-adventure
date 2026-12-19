@@ -701,7 +701,7 @@ border-radius:20px;padding:8px 12px;margin:12px 0}
   <circle cx="178" cy="140" r="11" fill="#ff4fa3" stroke="#fff" stroke-width="2.5"/>
   <circle cx="28" cy="104" r="9" fill="#2ee6ff" stroke="#fff" stroke-width="2.5"/>
 </svg>
-    <span class="verbadge">v2.1 · 界面精简版</span>
+    <span class="verbadge">v2.2 · 云排行榜版</span>
     <h1>七年级英语<span class="hl">单词</span><span class="hl2">大冒险</span></h1>
     <p>闯 6 关做英语小机关，躲追逐、开会揪影子。上下册 794 词随便选。</p>
   </div>
@@ -751,7 +751,7 @@ border-radius:20px;padding:8px 12px;margin:12px 0}
   <p class="foot">词表来源：2024 新版人教版七年级英语——上册 Starter Unit 1–3、Unit 1–7 共 329 条，下册 Unit 1–8 共 465 条（含词性），公开词表核对整理，见
   <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">上册词表</a> 与
   <a href="https://www.vocabpark.com/cz/words/7b" target="_blank" rel="noopener">下册词表</a>（初中英语单词一站通）。
-  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先点上面的「测试发音」，并检查手机媒体音量。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜开通后会随成绩显示在榜单上，建议用卡通图，不要用真实照片。<br>版本 v2.1</p>
+  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先点上面的「测试发音」，并检查手机媒体音量。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜已开通，头像会随成绩显示在同学能看到的榜单上，建议用卡通图，不要用真实照片。<br>版本 v2.2</p>
 </div>
 
 <div id="gameScreen" class="hidden">
@@ -1368,18 +1368,21 @@ function openParentEditor(){
 /* ================= 排行榜 + 好友挑战 =================
    好友挑战：纯链接，题目种子/关卡/难度/范围/昵称/分数编码进 URL hash，
    同学打开打同一套题，不用服务器、不用账号。
-   排行榜：腾讯云开发 CloudBase 文档型数据库（匿名登录）。
-   ★ 家长开通 CloudBase 后，只需要填下面第一行环境 ID（新版环境再填第二行
-     publishable key / accessKey），其余不用改。环境 ID 和 publishable key 是
-     公开配置，可以放前端；绝不要把 SecretId / SecretKey / API 密钥写进来。
-   配置为空时自动用本机成绩榜（localStorage），填好后自动切云端榜。 */
-var CLOUDBASE_ENV_ID="";          /* 例："word-game-1a2b3c4d" */
-var CLOUDBASE_ACCESS_KEY="";      /* 新版 CloudBase 的 publishable key，旧环境可留空 */
-var CLOUDBASE_COLLECTION="scores";
-var CLOUDBASE_SDK_URLS=[
-  "https://static.cloudbase.net/cloudbase-js-sdk/2.17.0/cloudbase.full.js",
-  "https://imgcache.qq.com/qcloud/cloudbase-js-sdk/1.4.0/cloudbase.full.js"];
-function cloudConfigured(){return !!CLOUDBASE_ENV_ID;}
+   排行榜（v2.2 正式接通）：腾讯云开发 CloudBase PostgreSQL 模式，
+   走 REST（PostgREST）接口，不用旧的文档型 SDK 集合方式，也就不用加载 SDK。
+   读榜用 Publishable Key；写榜先匿名登录拿 access_token 再 POST，
+   因为数据库 RLS 要求 JWT 里有真实用户标识（sub），Publishable Key 直接写会被拒。
+   环境 ID 和 Publishable Key 是前端公开配置，可以放页面里；
+   绝不要把 SecretId / SecretKey / 服务端 API 密钥写进来。
+   注意：免费体验版不让自定义 Web 安全域名，从 github.io 打开时网关可能回 403。
+   所以所有云端请求都容错——读失败回退本机榜，写失败留在本地队列下次重试，
+   绝不报错卡死，成绩一条都不丢。 */
+var CLOUDBASE_ENV_ID="english-scores-d9gephliaf767fa6e";
+var CLOUDBASE_PUBLISHABLE_KEY="eyJhbGciOiJSUzI1NiIsImtpZCI6ImUxNzM2YzgxLWQzYzgtNDNiNi04NmFmLTJmNmQ3ZDVhOGVkZCJ9.eyJpc3MiOiJodHRwczovL2VuZ2xpc2gtc2NvcmVzLWQ5Z2VwaGxpYWY3NjdmYTZlLmFwLXNoYW5naGFpLnRjYi1hcGkudGVuY2VudGNsb3VkYXBpLmNvbSIsInN1YiI6ImFub24iLCJhdWQiOiJlbmdsaXNoLXNjb3Jlcy1kOWdlcGhsaWFmNzY3ZmE2ZSIsImV4cCI6NDEwMTM3MTg2MiwiaWF0IjoxNzk3Njg4NjYyLCJub25jZSI6InRfSDZHSEIyVFQtT1E1UG1HczVyanciLCJhdF9oYXNoIjoidF9INkdIQjJUVC1PUTVQbUdzNXJqdyIsIm5hbWUiOiJBbm9ueW1vdXMiLCJzY29wZSI6ImFub255bW91cyIsInByb2plY3RfaWQiOiJlbmdsaXNoLXNjb3Jlcy1kOWdlcGhsaWFmNzY3ZmE2ZSIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.BZwdntuf80ebOktc4dNYV_yfUE2B4iQZi77CECFg7FNeM_6FamE1LGYdi6R61-o0XoJ8We_TEVk1AycEhxoC2_lmq5boUkQEsq8ZWHHXP3RDbZEQKUK05SOftsc9AFejXWQSj_UEV4hne7iPhoIOJYhHCbi5QWcay2kSItbf2UqPk6ppSzlMcTmtKohj7lvV6FQpGdRb6iWPGpmrQSpePSnZryI5tyu7yBZvverQE9oTTwUAIjlPuzc0I7ZVCpAo7aEUiRiRIUg7GuhLxbzzA1rPj1G73OzFNaWimaXCyEMINR79cJeXQnytP5IDWbuoQ1echrPt278tYiSwrBm6HA";
+var CLOUDBASE_API_BASES=[
+  "https://english-scores-d9gephliaf767fa6e.api.tcloudbasegateway.com",
+  "https://english-scores-d9gephliaf767fa6e.api.tcloudbasegateway.cn"];
+function cloudConfigured(){return !!(CLOUDBASE_ENV_ID&&CLOUDBASE_PUBLISHABLE_KEY);}
 function diffName(d){return d.id==="hard"?"高难度":d.name+"难度";}
 
 /* ---------- 种子随机数：同一 seed 生成同一套题 ---------- */
@@ -1746,51 +1749,128 @@ function queueScore(s){
   persist();return true;
 }
 
-/* ---------- CloudBase：SDK 懒加载 + 匿名登录，失败一律降级 ---------- */
-var cloudAppPromise=null;
-function loadScript(src){
-  return new Promise(function(res,rej){
-    var el=document.createElement("script");el.src=src;el.async=true;
-    var t=setTimeout(function(){rej(new Error("sdk timeout"));},12000);
-    el.onload=function(){clearTimeout(t);res();};
-    el.onerror=function(){clearTimeout(t);rej(new Error("sdk load fail"));};
-    document.head.appendChild(el);
-  });
+/* ---------- CloudBase REST：读榜 / 匿名登录 / 写榜，失败一律降级 ----------
+   读：GET  /v1/rdb/rest/scores?select=*&order=score.desc&limit=200（Publishable Key）
+   登录：POST /auth/v1/signin/anonymously，body {}，必须带 x-device-id 请求头
+        （CloudBase 文档确认的头名；再多带一个 device-id 候选，同一随机设备 id，
+         存 localStorage 复用，同一台设备永远是同一个匿名用户）
+   写：POST /v1/rdb/rest/scores（access_token + Prefer: return=minimal）
+   scores 表字段：nickname, avatar, score, level(text), difficulty, book,
+                 stars, time_sec, correct, created_at(数据库自动填) */
+var CLOUD_DEVICE_KEY="wordAdventureDeviceIdV1";
+var CLOUD_TOKEN_KEY="wordAdventureCloudTokenV1";
+function cloudDeviceId(){
+  try{
+    var id=localStorage.getItem(CLOUD_DEVICE_KEY);
+    if(id&&/^[A-Za-z0-9_-]{8,80}$/.test(id))return id;
+  }catch(e){}
+  var rand="";
+  try{
+    var buf=new Uint8Array(16);crypto.getRandomValues(buf);
+    buf.forEach(function(b){rand+=("0"+b.toString(16)).slice(-2);});
+  }catch(e){
+    for(var i=0;i<32;i++)rand+="0123456789abcdef"[Math.floor(Math.random()*16)];
+  }
+  var fresh="dev-"+Date.now().toString(36)+"-"+rand;
+  try{localStorage.setItem(CLOUD_DEVICE_KEY,fresh);}catch(e){}
+  return fresh;
 }
-function cloudApp(){
-  if(cloudAppPromise)return cloudAppPromise;
-  cloudAppPromise=(function(){
-    var i=0;
-    function trySdk(){
-      if(window.cloudbase)return Promise.resolve();
-      if(i>=CLOUDBASE_SDK_URLS.length)return Promise.reject(new Error("SDK 加载失败"));
-      return loadScript(CLOUDBASE_SDK_URLS[i++]).then(function(){
-        if(!window.cloudbase)throw new Error("SDK 不完整");
-      }).catch(trySdk);
+function cloudFetch(url,opts){
+  /* 老微信/安卓浏览器可能没有 AbortController，没有就直接 fetch，不强求超时 */
+  if(typeof AbortController==="undefined")return fetch(url,opts);
+  var ctrl=new AbortController();
+  var t=setTimeout(function(){try{ctrl.abort();}catch(e){}},7000);
+  var o={};for(var k in opts)o[k]=opts[k];o.signal=ctrl.signal;
+  return fetch(url,o).then(function(r){clearTimeout(t);return r;},
+    function(e){clearTimeout(t);throw e;});
+}
+function cloudRequest(path,opts){
+  /* 主域名不行就换备用 .cn 域名再试一次；两个都不行才抛错，错误里带 HTTP 状态 */
+  var i=0,lastErr=null;
+  function attempt(){
+    if(i>=CLOUDBASE_API_BASES.length)return Promise.reject(lastErr||new Error("云端连不上"));
+    var base=CLOUDBASE_API_BASES[i++];
+    return cloudFetch(base+path,opts).then(function(res){
+      if(res.ok)return res;
+      var e=new Error("HTTP "+res.status);e.status=res.status;lastErr=e;
+      return attempt();
+    },function(e){lastErr=e;return attempt();});
+  }
+  return attempt();
+}
+function jwtExpiryMs(token){
+  try{
+    var part=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+    while(part.length%4)part+="=";
+    var payload=JSON.parse(decodeURIComponent(escape(atob(part))));
+    return payload.exp?payload.exp*1000:0;
+  }catch(e){return 0;}
+}
+var cloudTokenPromise=null;
+function cloudAccessToken(force){
+  /* token 缓存复用（内存 + localStorage），快过期或被拒时重新匿名登录 */
+  if(!force){
+    try{
+      var c=JSON.parse(localStorage.getItem(CLOUD_TOKEN_KEY)||"null");
+      if(c&&c.token&&c.exp>Date.now()+60000)return Promise.resolve(c.token);
+    }catch(e){}
+    if(cloudTokenPromise)return cloudTokenPromise;
+  }
+  var deviceId=cloudDeviceId();
+  cloudTokenPromise=cloudRequest("/auth/v1/signin/anonymously",{
+    method:"POST",
+    headers:{"Authorization":"Bearer "+CLOUDBASE_PUBLISHABLE_KEY,
+      "Content-Type":"application/json",
+      "x-device-id":deviceId,"device-id":deviceId},
+    body:"{}"
+  }).then(function(res){return res.json();}).then(function(data){
+    var d=(data&&data.access_token)?data:((data&&data.data)||{});
+    if(!d.access_token)throw new Error("匿名登录没拿到 token");
+    var exp=jwtExpiryMs(d.access_token)||
+      (d.expires_in?Date.now()+d.expires_in*1000:Date.now()+3600000);
+    try{localStorage.setItem(CLOUD_TOKEN_KEY,JSON.stringify({token:d.access_token,exp:exp}));}catch(e){}
+    cloudTokenPromise=null;
+    return d.access_token;
+  }).catch(function(e){cloudTokenPromise=null;throw e;});
+  return cloudTokenPromise;
+}
+function cloudScoreRow(s){
+  /* 本机成绩 → scores 表一行。头像在上传这一刻带上，用的是最新头像，
+     图片也已经是压缩小图；不合法的头像一律不传 */
+  return {
+    nickname:s.name,
+    avatar:(s.name===save.nickname&&isValidAvatar(save.avatar))?save.avatar:
+           (isValidAvatar(s.avatar)?s.avatar:""),
+    score:Math.round(s.score),
+    level:String(s.level),
+    difficulty:s.diff,
+    book:s.book||"grade7-upper",
+    stars:Math.round(s.stars||0),
+    time_sec:Math.round(s.time),
+    correct:Math.round(s.correct)};
+}
+function cloudInsertScore(s,retried){
+  return cloudAccessToken(retried).then(function(token){
+    return cloudRequest("/v1/rdb/rest/scores",{
+      method:"POST",
+      headers:{"Authorization":"Bearer "+token,
+        "Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify(cloudScoreRow(s))});
+  }).catch(function(e){
+    /* token 过期/失效（401）就清掉缓存、重新匿名登录再写一次；其余错误交给队列下次重试 */
+    if(!retried&&e&&e.status===401){
+      try{localStorage.removeItem(CLOUD_TOKEN_KEY);}catch(e2){}
+      return cloudInsertScore(s,true);
     }
-    return trySdk().then(function(){
-      var cfg={env:CLOUDBASE_ENV_ID};
-      if(CLOUDBASE_ACCESS_KEY)cfg.accessKey=CLOUDBASE_ACCESS_KEY;
-      var app=window.cloudbase.init(cfg);
-      var auth=app.auth({persistence:"local"});
-      function signIn(){
-        if(auth.anonymousAuthProvider)return auth.anonymousAuthProvider().signIn();
-        if(auth.signInAnonymously)return auth.signInAnonymously();
-        if(auth.signInWithAnonymous)return auth.signInWithAnonymous();
-        return Promise.reject(new Error("SDK 不支持匿名登录"));
-      }
-      var p=(auth.getLoginState?auth.getLoginState():Promise.resolve(null));
-      return Promise.resolve(p).catch(function(){return null;}).then(function(state){
-        return state?app:Promise.resolve(signIn()).then(function(){return app;});
-      });
-    }).catch(function(e){cloudAppPromise=null;throw e;});
-  })();
-  return cloudAppPromise;
+    throw e;
+  });
 }
 var flushing=false;
 function flushPendingScores(){
-  /* 返回 Promise<'local'|'ok'|'fail'|'busy'>；没配云端就先攒在待传队列，配好后自动补传 */
+  /* 返回 Promise<'local'|'ok'|'fail'|'busy'>；写失败的成绩留在本地队列，
+     下次打开游戏 / 打开排行榜 / 通关时自动重试，不用孩子做任何事 */
   if(!cloudConfigured())return Promise.resolve("local");
+  save.pendingScores=save.pendingScores.filter(validScore); /* 防刷校验不过的不上传也不占队列 */
   if(flushing||!save.pendingScores.length)return Promise.resolve(flushing?"busy":"ok");
   var since=Date.now()-(save.lastUploadAt||0);
   if(since<15000){ /* 同一设备上传频率限制 */
@@ -1798,47 +1878,57 @@ function flushPendingScores(){
     return Promise.resolve("busy");
   }
   flushing=true;
-  return cloudApp().then(function(app){
-    var col=app.database().collection(CLOUDBASE_COLLECTION);
-    var batch=save.pendingScores.filter(validScore).slice(0,10);
-    var chain=Promise.resolve();
-    batch.forEach(function(s){
-      chain=chain.then(function(){
-        return col.add({name:s.name,score:s.score,level:s.level,diff:s.diff,stars:s.stars,
-          time:s.time,correct:s.correct,answered:s.answered,unit:s.unit,book:s.book||"grade7-upper",ts:s.ts,
-          /* 头像在上传这一刻带上：用的是最新头像，图片也已经是压缩小图 */
-          avatar:(s.name===save.nickname&&isValidAvatar(save.avatar))?save.avatar:
-                 (isValidAvatar(s.avatar)?s.avatar:"")});
-      }).then(function(){
-        save.pendingScores=save.pendingScores.filter(function(x){return x!==s&&x.ts!==s.ts;});
-        persist();
-      });
+  var batch=save.pendingScores.slice(0,10);
+  var chain=Promise.resolve();
+  batch.forEach(function(s){
+    chain=chain.then(function(){return cloudInsertScore(s,false);}).then(function(){
+      save.pendingScores=save.pendingScores.filter(function(x){return x!==s&&x.ts!==s.ts;});
+      persist();
     });
-    return chain.then(function(){
-      save.lastUploadAt=Date.now();persist();flushing=false;
-      return "ok";
-    });
-  }).catch(function(){flushing=false;return "fail";});
+  });
+  return chain.then(function(){
+    save.lastUploadAt=Date.now();persist();flushing=false;
+    return "ok";
+  }).catch(function(){flushing=false;persist();return "fail";});
 }
-function fetchCloudScores(level,diff){
-  return cloudApp().then(function(app){
-    var q=app.database().collection(CLOUDBASE_COLLECTION);
-    var where={};
-    if(level)where.level=level;
-    if(diff)where.diff=diff;
-    if(level||diff)q=q.where(where);
-    return q.orderBy("score","desc").limit(200).get();
-  }).then(function(res){
-    return (res&&res.data?res.data:[]).filter(validScore);
+function mapCloudScore(r){
+  /* scores 表一行 → 榜单用的本机成绩形状。云端是别人设备写的数据，
+     每个字段都当不可信处理：册别不在白名单、头像格式不对、分数超上限的行，
+     后面 validScore 和这里的清洗会一起挡掉 */
+  if(!r||typeof r!=="object")return null;
+  var book=BOOK_SELS.some(function(x){return x.id===r.book;})?r.book:"grade7-upper";
+  var correct=Math.round(+r.correct||0);
+  var ts=Date.parse(r.created_at||"");
+  return {
+    name:String(r.nickname==null?"":r.nickname),
+    avatar:isValidAvatar(r.avatar)?r.avatar:"",
+    score:Math.round(+r.score||0),
+    level:parseInt(r.level,10),
+    diff:String(r.difficulty||""),
+    book:book,
+    stars:Math.round(+r.stars||0),
+    time:Math.round(+r.time_sec||0),
+    correct:correct,
+    answered:correct, /* 表里不存总题数；防刷上限只看答对数，够用了 */
+    ts:isNaN(ts)?0:ts};
+}
+function fetchCloudScores(){
+  return cloudRequest("/v1/rdb/rest/scores?select=*&order=score.desc&limit=200",{
+    method:"GET",
+    headers:{"Authorization":"Bearer "+CLOUDBASE_PUBLISHABLE_KEY}
+  }).then(function(res){return res.json();}).then(function(data){
+    var rows=Array.isArray(data)?data:((data&&Array.isArray(data.data))?data.data:[]);
+    return rows.map(mapCloudScore).filter(function(sc){return sc&&validScore(sc);});
   });
 }
 
 /* ---------- 排行榜界面 ---------- */
-function dedupeScores(list,perPerson){
+function dedupeScores(list){
   var best={};
   list.forEach(function(sc){
-    /* 云端榜每人一行只留最高分，排位一眼看清；本机榜留每关每难度的最佳 */
-    var k=perPerson?sc.name:sc.name+"|"+(sc.book||"grade7-upper")+"|"+sc.level+"|"+sc.diff;
+    /* 每人每册别每关每难度只留最高分一行（同分留用时短的），
+       刷同一关不会把榜单刷满，排位一眼看清 */
+    var k=sc.name+"|"+(sc.book||"grade7-upper")+"|"+sc.level+"|"+sc.diff;
     if(!best[k]||sc.score>best[k].score||(sc.score===best[k].score&&sc.time<best[k].time))best[k]=sc;
   });
   return Object.keys(best).map(function(k){return best[k];})
@@ -1855,8 +1945,8 @@ function openLeaderboard(){
   var allScores=null,isCloudData=false;
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🏆 排行榜</h2>'+
     '<p class="sub" id="boardMode" style="margin-bottom:2px">'+(cloud?
-      "云端总榜：和同学比最高分，每人一行。":
-      "本机成绩榜：这台设备上每关最好的一次。家长开通云排行榜后自动切换，旧成绩和头像会一起补传。")+'</p>'+
+      "云端总榜：和同学比最高分，每人每关只留最好的一次。":
+      "本机成绩榜：这台设备上每关最好的一次。")+'</p>'+
     '<div class="board-filters">'+
     '<select id="boardBook" aria-label="按册别看榜"><option value="">📚 全部册别</option>'+
       BOOK_SELS.map(function(b){return '<option value="'+b.id+'">'+b.icon+' '+b.label+'</option>';}).join("")+'</select>'+
@@ -1911,7 +2001,7 @@ function openLeaderboard(){
       if(filter.scope.indexOf("diff:")===0)return sc.diff===filter.scope.slice(5);
       return true;
     });
-    return dedupeScores(f,isCloudData);
+    return dedupeScores(f);
   }
   function draw(){
     var top=currentTop(),body=m.querySelector("#boardBody");
@@ -1948,15 +2038,22 @@ function openLeaderboard(){
   function load(){
     if(!cloud){allScores=save.localScores.slice();isCloudData=false;draw();return;}
     allScores=null;renderMine(null);
-    m.querySelector("#boardBody").innerHTML='<p class="sub">正在连云排行榜…</p>';
-    flushPendingScores().then(function(){
-      return fetchCloudScores(0,""); /* 一次拉回，之后换下拉框不用再等网络 */
+    m.querySelector("#boardBody").innerHTML='<p class="sub">☁️ 正在拉云端榜单…</p>';
+    var uploadResult="ok";
+    flushPendingScores().then(function(r){
+      uploadResult=r;
+      return fetchCloudScores(); /* 一次拉回，之后换下拉框不用再等网络 */
     }).then(function(list){
       if(!document.body.contains(m))return;
-      allScores=list;isCloudData=true;draw();
+      /* 本机成绩一起并进来再去重：刚打完还没传上去的那局，榜上也看得到自己 */
+      allScores=list.concat(save.localScores);isCloudData=true;
+      m.querySelector("#boardMode").innerHTML=uploadResult==="fail"?
+        "云端总榜。你的新成绩还没传上去，榜上先按本机记录显示，下次打开游戏会自动补传。":
+        "云端总榜：和同学比最高分，每人每关只留最好的一次。";
+      draw();
     }).catch(function(){
       if(!document.body.contains(m))return;
-      m.querySelector("#boardMode").innerHTML="云排行榜暂时连不上，先看<b>本机成绩榜</b>。检查网络后点「刷新」再试，成绩不会丢。";
+      m.querySelector("#boardMode").innerHTML="云排行榜暂时连不上，先看<b>本机榜</b>。检查网络后点「刷新」再试，成绩一条都不会丢。";
       allScores=save.localScores.slice();isCloudData=false;draw();
     });
   }
@@ -2814,7 +2911,7 @@ function settle(win,reason){
         '<p style="text-align:center;margin:0"><button class="smallbtn amber" id="nickScoreBtn">🥚 设置昵称头像，上排行榜</button></p>';
     if(uploadState==="ok")return '<p class="sub" style="text-align:center;color:#07876a">🏆 成绩已上传云排行榜！</p>';
     if(uploadState==="fail")return '<p class="sub" style="text-align:center;color:#b95e00">成绩已存在本机，云端暂时连不上，下次打开游戏会自动补传，不用担心。</p>';
-    if(uploadState==="local")return '<p class="sub" style="text-align:center">🏆 已记到本机排行榜。家长开通云排行榜后，成绩会自动补传，就能和同学比了。</p>';
+    if(uploadState==="local")return '<p class="sub" style="text-align:center">🏆 已记到本机排行榜，下次连上云端会自动补传。</p>';
     return '<p class="sub" style="text-align:center" id="uploadLine">🏆 正在把成绩记上排行榜…</p>';
   }
 
