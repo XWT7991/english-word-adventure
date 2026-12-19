@@ -491,12 +491,181 @@ color:#d8c8ff;box-shadow:0 4px 0 #ffe0b8;line-height:1.2}
 .lr-note{background:#eef5ff;border:2px solid #b9d4ff;color:#3d4a7a;border-radius:16px;padding:11px 14px;font-size:13.5px;line-height:1.7;font-weight:600;margin-top:12px}
 @media(max-width:560px){.lr-speaker{width:84px;height:84px;font-size:38px}.lr-playrow{margin:8px 0 12px}.opt{min-height:52px;padding:12px 14px}}
 @media (prefers-reduced-motion:reduce){.listenbtn .lb-ico,.lr-speaker,.recbtn.recording{animation:none}}
+
+/* ===== v2.1 界面精简：玩家栏 + 一张开始设置卡 + 图标坞 ===== */
+.wrap{padding-top:10px}
+.card{margin-top:10px}
+.xbtn{width:44px;height:44px}
+.smallbtn{min-height:44px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid rgba(36,112,224,.65);outline-offset:2px}
+/* 头像（首页 / 排行榜 / 挑战共用） */
+.avatar{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;flex:0 0 auto;
+width:50px;height:50px;font-size:13px;border-radius:50%;overflow:hidden;border:3px solid #fff;
+background:#d9f2ff;box-shadow:0 3px 0 rgba(60,40,120,.25),inset 0 2px 0 rgba(255,255,255,.7)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar svg{width:90%;height:108%;display:block;transform:translateY(9%)}
+.avatar .av-badge{position:absolute;right:0;bottom:0;font-size:.92em;font-style:normal;line-height:1.25;
+background:rgba(255,255,255,.94);border-radius:50%;width:1.35em;height:1.35em;display:flex;align-items:center;justify-content:center}
+.avatar.lg{width:60px;height:60px;font-size:15px}
+.avatar.xl{width:104px;height:104px;font-size:24px;border-width:4px}
+.avatar.sm{width:42px;height:42px;font-size:11px}
+/* 玩家栏 */
+.playerbar{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,246,223,.97));
+border:3px solid #fff;border-radius:26px;padding:8px 10px 8px 8px;
+box-shadow:0 6px 0 rgba(123,80,200,.22),0 14px 30px rgba(70,90,180,.2)}
+.player-main{flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:0;
+padding:2px 4px;min-height:64px;color:var(--ink);border-radius:20px}
+.player-main:active{background:#f1eaff}
+.player-ava{position:relative;flex:0 0 auto;display:block}
+.player-ava .editdot{position:absolute;right:-2px;bottom:-2px;z-index:2;width:22px;height:22px;border-radius:50%;
+background:#e91e7a;color:#fff;border:2px solid #fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.player-text{min-width:0}
+.player-text b{display:block;font-size:18px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-text b .setup-hint{color:#c2185b}
+.player-text small{display:block;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px;line-height:1.45}
+.player-coins{flex:0 0 auto;text-align:center;background:linear-gradient(180deg,#fff3cf,#ffe0a0);
+border:3px solid #fff;outline:2px solid rgba(240,165,0,.45);border-radius:20px;padding:7px 14px;min-height:56px;
+display:flex;flex-direction:column;justify-content:center}
+.player-coins b{font-size:19px;color:#8a5200;line-height:1.1;white-space:nowrap}
+.player-coins small{color:#9a6a1a;font-size:11px;font-weight:800;white-space:nowrap}
+/* 紧凑标题条 */
+.hero{margin-top:10px;padding:42px 20px 14px;border-radius:30px;min-height:96px}
+.hero h1{font-size:clamp(23px,5.6vw,38px);letter-spacing:1px;line-height:1.18}
+.hero p{margin-top:6px;font-size:13.5px;line-height:1.55;max-width:68%}
+.hero-art{width:196px;right:6px}
+.verbadge{position:absolute;top:9px;left:16px;z-index:3;margin:0;padding:4px 12px;font-size:12px}
+@media(max-width:640px){.hero-art{width:108px}.hero p{max-width:64%}.hero{padding:40px 16px 12px}.verbadge{left:13px}}
+/* 开始设置卡 */
+.setupcard{padding:16px}
+.setup-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
+.field label,.field-label,.diff-field label{display:block;font-weight:900;font-size:14px;color:#4a3a75;margin-bottom:6px}
+select{width:100%;min-height:52px;appearance:none;-webkit-appearance:none;color:var(--ink);
+font-family:inherit;font-size:15.5px;font-weight:800;border:3px solid #cdbcf5;border-radius:18px;
+padding:10px 38px 10px 13px;box-shadow:0 4px 0 #ddd2f5;cursor:pointer;
+background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%237b3cff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+select:focus{border-color:#7b3cff;outline:none}
+select:disabled{color:#9a8cbd}
+.level-head{display:flex;align-items:flex-end;gap:12px;margin:14px 0 8px}
+.level-head .field-label{flex:1;margin:0;padding-bottom:13px;font-size:15px}
+.diff-field{flex:0 0 196px}
+.diff-field label{margin-bottom:4px;font-size:12.5px;color:var(--muted)}
+.diff-field select{min-height:48px;font-size:15px}
+@media(max-width:520px){.diff-field{flex-basis:158px}.setup-grid{grid-template-columns:1fr 1.08fr;gap:8px}
+select{font-size:13.5px;padding-left:10px;padding-right:32px}}
+.levelpath{grid-template-columns:repeat(6,1fr);gap:8px}
+.level{min-height:88px;padding:10px 4px 8px;border-radius:20px}
+.level .lv-ico{font-size:28px}
+.level b{font-size:14px;margin-top:2px}
+.level .lv-name{font-size:12px}
+.level .stars{font-size:11px;min-height:14px;letter-spacing:1px}
+.level .lock{width:26px;height:26px;font-size:14px;top:4px;right:4px}
+@media(max-width:640px){.levelpath{gap:6px}.level{min-height:76px;padding:8px 2px 6px;border-radius:17px}
+.level .lv-ico{font-size:23px}.level b{font-size:12.5px}.level .lv-name{display:none}
+.level .stars{font-size:10px;letter-spacing:0}}
+.setup-detail{margin:9px 2px 0;font-size:13px;line-height:1.6;color:var(--muted);font-weight:600}
+.setup-detail b{color:#37265e;font-size:14px}
+.roles.compact-roles{grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.compact-roles .role{min-height:60px;padding:7px 12px;display:flex;align-items:center;gap:10px;border-radius:20px}
+.compact-roles .role svg{width:33px;height:40px;flex:0 0 33px;float:none!important;margin:0!important}
+.compact-roles .role b{font-size:16.5px;margin:0}
+.compact-roles .role small{display:block;font-size:11.5px;font-weight:700;line-height:1.4;opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+@media(max-width:420px){.compact-roles .role{gap:7px;padding:7px 9px}.compact-roles .role b{font-size:15px}
+.compact-roles .role small{font-size:10.5px}}
+.setupcard .bigbtn{margin-top:13px;padding:16px;font-size:22px;border-radius:24px}
+/* 图标坞 */
+.dock{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:12px}
+@media(max-width:760px){.dock{grid-template-columns:repeat(4,1fr)}}
+.dockbtn{position:relative;min-height:84px;padding:9px 3px 7px;border-radius:21px;color:var(--ink);
+background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,248,232,.96));border:3px solid #fff;
+box-shadow:0 5px 0 rgba(123,80,200,.22);font-weight:900;font-size:13px;line-height:1.3;transition:transform .12s}
+.dockbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(123,80,200,.22)}
+.dock-ico{width:47px;height:47px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+font-size:26px;margin:0 auto 5px;border:2px solid #fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 3px 7px rgba(60,40,120,.22)}
+.c1{background:linear-gradient(150deg,#4dc9ff,#2470e0)}.c2{background:linear-gradient(150deg,#ffcf4d,#f07800)}
+.c3{background:linear-gradient(150deg,#ff7a9e,#c2185b)}.c4{background:linear-gradient(150deg,#ff8fb2,#e91e7a)}
+.c5{background:linear-gradient(150deg,#ffb03a,#e85d00)}.c6{background:linear-gradient(150deg,#2ec4a6,#0786b8)}
+.c7{background:linear-gradient(150deg,#9b5cff,#5b2ee5)}.c8{background:linear-gradient(150deg,#5fd3c4,#079e7e)}
+.dockbtn .badge{position:absolute;top:5px;right:7px;background:#e91e5a;color:#fff;border:2px solid #fff;
+border-radius:999px;font-size:11px;font-weight:900;padding:1px 7px;z-index:2}
+@media(max-width:420px){.dockbtn{min-height:79px;font-size:12.5px}.dock-ico{width:43px;height:43px;font-size:24px}}
+/* 今日任务小条 */
+.dailystrip{margin-top:10px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,248,232,.96));
+border:3px solid #fff;border-radius:24px;padding:11px 14px;box-shadow:0 5px 0 rgba(123,80,200,.18)}
+.daily-top{display:flex;align-items:center;gap:10px}
+.daily-main{flex:1;min-width:0}
+.daily-main b{font-size:15px}
+.daily-main b .daily-done{color:#07876a}
+.daily-main small{display:block;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:1px}
+.daily-main .bar{margin-top:6px;height:9px}
+.daily-claimall{flex:0 0 auto;border:3px solid #fff;border-radius:15px;padding:9px 13px;font-weight:900;min-height:46px;
+background:linear-gradient(180deg,#ffe94d,#ffb020);color:#5c2e00;box-shadow:0 4px 0 #c77400;font-size:13.5px}
+.daily-toggle{flex:0 0 auto}
+/* 玩法说明折叠 */
+.howtocard{padding:6px 18px}
+.howtocard summary{cursor:pointer;font-weight:900;font-size:16px;color:#37265e;min-height:50px;
+display:flex;align-items:center;gap:8px;list-style:none}
+.howtocard summary::-webkit-details-marker{display:none}
+.howtocard summary span{color:var(--muted);font-size:12.5px;font-weight:700;flex:1}
+.howtocard summary::after{content:"▾";color:#7b3cff;font-size:18px}
+.howtocard[open] summary::after{content:"▴"}
+.howtocard .howto{padding-bottom:12px}
+/* 个人设置 */
+.profile-preview{text-align:center;margin:2px 0 6px}
+.profile-preview b{display:block;font-size:20px;margin-top:7px;min-height:26px}
+.profile-preview small{color:var(--muted);font-weight:700;font-size:12.5px}
+.profile-stats{text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.7;margin:8px 0 2px}
+.profile-stats b{color:#37265e}
+.egg-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:6px}
+.eggopt{background:#fff;border:3px solid #e3d5ff;border-radius:18px;padding:8px 2px 6px;min-height:78px;
+color:var(--muted);font-size:11.5px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:4px}
+.eggopt .avatar{width:48px;height:48px}
+.eggopt.on{border-color:#f0a500;background:#fff3cf;color:#8a5200;box-shadow:0 4px 0 #f0c35c}
+@media(max-width:420px){.egg-grid{gap:5px}.eggopt{min-height:74px}.eggopt .avatar{width:43px;height:43px}}
+.uploadrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.uploadbtn{border:3px solid #fff;border-radius:18px;padding:12px 8px;min-height:56px;color:#fff;
+font-size:15px;font-weight:900;box-shadow:0 5px 0 rgba(60,40,120,.3);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.uploadbtn small{display:block;font-size:11px;font-weight:700;margin-top:2px}
+.uploadbtn.cam{background:linear-gradient(150deg,#ff8fb2,#e91e7a 65%,#b3127e)}
+.uploadbtn.alb{background:linear-gradient(150deg,#4da3ff,#2470e0 65%,#1756b8)}
+.uploadbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(60,40,120,.3)}
+.privacy-note{background:#fff3cf;border:2px solid #f0c35c;color:#6b4a00;border-radius:16px;
+padding:10px 13px;font-size:13px;line-height:1.7;font-weight:700;margin-top:12px}
+.pf-chips{gap:7px}.pf-chips .chip{min-height:44px;padding:8px 13px;font-size:13.5px}
+.profile-preview .avatar.xl{width:90px;height:90px}
+/* 排行榜：打开就见榜 */
+.board-filters{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;margin:10px 0}
+.board-filters select{min-height:48px;font-size:14.5px}
+.my-strip{display:flex;align-items:center;gap:10px;background:#e6f7ff;border:3px solid #8fd8f7;
+border-radius:20px;padding:8px 12px;margin-bottom:10px;min-height:66px}
+.my-strip .grow{flex:1;min-width:0}
+.my-strip b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.my-strip small{display:block;color:#3d6a8a;font-size:12.5px;font-weight:800;margin-top:1px;line-height:1.5}
+.my-strip .my-rank-num{color:#c2185b}
+.vs-row{padding:8px 12px;gap:10px}
+.vs-rank{flex-basis:34px}
+.board-empty{text-align:center;padding:22px 10px 14px}
+.board-empty .be-ico{font-size:44px}
+.board-empty p{color:var(--muted);font-weight:700;line-height:1.7;margin:6px 0 4px}
+.board-foot-note{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.7;margin-top:12px}
+/* 结算页三键 */
+.settle-actions{margin-top:6px}
+.settle-actions .primarybtn{margin-top:12px}
+.settle-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.settle-row.single{grid-template-columns:1fr}
+.settle-row button{margin-top:8px;padding:11px 8px;font-size:14.5px;line-height:1.35;min-height:56px}
+.player-strip{display:flex;align-items:center;gap:10px;background:#f1eaff;border:3px solid #d8c8ff;
+border-radius:20px;padding:8px 12px;margin:12px 0}
+.player-strip .grow{flex:1;min-width:0}
+.player-strip b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-strip small{color:var(--muted);font-size:12.5px;font-weight:700}
+.vs-side .avatar{width:72px;height:72px;font-size:17px}
 </style>
 </head>
 <body>
 <div id="floaters" aria-hidden="true"></div>
 <div class="wrap" id="homeScreen">
   <div id="challengeBanner" class="hidden"></div>
+  <div class="playerbar" id="playerBar"></div>
   <div class="hero">
     <svg class="hero-art" viewBox="0 0 320 215" aria-hidden="true">
   <ellipse cx="105" cy="200" rx="48" ry="9" fill="rgba(0,0,0,.28)"/>
@@ -532,77 +701,44 @@ color:#d8c8ff;box-shadow:0 4px 0 #ffe0b8;line-height:1.2}
   <circle cx="178" cy="140" r="11" fill="#ff4fa3" stroke="#fff" stroke-width="2.5"/>
   <circle cx="28" cy="104" r="9" fill="#2ee6ff" stroke="#fff" stroke-width="2.5"/>
 </svg>
-    <span class="verbadge">v2.0 · 下册+听读版</span>
-    <h1>七年级英语<br><span class="hl">单词</span><span class="hl2">大冒险</span> 🚀</h1>
-    <p>影子潜进了糖果校园！闯过 6 大关卡做英语小机关，躲开追逐，开会投票揪出影子；还能进「听读训练」听单词、跟读录音。人教版七年级上册 329 词 + 下册 465 词，随便选。</p>
-    <div class="statbar">
-      <div class="stat"><b class="coin" id="stCoins">0</b><span>🪙 金币（小卖部兑换）</span></div>
-      <div class="stat"><b class="rank" id="stRank">青铜侦探</b><span id="stXp">经验 0</span></div>
-      <div class="stat"><b id="stWins">0 / 0</b><span>🏆 胜场 / 总局数</span></div>
-      <div class="stat"><b id="stAcc">—</b><span>🎯 累计答对率</span></div>
+    <span class="verbadge">v2.1 · 界面精简版</span>
+    <h1>七年级英语<span class="hl">单词</span><span class="hl2">大冒险</span></h1>
+    <p>闯 6 关做英语小机关，躲追逐、开会揪影子。上下册 794 词随便选。</p>
+  </div>
+
+  <section class="card setupcard" aria-label="开始设置">
+    <div class="setup-grid">
+      <div class="field"><label for="bookSel">📚 课本</label><select id="bookSel"></select></div>
+      <div class="field"><label for="unitSel">🎯 练习范围</label><select id="unitSel"></select></div>
     </div>
-  </div>
-
-  <div class="card">
-    <h2>📚 1. 选课本</h2>
-    <p class="sub">上册、下册随你挑，也可以上下册混在一起练。闯关、听读训练、好友挑战都按这里选的册别出题。</p>
-    <div class="bookrow" id="bookRow"></div>
-    <div class="soonrow" id="soonRow"></div>
-  </div>
-
-  <div class="card">
-    <h2>🗺️ 2. 选关卡</h2>
-    <p class="sub">一关比一关刺激：机关更多、影子更快。通关一关解锁下一关，星星和进度都会保存。</p>
+    <div class="level-head">
+      <span class="field-label">🗺️ 关卡</span>
+      <div class="diff-field"><label for="diffSel">⚡ 难度</label><select id="diffSel"></select></div>
+    </div>
     <div class="levelpath" id="levelPath"></div>
-  </div>
-
-  <div class="card">
-    <h2>⚡ 3. 选难度</h2>
-    <p class="sub">简单练手感，中等正常闯关，高难度金币×1.8——你敢挑战哪一档？</p>
-    <div class="diffs" id="diffRow"></div>
-  </div>
-
-  <div class="card">
-    <h2>🎯 4. 选练习范围</h2>
-    <p class="sub">选一个单元专练，或选「全册混合」随机抽。答错的词会自动进错词本。</p>
-    <div class="chips" id="unitChips"></div>
-  </div>
-
-  <div class="card">
-    <h2>🎭 5. 选身份</h2>
-    <p class="sub">两种玩法，练的都是同一套单词。</p>
-    <div class="roles">
-      <button class="role det on" id="roleDetective"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#12c2a0"/><path d="M13 20 a20 17 0 0 1 34 0Z" fill="#ff4fa3"/><rect x="30" y="15" width="26" height="6" rx="3" fill="#ff4fa3" stroke="#fff"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><b>🔦 好蛋侦探</b>
-        <span>进房间做英语机关，躲开影子追逐。机关做完开紧急会议，看线索投票，把影子投出去就赢。</span></button>
-      <button class="role shd" id="roleShadow"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#2a0a63"/><path d="M11 32 a21 22 0 0 1 38 0" fill="none" stroke="#241058" stroke-width="7"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><b>🌑 隐藏影子</b>
-        <span>你就是影子。偷偷做潜伏机关，躲开巡逻员。开会时答对单词混淆视听，蒙混过关就赢。</span></button>
+    <p class="setup-detail" id="setupDetail"></p>
+    <div class="roles compact-roles" role="group" aria-label="选身份">
+      <button class="role det on" id="roleDetective"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#12c2a0"/><path d="M13 20 a20 17 0 0 1 34 0Z" fill="#ff4fa3"/><rect x="30" y="15" width="26" height="6" rx="3" fill="#ff4fa3" stroke="#fff"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>🔦 好蛋侦探</b><small>做机关 · 揪出影子</small></span></button>
+      <button class="role shd" id="roleShadow"><svg width="54" height="64" viewBox="0 0 60 72" aria-hidden="true" style="float:left;margin-right:10px"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="#2a0a63"/><path d="M11 32 a21 22 0 0 1 38 0" fill="none" stroke="#241058" stroke-width="7"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>🌑 隐藏影子</b><small>潜伏 · 混淆视听</small></span></button>
     </div>
     <button class="bigbtn" id="startBtn">开始大冒险 ▶</button>
-    <button class="speakbtn" id="testSpeakBtn" style="margin-top:14px">🔊 测试发音（点一下听听有没有声音）</button>
-  </div>
+  </section>
 
-  <button class="listenbtn" id="listenBtn"><span class="lb-ico">🎧</span><span class="lb-main"><b>听读训练</b><small>听单词选意思、听句子填空，还能跟读录音和原音比一比</small></span><span class="lb-go">▶</span></button>
+  <nav class="dock" aria-label="更多功能">
+    <button class="dockbtn" id="listenBtn"><span class="dock-ico c1">🎧</span>听读训练</button>
+    <button class="dockbtn" id="boardBtn"><span class="dock-ico c2">🏆</span>排行榜</button>
+    <button class="dockbtn" id="duelBtn"><span class="dock-ico c3">⚔️</span>好友挑战</button>
+    <button class="dockbtn" id="wrongBtn"><span class="badge hidden" id="wrongBadge">0</span><span class="dock-ico c4">📕</span>错词本</button>
+    <button class="dockbtn" id="shopBtn"><span class="dock-ico c5">🏪</span>小卖部</button>
+    <button class="dockbtn" id="importBtn"><span class="dock-ico c6">📥</span>导入词表</button>
+    <button class="dockbtn" id="parentBtn"><span class="dock-ico c7">🔐</span>家长设置</button>
+    <button class="dockbtn" id="testSpeakBtn"><span class="dock-ico c8">🔊</span>测试发音</button>
+  </nav>
 
-  <div class="vsrow">
-    <button class="vsbtn board" id="boardBtn">🏆 排行榜<small>通关成绩排名，看你第几名</small></button>
-    <button class="vsbtn duel" id="duelBtn">⚔️ 好友挑战<small>打一局生成链接，发微信给同学比同一套题</small></button>
-  </div>
+  <div class="dailystrip" id="dailyStrip"></div>
 
-  <div class="btnrow">
-    <button class="menubtn mb1" id="wrongBtn">📕 错词本<span class="badge hidden" id="wrongBadge">0</span><small>复习重练答错的词</small></button>
-    <button class="menubtn mb2" id="shopBtn">🏪 家长小卖部<small>金币换真实奖励</small></button>
-    <button class="menubtn mb3" id="importBtn">📥 导入词表<small>粘贴自家课本单词</small></button>
-    <button class="menubtn mb4" id="parentBtn">🔐 家长设置<small>改奖励 / 改密码</small></button>
-  </div>
-
-  <div class="card">
-    <h2>🎯 每日悬赏</h2>
-    <p class="sub">每天刷新，完成领金币。</p>
-    <div id="dailyList"></div>
-  </div>
-
-  <div class="card">
-    <h2>🎮 玩法说明</h2>
+  <details class="card howtocard">
+    <summary>🎮 玩法说明 <span>第一次玩，点开看看</span></summary>
     <ol class="howto">
       <li><b>移动：</b>手机点地图任意位置自动走过去，也可用左下方向键；电脑用 WASD / 方向键。</li>
       <li><b>做机关：</b>走进亮着「!」的房间点绿色大按钮。机关花样很多：选中文、听音敲词、拼词开灯、传送带扫码、限时闪卡、句子填空、消消乐配对，轮换出现。</li>
@@ -610,12 +746,12 @@ color:#d8c8ff;box-shadow:0 4px 0 #ffe0b8;line-height:1.2}
       <li><b>开会议：</b>做完本关全部机关自动开会。侦探看线索投票揪影子；影子答题混淆视听。</li>
       <li><b>闯关赚钱：</b>关卡越靠后、难度越高，金币越多。连对有火焰特效和额外金币，去家长小卖部换爸妈设好的真实奖励。</li>
     </ol>
-  </div>
+  </details>
 
   <p class="foot">词表来源：2024 新版人教版七年级英语——上册 Starter Unit 1–3、Unit 1–7 共 329 条，下册 Unit 1–8 共 465 条（含词性），公开词表核对整理，见
   <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">上册词表</a> 与
   <a href="https://www.vocabpark.com/cz/words/7b" target="_blank" rel="noopener">下册词表</a>（初中英语单词一站通）。
-  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先点上面的「测试发音」，并检查手机媒体音量。听读训练的录音只在这台设备上播放，不会上传。<br>版本 v2.0</p>
+  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先点上面的「测试发音」，并检查手机媒体音量。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜开通后会随成绩显示在榜单上，建议用卡通图，不要用真实照片。<br>版本 v2.1</p>
 </div>
 
 <div id="gameScreen" class="hidden">
@@ -769,7 +905,8 @@ function freshSave(){return{coins:0,xp:0,wrong:{},custom:[],rewards:JSON.parse(J
   redeemed:[],pin:null,stats:{games:0,wins:0,answered:0,correct:0,bestCombo:0},
   daily:{date:todayStr(),answered:0,correct:0,wins:0,claimed:{}},
   unlockedLevel:1,levelStars:{},selLevel:1,selDiff:"normal",
-  nickname:"",localScores:[],pendingScores:[],lastUploadAt:0,selBook:"grade7-upper",
+  nickname:"",avatar:"",localScores:[],pendingScores:[],lastUploadAt:0,selBook:"grade7-upper",
+  selUnit:"all",selRole:"detective",
   listen:{sessions:0,stars:0,answered:0,correct:0,read:0}};}
 function loadSave(){
   try{var raw=localStorage.getItem(LS_KEY);save=raw?JSON.parse(raw):freshSave();}
@@ -783,11 +920,14 @@ function loadSave(){
   if(!Array.isArray(save.localScores))save.localScores=[];
   if(!Array.isArray(save.pendingScores))save.pendingScores=[];
   if(typeof save.nickname!=="string")save.nickname="";
+  if(typeof save.avatar!=="string")save.avatar="";
+  if(typeof save.selUnit!=="string")save.selUnit="all";
+  if(save.selRole!=="shadow")save.selRole="detective";
   if(!BOOK_SELS.some(function(x){return x.id===save.selBook;}))save.selBook="grade7-upper";
   if(!save.listen||typeof save.listen!=="object")save.listen={sessions:0,stars:0,answered:0,correct:0,read:0};
   persist();
 }
-function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify(save));}catch(e){}}
+function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify(save));return true;}catch(e){return false;}}
 function rankOf(xp){
   var ranks=[[0,"青铜侦探"],[300,"白银侦探"],[800,"黄金侦探"],[1600,"铂金侦探"],[2800,"钻石侦探"],[4500,"传奇侦探"],[7000,"单词之王"]];
   var cur=ranks[0][1],next=null;
@@ -924,35 +1064,90 @@ function unitPool(id,bookSel){
   var u=findUnit(resolveUnitKey(id,bookSel));
   return u?u.list.slice():selWords(bookSel).slice();
 }
-function renderBooks(){
-  var html=BOOK_SELS.map(function(b){
-    var n=selWords(b.id).length;
-    return '<button class="bookcard'+(save.selBook===b.id?" on":"")+'" data-book="'+b.id+'">'+
-      '<span class="bk-ico">'+b.icon+'</span><b>'+b.label+'</b>'+
-      '<span>'+b.desc+'</span><small>'+n+' 个词条</small></button>';
+/* v2.1：课本 / 范围 / 难度收进下拉框，关卡保留一排大按钮，选择全部记住 */
+function validSelUnit(){
+  if(selUnit==="all")return true;
+  if(selUnit==="custom")return save.custom.length>=4;
+  return selUnits(save.selBook).some(function(u){return u.key===selUnit;});
+}
+function restoreSelections(){
+  selUnit=save.selUnit||"all";
+  if(!validSelUnit()){selUnit="all";save.selUnit="all";}
+  selRole=save.selRole==="shadow"?"shadow":"detective";
+}
+function setRole(r){
+  selRole=r==="shadow"?"shadow":"detective";save.selRole=selRole;
+  $("roleDetective").classList.toggle("on",selRole==="detective");
+  $("roleShadow").classList.toggle("on",selRole==="shadow");
+}
+function renderPlayer(){
+  var r=rankOf(save.xp);
+  var acc=save.stats.answered?Math.round(save.stats.correct/save.stats.answered*100):null;
+  $("playerBar").innerHTML=
+    '<button class="player-main" id="profileBtn" aria-label="设置昵称和头像">'+
+    '<span class="player-ava">'+avatarHtml(save.avatar,"lg")+'<span class="editdot">✎</span></span>'+
+    '<span class="player-text"><b>'+(save.nickname?esc(save.nickname):'<span class="setup-hint">点我设置昵称头像</span>')+'</b>'+
+    '<small>'+(save.nickname?
+      (r.name+' · 🏆 '+save.stats.wins+'胜 / '+save.stats.games+'局'+(acc==null?"":' · 答对率 '+acc+'%')):
+      '榜单上同学一眼认出你')+'</small></span></button>'+
+    '<div class="player-coins"><b>🪙 '+save.coins+'</b><small>经验 '+save.xp+'</small></div>';
+  $("profileBtn").onclick=function(){openProfileModal(function(){renderHome();});};
+}
+function renderBookSel(){
+  var sel=$("bookSel");
+  sel.innerHTML='<optgroup label="七年级 · 人教版">'+BOOK_SELS.map(function(b){
+      return '<option value="'+b.id+'">'+b.icon+' '+b.label+'</option>';
+    }).join("")+'</optgroup>'+
+    '<optgroup label="以后开放">'+BOOKS.filter(function(b){return !b.available;}).map(function(b){
+      return '<option value="'+b.id+'" disabled>🔒 '+b.label+' · 敬请期待</option>';
+    }).join("")+'</optgroup>';
+  sel.value=save.selBook;
+  sel.onchange=function(){
+    if(sel.value===save.selBook||!BOOK_SELS.some(function(x){return x.id===sel.value;}))return;
+    save.selBook=sel.value;selUnit="all";save.selUnit="all";persist();
+    beep(880,.07,"sine",.06);renderHome();
+    toast(sel.value==="grade7-lower"?"📘 已切到七年级下册，465 个新词等你来战！":
+          sel.value==="grade7-all"?"🌈 上下册混合，七年级全册一起练！":"📗 已切到七年级上册");
+  };
+}
+function renderUnitSel(){
+  if(!validSelUnit()){selUnit="all";save.selUnit="all";}
+  var mixed=bookSelById(save.selBook).books.length>1,sel=$("unitSel");
+  sel.innerHTML='<option value="all">🌈 '+(mixed?"上下册混合":"全册混合")+' '+selWords(save.selBook).length+'词</option>'+
+    selUnits(save.selBook).map(function(u){
+      return '<option value="'+u.key+'">'+(mixed?bookById(u.book).short+" ":"")+esc(u.name)+' '+u.list.length+'词 · '+esc(u.sub)+'</option>';
+    }).join("")+
+    '<option value="custom">⭐ 我的词表 '+save.custom.length+'词</option>';
+  sel.value=selUnit;
+  sel.onchange=function(){
+    if(sel.value==="custom"&&save.custom.length<4){
+      sel.value=selUnit;
+      toast("我的词表还空着，先粘贴几个单词进来");openImport();return;
+    }
+    selUnit=sel.value;save.selUnit=selUnit;persist();beep(820,.06,"sine",.05);
+  };
+}
+function renderDiffSel(){
+  var sel=$("diffSel");
+  sel.innerHTML=["easy","normal","hard"].map(function(id){
+    var d=DIFFS[id];
+    return '<option value="'+id+'">'+d.icon+' '+d.name+' ×'+d.coin+'</option>';
   }).join("");
-  $("bookRow").innerHTML=html;
-  $("soonRow").innerHTML=[8,9].map(function(g){
-    return '<span class="soonchip">🔒 '+(g===8?"八年级":"九年级")+'上下册 · 敬请期待</span>';
-  }).join("");
-  Array.prototype.forEach.call($("bookRow").querySelectorAll("[data-book]"),function(b){
-    b.onclick=function(){
-      if(save.selBook===b.dataset.book)return;
-      save.selBook=b.dataset.book;selUnit="all";persist();
-      beep(880,.07,"sine",.06);confetti(14);renderHome();
-      toast(b.dataset.book==="grade7-lower"?"📘 已切到七年级下册，465 个新词等你来战！":
-            b.dataset.book==="grade7-all"?"🌈 上下册混合，七年级全册一起练！":"📗 已切到七年级上册");
-    };
-  });
+  sel.value=save.selDiff;
+  sel.onchange=function(){save.selDiff=sel.value;persist();beep(990,.07,"sine",.06);renderLevels();};
 }
 function renderLevels(){
   $("levelPath").innerHTML=LEVELS.map(function(L){
     var locked=L.n>save.unlockedLevel,stars=save.levelStars[L.n]||0;
-    return '<button class="level'+(save.selLevel===L.n?" on":"")+(locked?" locked":"")+'" data-level="'+L.n+'" style="background:'+L.grad+'">'+
-      '<span class="lv-ico">'+L.icon+'</span><b>第'+L.n+'关</b><b style="font-size:13px">'+L.name+'</b>'+
+    return '<button class="level'+(save.selLevel===L.n?" on":"")+(locked?" locked":"")+'" data-level="'+L.n+'" style="background:'+L.grad+'" aria-label="第'+L.n+'关 '+L.name+(locked?'，未解锁':'')+'">'+
+      '<span class="lv-ico">'+L.icon+'</span><b>第'+L.n+'关</b><b class="lv-name">'+L.name+'</b>'+
       '<span class="stars">'+(stars?"★".repeat(stars)+"☆".repeat(3-stars):"")+'</span>'+
-      '<small>'+L.desc+'</small>'+(locked?'<span class="lock">🔒</span>':"")+'</button>';
+      (locked?'<span class="lock">🔒</span>':"")+'</button>';
   }).join("");
+  var L=LEVELS[save.selLevel-1],d=DIFFS[save.selDiff],stars=save.levelStars[L.n]||0;
+  $("setupDetail").innerHTML='<b>'+L.icon+' 第'+L.n+'关「'+L.name+'」</b> '+L.desc+
+    (stars?' · <span style="color:#d97c00">'+"★".repeat(stars)+'</span>':"")+
+    '<br>'+d.icon+' <b>'+diffName(d)+'</b>：'+d.desc;
   Array.prototype.forEach.call($("levelPath").querySelectorAll("[data-level]"),function(b){
     b.onclick=function(){
       var n=+b.dataset.level;
@@ -961,51 +1156,39 @@ function renderLevels(){
     };
   });
 }
-function renderDiffs(){
-  $("diffRow").innerHTML=["easy","normal","hard"].map(function(id){
-    var d=DIFFS[id];
-    return '<button class="diff '+id+(save.selDiff===id?" on":"")+'" data-diff="'+id+'"><b>'+d.icon+" "+d.name+'</b><span>'+d.desc+'</span></button>';
-  }).join("");
-  Array.prototype.forEach.call($("diffRow").querySelectorAll("[data-diff]"),function(b){
-    b.onclick=function(){save.selDiff=b.dataset.diff;persist();beep(990,.07,"sine",.06);renderDiffs();};
-  });
-}
-function renderChips(){
-  var units=selUnits(save.selBook),mixed=bookSelById(save.selBook).books.length>1;
-  var html='<button class="chip'+(selUnit==="all"?" on":"")+'" data-unit="all">🌈 '+(mixed?"上下册全混合":"全册混合")+'<small>'+selWords(save.selBook).length+'词</small></button>';
-  units.forEach(function(u){
-    html+='<button class="chip'+(selUnit===u.key?" on":"")+'" data-unit="'+u.key+'">'+(mixed?bookById(u.book).short+" ":"")+u.name+'<small>'+u.sub+' · '+u.list.length+'词</small></button>';
-  });
-  html+='<button class="chip'+(selUnit==="custom"?" on":"")+'" data-unit="custom">⭐ 我的词表<small>'+save.custom.length+'词</small></button>';
-  $("unitChips").innerHTML=html;
-  Array.prototype.forEach.call($("unitChips").querySelectorAll(".chip"),function(b){
-    b.onclick=function(){
-      if(b.dataset.unit==="custom"&&save.custom.length<4){toast("我的词表还空着，先点下面「导入词表」粘贴单词");openImport();return;}
-      selUnit=b.dataset.unit;renderChips();
-    };
-  });
-}
 var DAILY_DEFS=[
- {id:"ans20",name:"答完 20 道题",goal:20,key:"answered",reward:30},
- {id:"right15",name:"答对 15 道题",goal:15,key:"correct",reward:40},
- {id:"win1",name:"赢下 1 局大冒险",goal:1,key:"wins",reward:60}];
-function renderHome(){
-  $("stCoins").textContent=save.coins;
-  var r=rankOf(save.xp);
-  $("stRank").textContent=r.name;
-  $("stXp").textContent="经验 "+save.xp+(r.next?" · 距"+r.next[1]+"还差 "+(r.next[0]-save.xp):" · 已满级");
-  $("stWins").textContent=save.stats.wins+" / "+save.stats.games;
-  $("stAcc").textContent=save.stats.answered?Math.round(save.stats.correct/save.stats.answered*100)+"%":"—";
-  var wn=Object.keys(save.wrong).length;
-  $("wrongBadge").textContent=wn;$("wrongBadge").classList.toggle("hidden",wn===0);
-  renderBooks();renderLevels();renderDiffs();renderChips();
-  $("dailyList").innerHTML=DAILY_DEFS.map(function(d){
-    var cur=Math.min(save.daily[d.key],d.goal),done=cur>=d.goal,claimed=!!save.daily.claimed[d.id];
-    return '<div class="daily-item"><div class="grow"><b>'+d.name+'</b> <span style="color:var(--amber)">+'+d.reward+' 金币</span>'+
-      '<div class="prog">'+cur+" / "+d.goal+'</div><div class="bar"><i style="width:'+(cur/d.goal*100)+'%"></i></div></div>'+
-      '<button class="claim" data-daily="'+d.id+'" '+((!done||claimed)?"disabled":"")+'>'+(claimed?"已领取":done?"领取":"未完成")+'</button></div>';
-  }).join("");
-  Array.prototype.forEach.call($("dailyList").querySelectorAll("[data-daily]"),function(b){
+ {id:"ans20",name:"答完 20 道题",goal:20,key:"answered",reward:30,short:"答题"},
+ {id:"right15",name:"答对 15 道题",goal:15,key:"correct",reward:40,short:"答对"},
+ {id:"win1",name:"赢下 1 局大冒险",goal:1,key:"wins",reward:60,short:"胜场"}];
+var dailyOpen=false;
+function renderDaily(){
+  var rows=DAILY_DEFS.map(function(d){
+    var cur=Math.min(save.daily[d.key],d.goal);
+    return{d:d,cur:cur,done:cur>=d.goal,claimed:!!save.daily.claimed[d.id]};
+  });
+  var doneN=rows.filter(function(x){return x.done;}).length;
+  var claimable=rows.filter(function(x){return x.done&&!x.claimed;});
+  var claimSum=claimable.reduce(function(a,x){return a+x.d.reward;},0);
+  var pct=Math.round(rows.reduce(function(a,x){return a+x.cur/x.d.goal;},0)/rows.length*100);
+  $("dailyStrip").innerHTML='<div class="daily-top"><div class="daily-main">'+
+    '<b>🎯 今日任务 <span class="'+(doneN===3?"daily-done":"")+'">'+doneN+' / 3 完成</span></b>'+
+    '<small>'+rows.map(function(x){return x.d.short+" "+x.cur+"/"+x.d.goal;}).join(" · ")+'</small>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
+    (claimable.length?'<button class="daily-claimall" id="dailyClaimAll">🎁 领 '+claimSum+' 金币</button>':"")+
+    '<button class="smallbtn daily-toggle" id="dailyToggle">'+(dailyOpen?"收起":"详情")+'</button></div>'+
+    (dailyOpen?'<div id="dailyList" style="margin-top:6px">'+rows.map(function(x){
+      return '<div class="daily-item"><div class="grow"><b>'+x.d.name+'</b> <span style="color:var(--amber)">+'+x.d.reward+' 金币</span>'+
+        '<div class="prog">'+x.cur+" / "+x.d.goal+'</div><div class="bar"><i style="width:'+(x.cur/x.d.goal*100)+'%"></i></div></div>'+
+        '<button class="claim" data-daily="'+x.d.id+'" '+((!x.done||x.claimed)?"disabled":"")+'>'+(x.claimed?"已领取":x.done?"领取":"未完成")+'</button></div>';
+    }).join("")+'</div>':"");
+  $("dailyToggle").onclick=function(){dailyOpen=!dailyOpen;renderDaily();};
+  var ca=$("dailyClaimAll");
+  if(ca)ca.onclick=function(){
+    claimable.forEach(function(x){save.daily.claimed[x.d.id]=true;});
+    save.coins+=claimSum;persist();sndCoin();confetti(28);
+    toast("今日任务金币到账，+"+claimSum+" 金币！");renderHome();
+  };
+  Array.prototype.forEach.call($("dailyStrip").querySelectorAll("[data-daily]"),function(b){
     b.onclick=function(){
       var d=DAILY_DEFS.filter(function(x){return x.id===b.dataset.daily;})[0];
       if(!d||save.daily.claimed[d.id]||save.daily[d.key]<d.goal)return;
@@ -1013,6 +1196,11 @@ function renderHome(){
       toast("悬赏完成，+"+d.reward+" 金币！");renderHome();
     };
   });
+}
+function renderHome(){
+  var wn=Object.keys(save.wrong).length;
+  $("wrongBadge").textContent=wn;$("wrongBadge").classList.toggle("hidden",wn===0);
+  renderPlayer();renderBookSel();renderUnitSel();renderDiffSel();renderLevels();setRole(selRole);renderDaily();
 }
 
 /* ================= 通用弹窗 ================= */
@@ -1080,7 +1268,7 @@ function openShop(){
 function openImport(){
   var cur=save.custom.map(function(w){return w.en+" | "+w.zh;}).join("\n");
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>📥 导入我的词表</h2>'+
-    '<p class="sub">把课本或老师发的单词粘贴进来，<b>每行一条</b>，格式：<b>英文 | 中文</b>（竖线、逗号、制表符、冒号分隔都可以）。保存后在首页选「我的词表」就能练。</p>'+
+    '<p class="sub">把课本或老师发的单词粘贴进来，<b>每行一条</b>，格式：<b>英文 | 中文</b>（竖线、逗号、制表符、冒号分隔都可以）。保存后练习范围会自动切到「我的词表」，直接开打就能练。</p>'+
     '<textarea id="importText" placeholder="例如：\napple | 苹果\nbanana | 香蕉\nlibrary | 图书馆">'+esc(cur)+'</textarea>'+
     '<button class="primarybtn" id="importSave">保存词表</button>'+
     (save.custom.length?'<button class="ghostbtn" id="importClear">清空我的词表（'+save.custom.length+' 词）</button>':""));
@@ -1099,11 +1287,11 @@ function openImport(){
       seen[en.toLowerCase()]=1;out.push({en:en,zh:zh});
     });
     if(out.length<4){toast("至少要有 4 条「英文 | 中文」才能出题，检查一下格式");return;}
-    save.custom=out;persist();selUnit="custom";renderHome();closeModal();
+    save.custom=out;selUnit="custom";save.selUnit="custom";persist();renderHome();closeModal();
     toast("已保存 "+out.length+" 个词，已选中「我的词表」");
   };
   var clr=m.querySelector("#importClear");
-  if(clr)clr.onclick=function(){save.custom=[];if(selUnit==="custom")selUnit="all";persist();renderHome();closeModal();toast("我的词表已清空");};
+  if(clr)clr.onclick=function(){save.custom=[];if(selUnit==="custom"){selUnit="all";save.selUnit="all";}persist();renderHome();closeModal();toast("我的词表已清空");};
 }
 
 /* ================= 家长设置（密码锁） ================= */
@@ -1171,8 +1359,9 @@ function openParentEditor(){
   };
   m.querySelector("#resetAll").onclick=function(){
     if(this.dataset.arm!=="1"){this.dataset.arm="1";this.textContent="再点一次确认清空（不能恢复）";return;}
-    var pin=save.pin,custom=save.custom,rewards=save.rewards;
+    var pin=save.pin,custom=save.custom,rewards=save.rewards,nick=save.nickname,ava=save.avatar,book=save.selBook;
     save=freshSave();save.pin=pin;save.custom=custom;save.rewards=rewards;
+    save.nickname=nick;save.avatar=ava;save.selBook=book;selUnit="all";selRole="detective";
     persist();closeModal();renderHome();toast("进度已清空");
   };
 }
@@ -1222,35 +1411,176 @@ function checkNickname(raw){
   }
   return{name:name};
 }
+/* ---------- 头像：内置蛋蛋，或拍照/相册图片裁小压缩后存一份 ----------
+   图片头像在存档里只存一份（save.avatar），本机成绩不重复存图，
+   不然几百条成绩会把浏览器存档撑爆；榜单上「我」的行直接用当前头像，
+   上传云端时才把压缩小图带进成绩记录的 avatar 字段。
+   挑战链接只带昵称不带图，链接不会变得老长。 */
+var EGG_AVATARS=[
+ {id:"egg0",name:"侦探蛋",hat:"#ff4fa3",body:"#12c2a0",bg:"linear-gradient(160deg,#9fe3ff,#c9f3e4)",badge:"🔦"},
+ {id:"egg1",name:"影子蛋",hat:"#241058",body:"#5b2ee5",bg:"linear-gradient(160deg,#cdbcf5,#8f7ae0)",badge:"🌙"},
+ {id:"egg2",name:"彩虹蛋",hat:"#ff9d0a",body:"#ff4fa3",bg:"linear-gradient(160deg,#ffe0b8,#ffc4dd)",badge:"🌈"},
+ {id:"egg3",name:"太空蛋",hat:"#2470ff",body:"#123a7e",bg:"linear-gradient(160deg,#b9d4ff,#7fa8f0)",badge:"🚀"},
+ {id:"egg4",name:"糖果蛋",hat:"#ff7ab0",body:"#ffb020",bg:"linear-gradient(160deg,#fff0c4,#ffd9c2)",badge:"🍬"},
+ {id:"egg5",name:"学霸蛋",hat:"#079e7e",body:"#22b8e6",bg:"linear-gradient(160deg,#c9f3e4,#9fe3ff)",badge:"🎧"}];
+function validAvatarData(av){
+  /* 云端来的头像是别人设备写的数据，只认严格格式的小图，其余一律当默认蛋蛋 */
+  return typeof av==="string"&&av.length<=90000&&
+    /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(av);
+}
+function eggAvatarById(id){
+  for(var i=0;i<EGG_AVATARS.length;i++)if(EGG_AVATARS[i].id===id)return EGG_AVATARS[i];
+  return EGG_AVATARS[0];
+}
+function isValidAvatar(av){
+  return validAvatarData(av)||EGG_AVATARS.some(function(e){return e.id===av;});
+}
+function avatarHtml(av,cls){
+  cls=cls||"";
+  if(validAvatarData(av))return '<span class="avatar '+cls+'"><img src="'+av+'" alt=""></span>';
+  var e=eggAvatarById(av);
+  return '<span class="avatar '+cls+'" style="background:'+e.bg+'">'+eggSvg(e.hat,e.body)+
+    '<i class="av-badge">'+e.badge+'</i></span>';
+}
+function processAvatarFile(file,onOk,onErr){
+  if(!file)return;
+  if(file.type&&!/^image\//.test(file.type)){onErr("这不是图片，选一张照片或卡通图吧");return;}
+  if(file.size>25*1024*1024){onErr("这张图太大了（超过 25MB），换一张小一点的");return;}
+  function load(src,cleanup){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+        if(!w||!h)throw new Error("empty");
+        var side=Math.min(w,h),sx=(w-side)/2,sy=(h-side)/2;
+        function make(size,q){
+          var c=document.createElement("canvas");c.width=size;c.height=size;
+          var ctx=c.getContext("2d");
+          ctx.fillStyle="#ffffff";ctx.fillRect(0,0,size,size);
+          ctx.drawImage(img,sx,sy,side,side,0,0,size,size);
+          return c.toDataURL("image/jpeg",q);
+        }
+        var tries=[[128,.84],[128,.72],[112,.68],[96,.6]],out="";
+        for(var i=0;i<tries.length;i++){out=make(tries[i][0],tries[i][1]);if(out.length<=48000)break;}
+        if(cleanup)cleanup();
+        if(!validAvatarData(out)){onErr("这张图压缩后还是太大，换一张简单一点的图吧");return;}
+        onOk(out);
+      }catch(e){if(cleanup)cleanup();onErr("这张图读不出来，换一张 JPG 或 PNG 图片试试");}
+    };
+    img.onerror=function(){if(cleanup)cleanup();onErr("这张图读不出来，换一张 JPG 或 PNG 图片试试");};
+    img.src=src;
+  }
+  if(window.URL&&URL.createObjectURL){
+    var url=URL.createObjectURL(file);
+    load(url,function(){try{URL.revokeObjectURL(url);}catch(e){}});
+  }else{
+    var fr=new FileReader();
+    fr.onload=function(){load(fr.result,null);};
+    fr.onerror=function(){onErr("图片读取失败，再选一次吧");};
+    fr.readAsDataURL(file);
+  }
+}
 function ensureNickname(onDone,onCancel){
   if(save.nickname&&checkNickname(save.nickname).name){onDone(save.nickname);return;}
-  openNicknameModal(onDone,onCancel);
+  openProfileModal(onDone,onCancel);
 }
-function openNicknameModal(onDone,onCancel){
-  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🥚 起个游戏昵称</h2>'+
-    '<p class="sub">排行榜和挑战链接里会显示这个昵称，同学就是靠它认出你的。起个蛋仔风的名字吧，最多 8 个字。<b style="color:#d97c00">不要写真名、学校和电话号码。</b></p>'+
+function openProfileModal(onDone,onCancel){
+  onDone=onDone||function(){};
+  var draftAvatar=isValidAvatar(save.avatar)?save.avatar:"egg0";
+  var uploaded=validAvatarData(draftAvatar)?draftAvatar:"";
+  var statusMsg="",statusBad=false;
+  var r=rankOf(save.xp);
+  var acc=save.stats.answered?Math.round(save.stats.correct/save.stats.answered*100)+"%":"—";
+  var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🥚 我的昵称和头像</h2>'+
+    '<div class="profile-preview"><span id="pfPreview"></span><b id="pfName"></b>'+
+    '<small>排行榜上，同学就是靠这张脸和这个名字认出你的</small></div>'+
+    '<p class="profile-stats">🪙 <b>'+save.coins+' 金币</b> · <b>'+r.name+'</b>（经验 '+save.xp+
+    (r.next?'，距'+r.next[1]+'还差 '+(r.next[0]-save.xp):'，已满级')+'）<br>🏆 '+save.stats.wins+'胜 / '+save.stats.games+'局 · 答对率 '+acc+'</p>'+
+    '<label class="flabel" for="nickIn">昵称（最多 8 个字）</label>'+
     '<input type="text" id="nickIn" maxlength="12" placeholder="例如：闪电小蛋" value="'+esc(save.nickname||"")+'">'+
-    '<div class="chips" style="margin-top:12px">'+NICK_SUGGESTIONS.map(function(n){
+    '<div class="chips pf-chips" style="margin-top:10px">'+NICK_SUGGESTIONS.map(function(n){
       return '<button class="chip" data-nick="'+esc(n)+'">'+esc(n)+'</button>';}).join("")+'</div>'+
-    '<p class="sub" id="nickErr" style="color:#d81b3c;margin:10px 0 0"></p>'+
-    '<button class="primarybtn" id="nickGo">就叫这个 ▶</button>');
+    '<label class="flabel">头像：选一只蛋蛋，或者用自己的图片</label>'+
+    '<div class="egg-grid" id="pfEggs"></div>'+
+    '<div class="uploadrow">'+
+    '<button class="uploadbtn cam" id="pfCam">📷 拍照<small>直接拍一张</small></button>'+
+    '<button class="uploadbtn alb" id="pfAlb">🖼️ 从相册选<small>选卡通图 / 宠物 / 风景</small></button></div>'+
+    '<input type="file" id="pfFileCam" accept="image/*" capture="user" class="hidden">'+
+    '<input type="file" id="pfFileAlb" accept="image/*" class="hidden">'+
+    '<div id="pfStatus" style="margin-top:10px"></div>'+
+    '<div class="privacy-note">💡 温馨提示：头像会显示在同学能看到的排行榜上，建议用卡通图、宠物或风景，<b>不要用真实照片</b>；昵称也别写真名、学校和电话号码。</div>'+
+    '<p class="sub" id="nickErr" style="color:#d81b3c;margin:10px 0 0;font-weight:800"></p>'+
+    '<button class="primarybtn profile-save" id="nickGo">保存昵称和头像 ✓</button>');
   var inp=m.querySelector("#nickIn");
+  function renderPreview(){
+    m.querySelector("#pfPreview").innerHTML=avatarHtml(draftAvatar,"xl");
+    m.querySelector("#pfName").textContent=inp.value.trim()||"你的昵称";
+  }
+  function renderEggs(){
+    m.querySelector("#pfEggs").innerHTML=EGG_AVATARS.map(function(e){
+      return '<button class="eggopt'+(draftAvatar===e.id?" on":"")+'" data-egg="'+e.id+'" aria-label="'+e.name+'">'+
+        avatarHtml(e.id)+e.name+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(m.querySelectorAll("[data-egg]"),function(b){
+      b.onclick=function(){
+        draftAvatar=b.dataset.egg;statusMsg="";beep(990,.07,"sine",.06);
+        renderPreview();renderEggs();renderStatus();
+      };
+    });
+  }
+  function renderStatus(){
+    var box=m.querySelector("#pfStatus"),html="";
+    if(statusMsg)html+='<p class="sub" style="margin:0;font-weight:800;color:'+(statusBad?"#d81b3c":"#07876a")+'">'+esc(statusMsg)+'</p>';
+    else if(validAvatarData(draftAvatar))html+='<p class="sub" style="margin:0;font-weight:800;color:#07876a">✓ 正在用你上传的图片（已裁成正方形小图，约 '+Math.max(1,Math.round(draftAvatar.length*3/4/1024))+' KB）</p>';
+    if(uploaded&&draftAvatar!==uploaded)
+      html+='<button class="smallbtn" id="pfBackImg" style="margin-top:6px">🖼️ 换回我上传的图片</button>';
+    box.innerHTML=html;
+    var bk=m.querySelector("#pfBackImg");
+    if(bk)bk.onclick=function(){draftAvatar=uploaded;statusMsg="";renderPreview();renderEggs();renderStatus();};
+  }
+  function handleFile(input){
+    var file=input.files&&input.files[0];
+    input.value="";
+    if(!file)return;
+    statusMsg="正在把图片裁成头像…";statusBad=false;renderStatus();
+    processAvatarFile(file,function(dataUrl){
+      uploaded=dataUrl;draftAvatar=dataUrl;
+      statusMsg="✓ 头像做好了！已裁成正方形小图（约 "+Math.max(1,Math.round(dataUrl.length*3/4/1024))+" KB），点下面保存就行";
+      statusBad=false;sndCoin();renderPreview();renderEggs();renderStatus();
+    },function(msg){
+      statusMsg=msg;statusBad=true;sndWrong();renderStatus();
+    });
+  }
+  m.querySelector("#pfCam").onclick=function(){m.querySelector("#pfFileCam").click();};
+  m.querySelector("#pfAlb").onclick=function(){m.querySelector("#pfFileAlb").click();};
+  m.querySelector("#pfFileCam").onchange=function(){handleFile(this);};
+  m.querySelector("#pfFileAlb").onchange=function(){handleFile(this);};
+  inp.oninput=renderPreview;
   Array.prototype.forEach.call(m.querySelectorAll("[data-nick]"),function(b){
-    b.onclick=function(){inp.value=b.dataset.nick;beep(990,.07,"sine",.06);};});
+    b.onclick=function(){inp.value=b.dataset.nick;beep(990,.07,"sine",.06);renderPreview();};});
   m.querySelector("#mClose").onclick=function(){closeModal();if(onCancel)onCancel();};
   m.querySelector("#nickGo").onclick=function(){
-    var r=checkNickname(inp.value);
-    if(r.err){m.querySelector("#nickErr").textContent=r.err;sndWrong();return;}
-    var old=save.nickname;
-    save.nickname=r.name;
-    /* 以前没昵称时记的本机成绩（叫「我」）和改名前的成绩，一起换成新昵称 */
-    save.localScores.forEach(function(s){if(s.name==="我"||s.name===old)s.name=r.name;});
-    save.pendingScores.forEach(function(s){if(s.name==="我"||s.name===old)s.name=r.name;});
-    persist();sndCoin();confetti(20);
-    closeModal();onDone(r.name);
+    var res=checkNickname(inp.value);
+    if(res.err){m.querySelector("#nickErr").textContent=res.err;sndWrong();return;}
+    var old=save.nickname,oldAvatar=save.avatar;
+    save.nickname=res.name;save.avatar=draftAvatar;
+    /* 以前没昵称时记的本机成绩（叫「我」）和改名前的成绩，一起换成新昵称；
+       图片头像不往每条成绩里抄（防存档撑爆），榜单上我的行直接用当前头像 */
+    var scoreAvatar=validAvatarData(draftAvatar)?"":draftAvatar;
+    save.localScores.forEach(function(sc){if(sc.name==="我"||sc.name===old){sc.name=res.name;sc.avatar=scoreAvatar;}});
+    save.pendingScores.forEach(function(sc){if(sc.name==="我"||sc.name===old){sc.name=res.name;sc.avatar=scoreAvatar;}});
+    if(!persist()){
+      save.nickname=old;save.avatar=oldAvatar;persist();
+      m.querySelector("#nickErr").textContent="这台设备的浏览器存档满了，头像没存下。换一只内置蛋蛋，或者让家长清理一下浏览器空间再试。";
+      sndWrong();return;
+    }
+    sndCoin();confetti(22);closeModal();
+    toast("🥚 设好了！"+res.name+"，排行榜上见！");
+    onDone(res.name);
   };
-  setTimeout(function(){try{inp.focus();}catch(e){}},80);
+  renderPreview();renderEggs();renderStatus();
 }
+function openNicknameModal(onDone,onCancel){openProfileModal(onDone,onCancel);}
 
 /* ---------- 挑战链接编码/解码 ---------- */
 function b64urlEncode(str){
@@ -1274,6 +1604,7 @@ function challengeableUnit(id){
   return id==="all"||!!findUnit(resolveUnitKey(id,save.selBook));
 }
 function makeChallengeLink(c){
+  /* 只带昵称不带头像图：图片塞进链接会变得老长，微信里还容易被截断 */
   var payload={v:2,seed:c.seed>>>0,level:c.level,diff:c.diff,unit:c.unit,book:c.book||"grade7-upper",role:c.role||"detective",
     name:c.name,score:c.score,stars:c.stars||0,ts:Date.now()};
   return location.href.split("#")[0]+"#challenge="+b64urlEncode(JSON.stringify(payload));
@@ -1310,9 +1641,7 @@ function renderChallengeBanner(){
     '<div class="vs-banner-btns"><button class="vs-accept" id="vsAccept">⚔️ 接受挑战</button>'+
     '<button class="vs-later" id="vsLater">先看看</button></div></div></div>';
   $("vsAccept").onclick=function(){
-    save.selBook=c.book;persist();selUnit=c.unit;selRole=c.role;renderHome();
-    $("roleDetective").classList.toggle("on",c.role==="detective");
-    $("roleShadow").classList.toggle("on",c.role==="shadow");
+    save.selBook=c.book;selUnit=c.unit;save.selUnit=c.unit;selRole=c.role;save.selRole=c.role;persist();renderHome();
     beep(880,.08,"sine",.06);confetti(26);
     startGame(c.unit,{seed:c.seed,level:c.level,diff:c.diff,role:c.role,challenge:c,book:c.book});
   };
@@ -1321,16 +1650,28 @@ function renderChallengeBanner(){
 function eggSvg(hat,body){
   return '<svg viewBox="0 0 60 72" aria-hidden="true"><path d="M30 6 C44 6 52 28 52 42 C52 58 42 66 30 66 C18 66 8 58 8 42 C8 28 16 6 30 6Z" fill="#fff6e8" stroke="#fff" stroke-width="2.5"/><path d="M8 44 C18 52 42 52 52 44 C51 58 42 66 30 66 C18 66 9 58 8 44Z" fill="'+body+'"/><path d="M13 20 a20 17 0 0 1 34 0Z" fill="'+hat+'"/><rect x="30" y="15" width="26" height="6" rx="3" fill="'+hat+'" stroke="#fff"/><ellipse cx="22" cy="34" rx="5.5" ry="7" fill="#fff"/><ellipse cx="39" cy="34" rx="5.5" ry="7" fill="#fff"/><circle cx="24" cy="35" r="3.2" fill="#241058"/><circle cx="41" cy="35" r="3.2" fill="#241058"/><ellipse cx="15" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><ellipse cx="46" cy="43" rx="5" ry="3.4" fill="#ff9db8"/><path d="M24 44 q6 5 12 0" stroke="#b3541e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
 }
+function playerStripHtml(subText){
+  return '<div class="player-strip">'+avatarHtml(save.avatar)+
+    '<div class="grow"><b>'+(save.nickname?esc(save.nickname):"还没起昵称")+'</b>'+
+    '<small>'+subText+'</small></div>'+
+    '<button class="smallbtn" id="stripProfileBtn">✎ '+(save.nickname?"设置":"设置昵称头像")+'</button></div>';
+}
+function bindPlayerStrip(m,back){
+  var b=m.querySelector("#stripProfileBtn");
+  if(b)b.onclick=function(){openProfileModal(function(){renderHome();back();},back);};
+}
 function openChallengeLink(c,onBack){
   var link=makeChallengeLink(c),L=LEVELS[c.level-1],d=DIFFS[c.diff];
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>⚔️ 挑战链接做好了！</h2>'+
     '<p class="sub">第'+c.level+'关「'+L.name+'」· '+d.icon+" "+diffName(d)+' · '+esc(bookLabel(c.book||save.selBook)+' · '+unitLabel(c.unit,c.book))+
     '，你的分数 <b style="color:#d97c00">'+c.score+' 分</b>已经藏在链接里。复制下来发微信给同学，他打开就能打<b>和你一模一样的一套题</b>，打完当场比输赢。不用注册账号。</p>'+
+    playerStripHtml("链接里带的是这个昵称，头像不进链接，免得链接太长")+
     '<textarea id="vsLink" readonly rows="3" style="min-height:76px;font-size:12.5px;word-break:break-all">'+esc(link)+'</textarea>'+
     '<button class="primarybtn" id="vsCopy">📋 复制挑战链接</button>'+
     '<p class="sub" id="vsCopyTip" style="text-align:center;margin-top:10px">复制好后，打开微信粘贴发给同学就行</p>'+
     '<button class="ghostbtn" id="vsBack">返回</button>');
   function back(){closeModal();if(onBack)onBack();}
+  bindPlayerStrip(m,function(){openChallengeLink(c,onBack);});
   m.querySelector("#mClose").onclick=back;
   m.querySelector("#vsBack").onclick=back;
   m.querySelector("#vsCopy").onclick=function(){
@@ -1349,7 +1690,7 @@ function openChallengeLink(c,onBack){
 }
 function openChallengeHome(){
   if(!challengeableUnit(selUnit)){
-    toast("挑战要用课本词表，同学那边才有同一套题。先在「选练习范围」选一个单元或全册混合");
+    toast("挑战要用课本词表，同学那边才有同一套题。先在练习范围下拉框里选一个单元或全册混合");
     return;
   }
   var L=LEVELS[save.selLevel-1],d=DIFFS[save.selDiff];
@@ -1357,7 +1698,9 @@ function openChallengeHome(){
     '<p class="sub">你先打一局，打完游戏会把<b>这局的题目和你的分数</b>藏进一个链接。把链接发微信给同学，他打开打同一套题，当场比谁分高。不用服务器，不用注册。</p>'+
     '<div class="cluebox">这一局按你首页选的来：<br>🗺️ 第'+L.n+'关「'+L.name+'」　'+d.icon+" "+diffName(d)+'<br>📚 '+esc(bookLabel(save.selBook)+' · '+unitLabel(selUnit,save.selBook))+'　🎭 '+(selRole==="detective"?"好蛋侦探":"隐藏影子")+
     '<br><span style="color:var(--muted);font-size:13px">想换关卡/难度，关掉这里在首页重新选就行。</span></div>'+
+    playerStripHtml("同学在挑战页看到的就是这个昵称")+
     '<button class="primarybtn" id="vsStart">⚔️ 开始挑战局</button>');
+  bindPlayerStrip(m,openChallengeHome);
   m.querySelector("#mClose").onclick=closeModal;
   m.querySelector("#vsStart").onclick=function(){
     ensureNickname(function(){
@@ -1462,7 +1805,10 @@ function flushPendingScores(){
     batch.forEach(function(s){
       chain=chain.then(function(){
         return col.add({name:s.name,score:s.score,level:s.level,diff:s.diff,stars:s.stars,
-          time:s.time,correct:s.correct,answered:s.answered,unit:s.unit,book:s.book||"grade7-upper",ts:s.ts});
+          time:s.time,correct:s.correct,answered:s.answered,unit:s.unit,book:s.book||"grade7-upper",ts:s.ts,
+          /* 头像在上传这一刻带上：用的是最新头像，图片也已经是压缩小图 */
+          avatar:(s.name===save.nickname&&isValidAvatar(save.avatar))?save.avatar:
+                 (isValidAvatar(s.avatar)?s.avatar:"")});
       }).then(function(){
         save.pendingScores=save.pendingScores.filter(function(x){return x!==s&&x.ts!==s.ts;});
         persist();
@@ -1488,11 +1834,12 @@ function fetchCloudScores(level,diff){
 }
 
 /* ---------- 排行榜界面 ---------- */
-function dedupeScores(list){
+function dedupeScores(list,perPerson){
   var best={};
-  list.forEach(function(s){
-    var k=s.name+"|"+(s.book||"grade7-upper")+"|"+s.level+"|"+s.diff;
-    if(!best[k]||s.score>best[k].score||(s.score===best[k].score&&s.time<best[k].time))best[k]=s;
+  list.forEach(function(sc){
+    /* 云端榜每人一行只留最高分，排位一眼看清；本机榜留每关每难度的最佳 */
+    var k=perPerson?sc.name:sc.name+"|"+(sc.book||"grade7-upper")+"|"+sc.level+"|"+sc.diff;
+    if(!best[k]||sc.score>best[k].score||(sc.score===best[k].score&&sc.time<best[k].time))best[k]=sc;
   });
   return Object.keys(best).map(function(k){return best[k];})
     .sort(function(a,b){return b.score-a.score||a.time-b.time;}).slice(0,50);
@@ -1501,93 +1848,121 @@ function fmtDate(ts){
   var d=new Date(ts);if(isNaN(d))return "";
   return (d.getMonth()+1)+"月"+d.getDate()+"日";
 }
-var boardFilter={level:0,diff:"",book:""};
+/* v2.1：点开直接就是总榜，册别/关卡难度收成两个下拉框，改了即时换榜 */
 function openLeaderboard(){
   var cloud=cloudConfigured();
+  var filter={book:"",scope:"all"}; /* 每次打开都先给总榜，不用先选再看 */
+  var allScores=null,isCloudData=false;
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🏆 排行榜</h2>'+
-    '<p class="sub" id="boardMode">'+(cloud?
-      "云端排行榜：和同学比同一关的最高分。每人每关每难度只留最好的一次。":
-      "现在是<b>本机成绩榜</b>，只记这台设备上的通关。家长开通云排行榜后，就能和同学一起比，旧成绩也会自动补传。")+'</p>'+
-    '<div class="chips" id="boardBooks" style="margin-bottom:8px"></div>'+
-    '<div class="chips" id="boardLevels" style="margin-bottom:8px"></div>'+
-    '<div class="chips" id="boardDiffs"></div>'+
-    '<div id="boardBody" style="margin-top:12px"><p class="sub">正在加载…</p></div>'+
-    '<div class="vs-board-foot"><span id="boardNick"></span>'+
-    '<button class="smallbtn" id="boardNickBtn"></button>'+
+    '<p class="sub" id="boardMode" style="margin-bottom:2px">'+(cloud?
+      "云端总榜：和同学比最高分，每人一行。":
+      "本机成绩榜：这台设备上每关最好的一次。家长开通云排行榜后自动切换，旧成绩和头像会一起补传。")+'</p>'+
+    '<div class="board-filters">'+
+    '<select id="boardBook" aria-label="按册别看榜"><option value="">📚 全部册别</option>'+
+      BOOK_SELS.map(function(b){return '<option value="'+b.id+'">'+b.icon+' '+b.label+'</option>';}).join("")+'</select>'+
+    '<select id="boardScope" aria-label="按关卡或难度看榜"><option value="all">🌈 总榜</option>'+
+      '<optgroup label="按关卡">'+LEVELS.map(function(L){
+        return '<option value="level:'+L.n+'">'+L.icon+' 第'+L.n+'关 '+L.name+'</option>';}).join("")+'</optgroup>'+
+      '<optgroup label="按难度">'+["easy","normal","hard"].map(function(id){
+        return '<option value="diff:'+id+'">'+DIFFS[id].icon+' '+diffName(DIFFS[id])+'</option>';}).join("")+'</optgroup>'+
+    '</select></div>'+
+    '<div class="my-strip" id="boardMine"></div>'+
+    '<div id="boardBody"><p class="sub">正在加载榜单…</p></div>'+
+    '<div class="vs-board-foot"><span id="boardNote">想换个榜看看，调上面两个下拉框就行。</span>'+
     (cloud?'<button class="smallbtn" id="boardRefresh">🔄 刷新</button>':"")+'</div>',true);
   m.querySelector("#mClose").onclick=closeModal;
-  function nickLine(){
-    m.querySelector("#boardNick").textContent=save.nickname?("🥚 我的昵称："+save.nickname):"还没起昵称，通关成绩先记作「我」";
-    m.querySelector("#boardNickBtn").textContent=save.nickname?"改昵称":"起昵称";
+  function isMine(sc){
+    return save.nickname?sc.name===save.nickname:sc.name==="我";
   }
-  nickLine();
-  m.querySelector("#boardNickBtn").onclick=function(){
-    openNicknameModal(function(){openLeaderboard();},openLeaderboard);
-  };
-  function chips(){
-    var bh='<button class="chip'+(boardFilter.book===""?" on":"")+'" data-bb="">全部册别</button>';
-    BOOK_SELS.forEach(function(b){
-      bh+='<button class="chip'+(boardFilter.book===b.id?" on":"")+'" data-bb="'+b.id+'">'+b.icon+" "+b.label+'</button>';
-    });
-    m.querySelector("#boardBooks").innerHTML=bh;
-    Array.prototype.forEach.call(m.querySelectorAll("[data-bb]"),function(b){
-      b.onclick=function(){boardFilter.book=b.dataset.bb;chips();load();};});
-    var lh='<button class="chip'+(boardFilter.level===0?" on":"")+'" data-bl="0">🌈 总榜</button>';
-    LEVELS.forEach(function(L){
-      lh+='<button class="chip'+(boardFilter.level===L.n?" on":"")+'" data-bl="'+L.n+'">'+L.icon+' 第'+L.n+'关</button>';
-    });
-    m.querySelector("#boardLevels").innerHTML=lh;
-    var dh='<button class="chip'+(boardFilter.diff===""?" on":"")+'" data-bd="">全部难度</button>';
-    ["easy","normal","hard"].forEach(function(id){
-      dh+='<button class="chip'+(boardFilter.diff===id?" on":"")+'" data-bd="'+id+'">'+DIFFS[id].icon+" "+DIFFS[id].name+'</button>';
-    });
-    m.querySelector("#boardDiffs").innerHTML=dh;
-    Array.prototype.forEach.call(m.querySelectorAll("[data-bl]"),function(b){
-      b.onclick=function(){boardFilter.level=+b.dataset.bl;chips();load();};});
-    Array.prototype.forEach.call(m.querySelectorAll("[data-bd]"),function(b){
-      b.onclick=function(){boardFilter.diff=b.dataset.bd;chips();load();};});
+  function scoreWhere(sc){
+    return bookLabel(sc.book||"grade7-upper")+' · 第'+sc.level+'关「'+LEVELS[sc.level-1].name+'」· '+DIFFS[sc.diff].name;
   }
-  function rows(list,isCloud){
-    var body=m.querySelector("#boardBody");if(!body)return;
-    var f=list.filter(function(s){
-      return (!boardFilter.level||s.level===boardFilter.level)&&
-             (!boardFilter.diff||s.diff===boardFilter.diff)&&
-             (!boardFilter.book||(s.book||"grade7-upper")===boardFilter.book);
+  function renderMine(top){
+    var box=m.querySelector("#boardMine");if(!box)return;
+    var line;
+    if(!save.nickname){
+      line='<b>还没起昵称</b><small>设好昵称和头像，榜单上同学一眼就能认出你</small>';
+    }else if(!top){
+      line='<b>'+esc(save.nickname)+'</b><small>正在看你的排名…</small>';
+    }else{
+      var idx=-1;
+      for(var i=0;i<top.length;i++)if(isMine(top[i])){idx=i;break;}
+      if(idx>=0){
+        var sc=top[idx];
+        line='<b>'+esc(save.nickname)+' <span class="my-rank-num">'+
+          (isCloudData?("第 "+(idx+1)+" 名"):"最佳 "+sc.score+" 分")+'</span></b>'+
+          '<small>'+(isCloudData?(sc.score+" 分 · "):"")+esc(scoreWhere(sc))+
+          (sc.stars?' · '+"★".repeat(sc.stars):"")+'</small>';
+      }else{
+        line='<b>'+esc(save.nickname)+'</b><small>这个榜上还没有你，通关一局就上榜！</small>';
+      }
+    }
+    box.innerHTML=avatarHtml(save.avatar)+'<div class="grow">'+line+'</div>'+
+      '<button class="smallbtn" id="boardProfileBtn">✎ '+(save.nickname?"设置":"设置昵称头像")+'</button>';
+    m.querySelector("#boardProfileBtn").onclick=function(){
+      openProfileModal(function(){renderHome();openLeaderboard();},openLeaderboard);
+    };
+  }
+  function currentTop(){
+    if(!allScores)return null;
+    var f=allScores.filter(function(sc){
+      if(filter.book&&(sc.book||"grade7-upper")!==filter.book)return false;
+      if(filter.scope.indexOf("level:")===0)return sc.level===+filter.scope.slice(6);
+      if(filter.scope.indexOf("diff:")===0)return sc.diff===filter.scope.slice(5);
+      return true;
     });
-    var top=dedupeScores(f);
+    return dedupeScores(f,isCloudData);
+  }
+  function draw(){
+    var top=currentTop(),body=m.querySelector("#boardBody");
+    renderMine(top);
+    if(!top||!body)return;
     if(!top.length){
-      body.innerHTML='<p class="sub" style="text-align:center;padding:18px 0">这个榜还空着 🥚<br>通关一局，你就是第一名！</p>';
+      var isTotal=!filter.book&&filter.scope==="all";
+      body.innerHTML='<div class="board-empty"><div class="be-ico">🥚</div><p>'+
+        (isTotal?"榜单还空着，第一名的位置等着你！<br>通关一局，成绩就会记到这里。":
+                 "这个榜还空着，换个榜看看，或者去打一局拿下第一名。")+'</p>'+
+        (isTotal?"":'<button class="smallbtn" id="boardAll">🌈 回到总榜</button> ')+
+        '<button class="smallbtn amber" id="boardPlay">🚀 去闯一关</button></div>';
+      var ba=m.querySelector("#boardAll");
+      if(ba)ba.onclick=function(){
+        filter={book:"",scope:"all"};
+        m.querySelector("#boardBook").value="";m.querySelector("#boardScope").value="all";draw();
+      };
+      m.querySelector("#boardPlay").onclick=closeModal;
       return;
     }
     var medals=["🥇","🥈","🥉"];
-    body.innerHTML=top.map(function(s,i){
-      var mine=isCloud&&save.nickname&&s.name===save.nickname;
+    body.innerHTML=top.map(function(sc,i){
+      var mine=isMine(sc);
       return '<div class="vs-row'+(mine?" mine":"")+(i<3?" top"+(i+1):"")+'">'+
         '<div class="vs-rank">'+(medals[i]||(i+1))+'</div>'+
-        '<div class="vs-who"><b>'+esc(s.name)+(mine?' <span class="vs-me">我</span>':"")+'</b>'+
-        '<small>'+esc(bookLabel(s.book||"grade7-upper"))+' · 第'+s.level+'关「'+LEVELS[s.level-1].name+'」· '+DIFFS[s.diff].name+
-        ' · ⏱ '+fmtTime(s.time)+' · '+fmtDate(s.ts)+'</small></div>'+
-        '<div class="vs-pts"><b>'+s.score+'</b><small>'+("★".repeat(s.stars||0)||"—")+'</small></div></div>';
+        avatarHtml(mine?save.avatar:sc.avatar)+
+        '<div class="vs-who"><b>'+esc(sc.name)+(mine&&isCloudData?' <span class="vs-me">我</span>':"")+'</b>'+
+        '<small>'+esc(scoreWhere(sc))+' · ⏱ '+fmtTime(sc.time)+' · '+fmtDate(sc.ts)+'</small></div>'+
+        '<div class="vs-pts"><b>'+sc.score+'</b><small>'+("★".repeat(sc.stars||0)||"—")+'</small></div></div>';
     }).join("");
   }
+  m.querySelector("#boardBook").onchange=function(){filter.book=this.value;draw();};
+  m.querySelector("#boardScope").onchange=function(){filter.scope=this.value;draw();};
   function load(){
-    if(!cloud){rows(save.localScores.slice(),false);return;}
-    var body=m.querySelector("#boardBody");
-    body.innerHTML='<p class="sub">正在连云排行榜…</p>';
+    if(!cloud){allScores=save.localScores.slice();isCloudData=false;draw();return;}
+    allScores=null;renderMine(null);
+    m.querySelector("#boardBody").innerHTML='<p class="sub">正在连云排行榜…</p>';
     flushPendingScores().then(function(){
-      return fetchCloudScores(boardFilter.level,boardFilter.diff);
+      return fetchCloudScores(0,""); /* 一次拉回，之后换下拉框不用再等网络 */
     }).then(function(list){
       if(!document.body.contains(m))return;
-      rows(list,true);
+      allScores=list;isCloudData=true;draw();
     }).catch(function(){
       if(!document.body.contains(m))return;
       m.querySelector("#boardMode").innerHTML="云排行榜暂时连不上，先看<b>本机成绩榜</b>。检查网络后点「刷新」再试，成绩不会丢。";
-      rows(save.localScores.slice(),false);
+      allScores=save.localScores.slice();isCloudData=false;draw();
     });
   }
   var rb=m.querySelector("#boardRefresh");
   if(rb)rb.onclick=load;
-  chips();load();
+  load();
 }
 
 /* ================= 游戏引擎 ================= */
@@ -2402,8 +2777,10 @@ function settle(win,reason){
         save.unlockedLevel=G.level.n+1;newUnlock=true;
       }
       /* 通关成绩先记本机榜；有昵称就进待传队列，云端配好/有网时自动上传 */
+      /* 内置蛋蛋记下是哪只；图片头像只存档里存一份，上传云端时才带小图 */
       myScore={name:save.nickname||"我",score:G.score,level:G.level.n,diff:G.diff.id,stars:stars,
-        time:usedTime,correct:G.correct,answered:G.answered,unit:G.poolId,book:G.book,ts:Date.now()};
+        time:usedTime,correct:G.correct,answered:G.answered,unit:G.poolId,book:G.book,ts:Date.now(),
+        avatar:validAvatarData(save.avatar)?"":(save.avatar||"")};
       recordLocalScore(myScore);
       if(save.nickname)queueScore(myScore);
     }
@@ -2422,10 +2799,10 @@ function settle(win,reason){
     else if(mine<c.score){verdict="💪 就差一点！";sub=esc(c.name)+" 高你 "+(c.score-mine)+" 分。错词本里复习一下，再来一局反超他！";}
     else{verdict="🤝 平局！";sub="一模一样的分，你们是约好的吧？再来一局分胜负！";}
     return '<div class="vs-compare">'+
-      '<div class="vs-side'+(mine>=c.score?" winner":" loser")+'"><div class="vs-egg">'+eggSvg("#ff4fa3","#12c2a0")+'</div>'+
+      '<div class="vs-side'+(mine>=c.score?" winner":" loser")+'">'+avatarHtml(save.avatar)+
       '<b>'+esc(save.nickname||"我")+'</b><div class="vs-num">'+mine+'</div><small>我的分数'+(stars?" · "+"★".repeat(stars):"")+'</small></div>'+
       '<div class="vs-mid">VS</div>'+
-      '<div class="vs-side'+(c.score>mine?" winner":" loser")+'"><div class="vs-egg">'+eggSvg("#2470ff","#7b3cff")+'</div>'+
+      '<div class="vs-side'+(c.score>mine?" winner":" loser")+'">'+avatarHtml("egg3")+
       '<b>'+esc(c.name)+'</b><div class="vs-num">'+c.score+'</div><small>他的分数'+(c.stars?" · "+"★".repeat(c.stars):"")+'</small></div></div>'+
       '<p class="sub" style="text-align:center;font-size:17px;font-weight:900;color:#d97c00;margin-bottom:2px">'+verdict+'</p>'+
       '<p class="sub" style="text-align:center">'+sub+'</p>';
@@ -2433,14 +2810,30 @@ function settle(win,reason){
   function uploadLine(){
     if(!win)return "";
     if(uploadState==="nonick")
-      return '<p class="sub" style="text-align:center">这局已记到本机排行榜。起个昵称，就能和同学一起排名。</p>'+
-        '<button class="ghostbtn" id="nickScoreBtn">🥚 起昵称，上排行榜</button>';
+      return '<p class="sub" style="text-align:center;margin-bottom:6px">这局已记到本机排行榜。设好昵称头像，就能和同学一起排名。</p>'+
+        '<p style="text-align:center;margin:0"><button class="smallbtn amber" id="nickScoreBtn">🥚 设置昵称头像，上排行榜</button></p>';
     if(uploadState==="ok")return '<p class="sub" style="text-align:center;color:#07876a">🏆 成绩已上传云排行榜！</p>';
     if(uploadState==="fail")return '<p class="sub" style="text-align:center;color:#b95e00">成绩已存在本机，云端暂时连不上，下次打开游戏会自动补传，不用担心。</p>';
     if(uploadState==="local")return '<p class="sub" style="text-align:center">🏆 已记到本机排行榜。家长开通云排行榜后，成绩会自动补传，就能和同学比了。</p>';
     return '<p class="sub" style="text-align:center" id="uploadLine">🏆 正在把成绩记上排行榜…</p>';
   }
 
+  /* 结算页最多三键：通关能进下一关时它当主按钮，不然主按钮是再来一局 */
+  function actionsHtml(){
+    var again='<button class="%CLS%" id="againBtn">'+(G.challenge?"再来一局（还是这套题）▶":"↻ 再来一局")+'</button>';
+    var primary,second=[];
+    if(hasNext){
+      primary='<button class="primarybtn" id="nextLevelBtn">▶ 下一关：第'+(G.level.n+1)+'关「'+LEVELS[G.level.n].name+'」</button>';
+      if(!canDuel)second.push(again.replace("%CLS%","ghostbtn"));
+    }else{
+      primary=again.replace("%CLS%","primarybtn");
+    }
+    if(canDuel)second.push('<button class="ghostbtn" id="duelMakeBtn">⚔️ '+
+      (G.challenge?"回敬他：生成我的挑战":"发挑战给同学")+'</button>');
+    second.push('<button class="ghostbtn" id="homeBtn">🏠 回首页</button>');
+    return '<div class="settle-actions">'+primary+
+      '<div class="settle-row'+(second.length===1?" single":"")+'">'+second.join("")+'</div></div>';
+  }
   function render(){
     var m=openModal('<h2 style="text-align:center;font-size:29px">'+(win?"🏆 通关啦！":"💀 失败")+'</h2>'+
       (win?'<div style="text-align:center;font-size:38px;letter-spacing:8px;color:#d97c00;text-shadow:0 3px 10px rgba(0,0,0,.4)">'+
@@ -2458,11 +2851,7 @@ function settle(win,reason){
       '<div><b>'+acc+'%</b><span>正确率</span></div>'+
       '<div><b>×'+G.bestCombo+'</b><span>最高连对</span></div></div>'+
       '<p class="sub" style="text-align:center">当前段位：<b style="color:var(--cyan)">'+rankOf(save.xp).name+'</b> · 金币共 '+save.coins+'，去小卖部看看能换什么。</p>'+
-      uploadLine()+
-      (canDuel?'<button class="primarybtn" id="duelMakeBtn">⚔️ '+(G.challenge?"生成我的挑战链接（回敬他）":"生成好友挑战，发微信给同学")+'</button>':"")+
-      (hasNext?'<button class="'+(canDuel?"ghostbtn":"primarybtn")+'" id="nextLevelBtn">▶ 下一关：第'+(G.level.n+1)+'关「'+LEVELS[G.level.n].name+'」</button>':"")+
-      '<button class="'+((hasNext||canDuel)?"ghostbtn":"primarybtn")+'" id="againBtn">'+(G.challenge?"再来一局（还是这套题）▶":"再来一局 ▶")+'</button>'+
-      '<button class="ghostbtn" id="homeBtn">回首页选关</button>');
+      uploadLine()+actionsHtml());
     var ns=m.querySelector("#nickScoreBtn");
     if(ns)ns.onclick=function(){
       ensureNickname(function(name){
@@ -2484,7 +2873,8 @@ function settle(win,reason){
       var pid=G.poolId,diff=G.diff.id,role=G.role,n=G.level.n+1,bk=G.book;closeModal();
       startGame(pid,{level:n,diff:diff,role:role,book:bk});
     };
-    m.querySelector("#againBtn").onclick=function(){
+    var ag=m.querySelector("#againBtn");
+    if(ag)ag.onclick=function(){
       var pid=G.poolId,c=G.challenge,run=G.challengeRun;
       var o=c?{seed:c.seed,level:c.level,diff:c.diff,role:c.role,challenge:c,book:c.book}
              :{level:G.level.n,diff:G.diff.id,role:G.role,challengeRun:run,book:G.book};
@@ -2934,12 +3324,11 @@ document.addEventListener("gesturestart",function(e){e.preventDefault();});
 
 /* ================= 初始化 ================= */
 loadSave();
+restoreSelections(); /* 上次选的课本/范围/关卡/难度/身份都还在 */
 renderHome();
 bindControls();
-$("roleDetective").onclick=function(){selRole="detective";
-  $("roleDetective").classList.add("on");$("roleShadow").classList.remove("on");};
-$("roleShadow").onclick=function(){selRole="shadow";
-  $("roleShadow").classList.add("on");$("roleDetective").classList.remove("on");};
+$("roleDetective").onclick=function(){setRole("detective");persist();beep(880,.06,"sine",.05);};
+$("roleShadow").onclick=function(){setRole("shadow");persist();beep(660,.06,"sine",.05);};
 $("startBtn").onclick=function(){beep(880,.08,"sine",.06);confetti(22);startGame(selUnit);};
 $("testSpeakBtn").onclick=function(){unlockAudio();speak("hello");toast("🔊 正在播放示例词：hello");};
 $("wrongBtn").onclick=openWrong;
