@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<!-- v3.2：整句发音走百度翻译 TTS，它会拦外站 Referer（带腾讯云/GitHub 来源就回空音频），
+     所以整页默认不带 Referer。云排行榜请求在 cloudFetch 里单独恢复默认策略，不受影响。 -->
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <title>七年级英语单词大冒险</title>
 <style>
@@ -224,6 +227,23 @@ label.flabel{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
 transform:translateX(-50%) translateY(20px);background:linear-gradient(90deg,#7b3cff,#ff4fa3);border:2px solid #fff;color:#fff;
 padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* v3.2 发音播放中状态 + 失败重试条（失败绝不静默，条上不写题目内容，免得漏答案） */
+button.speaking{filter:brightness(1.16);animation:speakpulse .7s ease-in-out infinite alternate}
+@keyframes speakpulse{from{box-shadow:0 0 0 0 rgba(46,230,255,.65)}to{box-shadow:0 0 0 9px rgba(46,230,255,0)}}
+.lr-speaker.speaking{animation:speakpulse .7s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){button.speaking{animation:none}}
+#speakFail{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translateX(-50%) translateY(140%);transition:transform .28s;z-index:120;width:min(480px,94vw);
+background:#fff;color:#37265e;border:3px solid #ff8fb2;border-radius:22px;padding:13px 15px;
+box-shadow:0 16px 40px rgba(20,0,60,.5);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+#speakFail.show{transform:translateX(-50%) translateY(0)}
+#speakFail p{margin:0;font-size:14.5px;font-weight:900;line-height:1.55;text-align:center;flex:1 1 100%}
+#speakFail p small{display:block;font-weight:700;color:#6a5c94;font-size:12.5px}
+#speakRetry{background:linear-gradient(145deg,#00b8d9,#2470ff);border:2px solid rgba(255,255,255,.55);color:#fff;
+border-radius:999px;padding:10px 22px;font-size:15px;font-weight:900;min-height:46px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#speakRetry:active{transform:translateY(3px);box-shadow:none}
+#speakFailClose{background:#f1eaff;border:2px solid #d8c8ff;color:#6a5c94;border-radius:999px;
+padding:10px 16px;font-size:14px;font-weight:900;min-height:46px}
 .reward-edit{display:grid;grid-template-columns:1fr 92px 44px;gap:8px;margin-bottom:8px}
 .reward-edit input{min-height:46px}
 .delbtn{background:rgba(255,71,87,.3);border:2px solid #ff8b98;color:#ffe0e4;border-radius:12px;font-size:16px;min-height:46px}
@@ -871,7 +891,7 @@ body.perf-smooth .hero-art,body.perf-smooth .listenbtn .lb-ico,body.perf-smooth 
   <circle cx="178" cy="140" r="11" fill="#ff4fa3" stroke="#fff" stroke-width="2.5"/>
   <circle cx="28" cy="104" r="9" fill="#2ee6ff" stroke="#fff" stroke-width="2.5"/>
 </svg>
-    <span class="verbadge">v3.1 · 流畅版</span>
+    <span class="verbadge">v3.2 · 听读修复版</span>
     <h1>七年级英语<span class="hl">单词</span><span class="hl2">大冒险</span></h1>
     <p>6 关 6 种玩法：集星星、找货、躲视野、拼词发电、赶列车、揪影子打 BOSS。</p>
   </div>
@@ -927,7 +947,7 @@ body.perf-smooth .hero-art,body.perf-smooth .listenbtn .lb-ico,body.perf-smooth 
   <p class="foot">词表来源：2024 新版人教版七年级英语——上册 Starter Unit 1–3、Unit 1–7 共 329 条，下册 Unit 1–8 共 465 条（含词性），公开词表核对整理，见
   <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">上册词表</a> 与
   <a href="https://www.vocabpark.com/cz/words/7b" target="_blank" rel="noopener">下册词表</a>（初中英语单词一站通）。
-  进度保存在这台设备的浏览器里。发音优先用在线词典音频（需联网），失败会自动切换设备语音；没声音先检查手机媒体音量，家长设置里有测试发音。背景音乐在首页右上角和游戏里都能开关，发音时它会自动变小声。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜已开通，头像会随成绩显示在同学能看到的榜单上，建议用卡通图，不要用真实照片。<br>版本 v3.1（流畅版：地图预渲染、自动画质，学习机上也跟手；家长设置里有「流畅模式」开关。六关玩法和第6关线索推理不变）</p>
+  进度保存在这台设备的浏览器里。发音需联网：单词用在线词典真人音频，整句用在线整句语音，万一某条通道不通会自动换下一条（分段读、逐词读、设备语音），全不通会弹出重试按钮；没声音先检查手机媒体音量，家长设置里有测试发音（测的是整句）。背景音乐在首页右上角和游戏里都能开关，发音时它会自动变小声。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜已开通，头像会随成绩显示在同学能看到的榜单上，建议用卡通图，不要用真实照片。<br>版本 v3.2（听读修复版：句子题发音修好了——听句填空、跟读原音、慢速重播、第6关线索和主游戏句子题都能整句出声，失败会提示并能重试。v3.1 的流畅优化、六关玩法、线索推理和存档都不变）</p>
 </div>
 
 <div id="gameScreen" class="hidden">
@@ -958,6 +978,11 @@ body.perf-smooth .hero-art,body.perf-smooth .listenbtn .lb-ico,body.perf-smooth 
 <div id="modalRoot"></div>
 <div id="confetti"></div>
 <div id="toast"></div>
+<div id="speakFail" role="alert">
+  <p>🔇 发音没播出来<small>网络可能开小差了，也看一眼媒体音量有没有开。点下面再试一次，题目不会变。</small></p>
+  <button id="speakRetry">🔊 再试一次</button>
+  <button id="speakFailClose">先关掉</button>
+</div>
 <script>
 /* ===== 2024新版人教版七年级上册词表（Starter Unit 1-3, Unit 1-7）===== */
 var UNITS=[
@@ -1189,11 +1214,20 @@ function rankOf(xp){
   return{name:cur,next:next};
 }
 
-/* ================= 发音与音效 =================
-   双通道发音：1) 在线词典音频（有道美音，国内可访问，复用同一个 Audio 元素）
-                2) 设备 speechSynthesis（英文 voice）自动回退
-   原因：微信内置浏览器/部分安卓机没有英文语音或拦截 speechSynthesis，
-   只靠设备语音会静默无声；在线音频失败/超时再回退，两边都失败才提示。 */
+/* ================= 发音与音效（v3.2 修好句子题无声） =================
+   孩子反馈：听读训练里单词有声、句子题全没声。实测根源在通道，不在题目：
+   有道 dictvoice 是词典录音，只认收录的单词和短语——"hello""after school" 回 200 音频，
+   "We talked about the family today." 这类任意组合的句子直接回 HTTP 500
+   （"returned null audio"），带不带标点都一样。旧版失败后回退设备 speechSynthesis，
+   而微信学习机基本没英文语音，于是句子题静默。
+   现在 speak() 一个入口管全部发音，按文本分通道、逐条自动降级：
+     单词/短语：有道词典真人音（原来的正常通道，一点没动）→ 百度整句 TTS → 设备语音
+     句子：    百度翻译整句 TTS（实测疑问句/感叹句/缩写/长句都回 200 mp3）
+               → 按标点和意群切段逐段读 → 有道逐词读 → 设备语音
+   百度 TTS 会拦外站 Referer（带腾讯云或 GitHub 来源就回 0 字节），所以页面头部
+   设了 no-referrer，云排行榜请求在 cloudFetch 里单独恢复默认 Referer 策略。
+   播放中按钮会亮起「正在播放」；所有通道都失败时弹出重试条，绝不静默，
+   重试条上不写题目内容，听力题不会漏答案。 */
 var wordAudio=null,speakSeq=0,enVoice=null,audioPrimed=false;
 var SILENT_WAV="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA=";
 function cleanSpeakText(t){
@@ -1246,44 +1280,143 @@ function ttsSpeak(text,seq,onFail,slow,onEnd){
     }catch(e){if(seq===speakSeq)onFail();}
   },70);
 }
-function speak(text,slow){
+var speakBtnCur=null,speakRetryFn=null;
+function speakSetBtn(btn,on){
+  if(on){
+    if(speakBtnCur&&speakBtnCur!==btn)speakSetBtn(speakBtnCur,false);
+    speakBtnCur=btn||null;
+    if(!btn)return;
+    btn.classList.add("speaking");btn.setAttribute("aria-busy","true");
+    /* 大喇叭和消消乐的词块只亮起发光，不换字（一个是圆钮，一个字就是题目） */
+    if(!btn.classList.contains("lr-speaker")&&!btn.classList.contains("mitem")&&btn.dataset.speakOrig==null){
+      btn.dataset.speakOrig=btn.textContent;btn.textContent="🔊 正在播放…";
+    }
+  }else{
+    if(!btn)return;
+    btn.classList.remove("speaking");btn.removeAttribute("aria-busy");
+    if(btn.dataset.speakOrig!=null){btn.textContent=btn.dataset.speakOrig;delete btn.dataset.speakOrig;}
+    if(speakBtnCur===btn)speakBtnCur=null;
+  }
+}
+function speakHideFail(){var b=$("speakFail");if(b)b.classList.remove("show");speakRetryFn=null;}
+function speakShowFail(retry){speakRetryFn=retry;var b=$("speakFail");if(b)b.classList.add("show");}
+(function(){
+  var r=$("speakRetry"),c=$("speakFailClose");
+  if(r)r.onclick=function(){var f=speakRetryFn;speakHideFail();unlockAudio();if(f)f();};
+  if(c)c.onclick=speakHideFail;
+})();
+function youdaoUrl(t){return "https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(t)+"&type=2";}
+function baiduUrl(t){return "https://fanyi.baidu.com/gettts?lan=en&text="+encodeURIComponent(t)+"&spd=3&source=web";}
+function speakIsSentence(t){
+  /* 题目里的句子都带句末标点；没标点的长文本（5 个词起）也按句子走，
+     "in the middle of" 这种 4 词短语还是先走词典，词典没有再由整句 TTS 兜住 */
+  return /[.!?。！？]/.test(t)||t.split(/\s+/).length>=5;
+}
+function speakChunks(t){
+  /* 按逗号等标点切意群，过长的意群再每 4 个词一小段，段间短停顿，听起来连贯 */
+  var parts=t.match(/[^,;:，；]+[,;:，；]?/g)||[t],out=[];
+  parts.forEach(function(p){
+    p=p.trim();if(!p)return;
+    var w=p.split(/\s+/);
+    if(w.length<=5){out.push(p);return;}
+    for(var i=0;i<w.length;i+=4)out.push(w.slice(i,i+4).join(" "));
+  });
+  return out.length?out:[t];
+}
+function speakWords(t){
+  /* 逐词兜底时 "shadow's" 这种所有格词典里没有（实测 500），去掉 's 读原词；
+     let's / it's 这类缩写词典收录了，留着不动 */
+  return t.replace(/[.!?。！？,;:，；"“”()]/g," ").split(/\s+/)
+    .filter(function(w){return !!w;})
+    .map(function(w){return /^(let|it|that|what|there|here|he|she)'s$/i.test(w)?w:w.replace(/'s$/i,"");});
+}
+function speak(text,slow,btn){
   var t=cleanSpeakText(text);
   if(!t)return;
   var seq=++speakSeq;
-  /* 发音优先：背景音乐立刻让路，播完（或兜底超时）再回来 */
+  speakHideFail();
+  speakSetBtn(btn||null,true);
   try{
     if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))
       speechSynthesis.cancel();
   }catch(e){}
   if(!wordAudio){wordAudio=new Audio();wordAudio.preload="auto";}
-  var a=wordAudio,fellBack=false,started=false,timer=null;
+  var a=wordAudio;
+  try{if("referrerPolicy" in a)a.referrerPolicy="no-referrer";}catch(e){}
+  /* 发音优先：背景音乐立刻让路，播完（或兜底超时）再回来 */
   musicDuck("speak",true);
-  var duckTimer=setTimeout(function(){if(seq===speakSeq)musicDuck("speak",false);},
-    Math.min(16000,Math.max(3500,t.length*(slow?300:200)+1800)));
-  function endDuck(){if(seq===speakSeq){clearTimeout(duckTimer);musicDuck("speak",false);}}
-  function fallback(){
-    if(fellBack||seq!==speakSeq)return;
-    fellBack=true;clearTimeout(timer);
-    try{a.pause();}catch(e){}
-    ttsSpeak(t,seq,function(){
-      endDuck();
-      if(seq===speakSeq)
-        toast("🔇 发音没播出来：检查网络和手机媒体音量，再点一次 🔊");
-    },slow,endDuck);
-  }
-  a.onplaying=function(){
+  var nWords=t.split(/\s+/).length;
+  var duckTimer=setTimeout(function(){if(seq===speakSeq){musicDuck("speak",false);speakSetBtn(btn,false);}},
+    Math.min(60000,15000+nWords*4500));
+  function finish(ok){
     if(seq!==speakSeq)return;
-    started=true;audioPrimed=true;clearTimeout(timer);
-  };
-  a.onerror=function(){fallback();};
-  a.onended=function(){endDuck();};
-  timer=setTimeout(function(){if(!started)fallback();},2600);
-  try{
-    a.muted=false;a.volume=1;try{a.playbackRate=slow?0.7:1;}catch(e){}
-    a.src="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(t)+"&type=2";
-    var p=a.play();
-    if(p&&p.catch)p.catch(function(){fallback();});
-  }catch(e){fallback();}
+    clearTimeout(duckTimer);musicDuck("speak",false);speakSetBtn(btn,false);
+    if(!ok)speakShowFail(function(){speak(t,slow,btn&&btn.isConnected?btn:null);});
+  }
+  /* 一条通道 = 一串音频地址顺序播。第一段就播不出（500/空音频/超时/被拦）
+     立刻判定这条通道不通，换下一条，不傻等；中途某段坏了就跳过它，
+     已经出声的句子不从头重来。 */
+  function playList(urls,gap,rate,onOk,onFail){
+    var i=0,anyPlayed=false;
+    function step(){
+      if(seq!==speakSeq)return;
+      if(i>=urls.length){(anyPlayed?onOk:onFail)();return;}
+      var url=urls[i++],started=false,settled=false,timer=null;
+      function next(){
+        if(settled||seq!==speakSeq)return;
+        settled=true;clearTimeout(timer);
+        if(!anyPlayed){onFail();return;}
+        setTimeout(step,gap);
+      }
+      a.onplaying=function(){
+        if(seq!==speakSeq||settled)return;
+        started=true;anyPlayed=true;audioPrimed=true;clearTimeout(timer);
+      };
+      a.onloadedmetadata=function(){
+        /* 回了空内容或假音频时时长是 0，当失败处理，别假装播了 */
+        if(seq===speakSeq&&!settled&&a.duration===0)next();
+      };
+      a.onerror=next;
+      a.onended=function(){
+        if(settled||seq!==speakSeq)return;
+        settled=true;clearTimeout(timer);
+        setTimeout(step,gap);
+      };
+      timer=setTimeout(function(){if(!started)next();},5000);
+      try{
+        a.muted=false;a.volume=1;
+        a.src=url;
+        try{a.playbackRate=rate;}catch(e){}
+        var p=a.play();
+        if(p&&p.catch)p.catch(function(){if(!started)next();});
+      }catch(e){next();}
+    }
+    step();
+  }
+  var channels;
+  if(speakIsSentence(t)){
+    channels=[
+      function(ok,fail){playList([baiduUrl(t)],0,slow?0.68:1,ok,fail);},
+      function(ok,fail){playList(speakChunks(t).map(baiduUrl),slow?420:180,slow?0.75:1,ok,fail);},
+      function(ok,fail){playList(speakWords(t).map(youdaoUrl),slow?300:40,slow?0.8:1,ok,fail);}
+    ];
+  }else{
+    channels=[
+      function(ok,fail){playList([youdaoUrl(t)],0,slow?0.7:1,ok,fail);},
+      function(ok,fail){playList([baiduUrl(t)],0,slow?0.68:1,ok,fail);}
+    ];
+  }
+  channels.push(function(ok,fail){
+    try{a.pause();}catch(e){}
+    ttsSpeak(t,seq,fail,slow,ok);
+  });
+  var ci=0;
+  function tryChannel(){
+    if(seq!==speakSeq)return;
+    if(ci>=channels.length){finish(false);return;}
+    channels[ci++](function(){finish(true);},tryChannel);
+  }
+  tryChannel();
 }
 var audioCtx=null;
 function beep(freq,dur,type,vol){
@@ -1643,7 +1776,7 @@ function openWrong(){
     m.querySelector("#wrongList").onclick=function(e){
       var b=e.target&&e.target.closest?e.target.closest("button"):null;
       if(!b)return;
-      if(b.dataset.speak!=null)speak(list[+b.dataset.speak].en);
+      if(b.dataset.speak!=null)speak(list[+b.dataset.speak].en,false,b);
       else if(b.dataset.del!=null){
         var w=list[+b.dataset.del];
         delete save.wrong[wrongKey(w)];delete save.wrong[w.en.toLowerCase()];
@@ -1752,7 +1885,7 @@ function openParentEditor(){
     '<label class="flabel">修改家长密码（4 位数字，留空不改）</label>'+
     '<input type="password" id="pinChange" inputmode="numeric" maxlength="4" placeholder="新密码">'+
     '<button class="ghostbtn" id="pinSave">保存新密码</button>'+
-    '<button class="ghostbtn" id="parentTestSpeak" style="font-size:13.5px;min-height:44px">🔊 测试发音（播一个 hello，检查音量）</button>'+
+    '<button class="ghostbtn" id="parentTestSpeak" style="font-size:13.5px;min-height:44px">🔊 测试发音（播一整句英文，顺便检查音量）</button>'+
     '<label class="flabel">画面流畅度（学习机上卡，就选「流畅模式」）</label>'+
     '<select id="perfModeSel" aria-label="画面流畅度">'+
       '<option value="auto">🤖 自动（推荐，看帧率自己调）</option>'+
@@ -1783,7 +1916,7 @@ function openParentEditor(){
     if(!/^\d{4}$/.test(v)){toast("新密码要正好 4 位数字");return;}
     save.pin=v;persist();toast("密码已修改");
   };
-  m.querySelector("#parentTestSpeak").onclick=function(){unlockAudio();speak("hello");toast("🔊 正在播放示例词：hello");};
+  m.querySelector("#parentTestSpeak").onclick=function(){unlockAudio();speak("Hello! Let's learn English together.",false,this);};
   var perfSel=m.querySelector("#perfModeSel");
   perfSel.value=save.perfMode||"auto";
   function perfHint(){
@@ -2216,11 +2349,15 @@ function cloudDeviceId(){
   return fresh;
 }
 function cloudFetch(url,opts){
+  var o={};for(var k in opts)o[k]=opts[k];
+  /* 页面为了整句发音设了 no-referrer；腾讯云网关可能要看来源，
+     云端请求单独恢复浏览器默认策略，排行榜和以前一模一样 */
+  if(!o.referrerPolicy)o.referrerPolicy="strict-origin-when-cross-origin";
   /* 老微信/安卓浏览器可能没有 AbortController，没有就直接 fetch，不强求超时 */
-  if(typeof AbortController==="undefined")return fetch(url,opts);
+  if(typeof AbortController==="undefined")return fetch(url,o);
   var ctrl=new AbortController();
   var t=setTimeout(function(){try{ctrl.abort();}catch(e){}},7000);
-  var o={};for(var k in opts)o[k]=opts[k];o.signal=ctrl.signal;
+  o.signal=ctrl.signal;
   return fetch(url,o).then(function(r){clearTimeout(t);return r;},
     function(e){clearTimeout(t);throw e;});
 }
@@ -3924,6 +4061,7 @@ function askQuestion(kind,onDone,opt){
     else{for(var _i=0;_i<20&&!spellable(word);_i++)word=nextWord();
       if(!spellable(word))type="choice";}
   }
+  var sentFull="";
   var title=kind==="crisis"?"🚨 被抓住了！答对才能逃脱（"+crisisSecs(G.level,G.diff)+"秒）":
     kind==="meeting"?"🗣 会议发言：答对蒙混过关":
     kind==="boss"?(opt.final?"👑 决战题！最后一滴血":"⚔️ BOSS 战"):
@@ -3953,9 +4091,10 @@ function askQuestion(kind,onDone,opt){
       '<button class="speakbtn" id="qSpeak">🔊 听发音</button><div class="opts" id="qOpts"></div></div>';
   }else if(type==="sentence"){
     var tpl=pick(SENT_TEMPLATES);
+    sentFull=tpl.replace("___",word.en).replace(/\s+([.!?])/g,"$1");
     html+='<div class="qword" style="font-size:clamp(24px,5.5vw,34px)">'+esc(tpl)+'</div>'+
       '<p class="qhint">选一个词填进句子，意思要是「<b style="color:#d97c00">'+esc(word.zh)+'</b>」</p>'+
-      '<button class="speakbtn" id="qSpeak">🔊 听发音提示</button><div class="opts" id="qOpts"></div>';
+      '<button class="speakbtn" id="qSpeak">🔊 听整句提示</button><div class="opts" id="qOpts"></div>';
   }else{ /* spell 拼词开灯 */
     html+='<div class="darkroom" id="darkRoom"><div class="qword" style="letter-spacing:3px">'+esc(masked(word))+'</div>'+
       '<p class="qhint">💡 中文意思：<b style="color:#d97c00">'+esc(word.zh)+'</b><br>把完整单词拼出来'+
@@ -3987,8 +4126,8 @@ function askQuestion(kind,onDone,opt){
     if(correct)setTimeout(function(){if(!_once&&nb.isConnected)nb.click();},1250);
   }
   var speakBtn=m.querySelector("#qSpeak");
-  if(speakBtn)speakBtn.onclick=function(){speak(word.en);};
-  if(type==="listen"||type==="rhythm")setTimeout(function(){speak(word.en);},250);
+  if(speakBtn)speakBtn.onclick=function(){speak(sentFull||word.en,false,speakBtn);};
+  if(type==="listen"||type==="rhythm")setTimeout(function(){speak(word.en,false,speakBtn);},250);
   if(type==="belt"){
     var belt=m.querySelector("#beltItem");
     if(belt)belt.style.animationDuration=(G.diff.id==="hard"?"5s":G.diff.id==="easy"?"10s":"7.5s");
@@ -4075,7 +4214,7 @@ function askMatch(onDone){
     var b=document.createElement("button");b.className="mitem";b.textContent=w.en;b.dataset.en=w.en;
     b.onclick=function(){
       if(b.classList.contains("done"))return;
-      speak(w.en);
+      speak(w.en,false,b);
       Array.prototype.forEach.call(leftBox.children,function(x){x.classList.remove("sel");});
       b.classList.add("sel");sel=w;
     };
@@ -4189,8 +4328,11 @@ function openClueModal(clue,room){
     notebookHtml(G.cluesGot)+
     '<p class="sub" style="text-align:center">'+
       (left.length===1?"只剩一个人对得上全部线索了……你心里有数了吧？😏":"还剩 "+left.length+" 个人有可能，继续集线索。")+'</p>'+
+    '<button class="speakbtn" id="clueSpeak">🔊 再听一遍线索</button>'+
     '<button class="primarybtn" id="clueGo">'+(done?"线索齐了，开会投票！🚨":"记下了，继续找 ▶")+'</button>',true);
-  speak(clue.en);
+  var clueBtn=m.querySelector("#clueSpeak");
+  clueBtn.onclick=function(){speak(clue.en,false,clueBtn);};
+  speak(clue.en,false,clueBtn);
   m.querySelector("#clueGo").onclick=function(){
     closeModal();
     if(done)openMeeting();else{G.busy=false;lastTs=performance.now();}
@@ -4630,10 +4772,10 @@ function lrHearQuestion(){
     '<div class="feedback" id="lrFb"></div>'+
     '<button class="nextbtn" id="lrNext">'+(LR.i+1>=LR.items.length?"看成绩 🏁":"下一题 ▶")+'</button>',true);
   m.querySelector("#mClose").onclick=lrQuit;
-  function play(slow){unlockAudio();speak(speakText,slow);}
-  m.querySelector("#lrPlay").onclick=function(){play(false);};
-  m.querySelector("#lrAgain").onclick=function(){play(false);};
-  m.querySelector("#lrSlow").onclick=function(){play(true);};
+  function play(slow,btn){unlockAudio();speak(speakText,slow,btn||m.querySelector("#lrPlay"));}
+  m.querySelector("#lrPlay").onclick=function(){play(false,this);};
+  m.querySelector("#lrAgain").onclick=function(){play(false,this);};
+  m.querySelector("#lrSlow").onclick=function(){play(true,this);};
   var field=it.type==="zh"?"zh":"en";
   var opts=lrOptions(w,lrPool(),diff.opts,field);
   var box=m.querySelector("#lrOpts"),done=false;
@@ -4662,7 +4804,7 @@ function lrHearQuestion(){
         (it.type==="sent"?'<br>整句：'+esc(it.sent.full):"")+
         (correct?"":'<br>这个词已放进错词本，之后会再考你。');
       m.querySelector("#lrNext").classList.add("show");
-      if(!correct)setTimeout(function(){speak(speakText,true);},450);
+      if(!correct)setTimeout(function(){if(m.isConnected)speak(speakText,true,m.querySelector("#lrSlow"));},450);
     };
     box.appendChild(b);
   });
@@ -4710,9 +4852,9 @@ function lrReadItem(){
     next.textContent=ok?(LR.i+1>=LR.items.length?"练完啦，看成绩 🏁":"下一条 ▶"):
       (!played?"先点「听原音」":"跟读完，给自己打个星");
   }
-  function play(slow){unlockAudio();speak(text,slow);played=true;refreshNext();}
-  m.querySelector("#lrPlay").onclick=function(){play(false);};
-  m.querySelector("#lrSlow").onclick=function(){play(true);};
+  function play(slow,btn){unlockAudio();speak(text,slow,btn);played=true;refreshNext();}
+  m.querySelector("#lrPlay").onclick=function(){play(false,this);};
+  m.querySelector("#lrSlow").onclick=function(){play(true,this);};
   Array.prototype.forEach.call(m.querySelectorAll("[data-star]"),function(b){
     b.onclick=function(){
       rated=+b.dataset.star;
