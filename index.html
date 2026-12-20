@@ -849,6 +849,52 @@ body.playing #floaters{display:none}
 body.perf-smooth #floaters{display:none}
 body.perf-smooth .hero-art,body.perf-smooth .listenbtn .lb-ico,body.perf-smooth .lr-speaker{animation:none}
 @media(prefers-reduced-motion:reduce){.modal{animation:none}}
+
+/* ===== v3.3 下拉框高对比：不把配色交给微信/学习机的原生选择器 =====
+   原生 select 在学习机微信里展开时用系统主题，文字和底色太接近看不清，
+   CSS 里的 option 颜色它也不一定认。所以页面自己画按钮和展开列表：
+   白底 + 近黑深紫字，选中项深紫底白字带对勾，字号 16px 起。 */
+:root{color-scheme:light}
+select{color:#1d1140;background-color:#ffffff;color-scheme:light}
+select option,select optgroup{background:#ffffff;color:#1d1140;font-size:16px;font-weight:700}
+select option:checked{background:#4c1d95;color:#ffffff}
+select option:disabled{color:#5f5780;background:#eeebf5}
+select.dd-hidden{display:none!important}
+.dd-btn{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;background:#ffffff;color:#1d1140;
+border:3px solid #7b3cff;border-radius:18px;padding:8px 10px 8px 15px;font-size:16px;font-weight:900;
+text-align:left;box-shadow:0 4px 0 #c9b8f2;cursor:pointer;font-family:inherit}
+.dd-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #c9b8f2}
+.dd-btn .dd-val{flex:1;min-width:0;color:#1d1140;line-height:1.4;overflow-wrap:anywhere}
+.dd-btn .dd-chev{flex:0 0 auto;width:32px;height:32px;border-radius:11px;background:#4c1d95;color:#ffffff;
+display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
+.board-filters .dd-btn{min-height:54px}
+@media(max-width:520px){.dd-btn{font-size:15.5px;padding-left:12px;gap:7px}.dd-btn .dd-chev{width:29px;height:29px}}
+.dd-overlay{position:fixed;inset:0;background:rgba(20,6,50,.66);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.dd-sheet{background:#ffffff;color:#1d1140;width:min(560px,100%);max-height:min(84vh,720px);display:flex;flex-direction:column;
+border-radius:26px;border:3px solid #7b3cff;box-shadow:0 24px 60px rgba(20,6,50,.5);overflow:hidden}
+.dd-head{display:flex;align-items:center;gap:10px;padding:16px 16px 10px;border-bottom:2px solid #e4def5}
+.dd-head b{flex:1;font-size:19px;font-weight:900;color:#1d1140}
+.dd-close{flex:0 0 auto;width:42px;height:42px;border-radius:14px;border:2px solid #c9b8f2;background:#f4f1ff;color:#1d1140;font-size:17px;font-weight:900}
+.dd-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dd-group{font-size:13.5px;font-weight:900;color:#5b21b6;letter-spacing:1px;padding:14px 8px 6px}
+.dd-opt{width:100%;display:flex;gap:11px;align-items:center;background:#f6f3ff;color:#1d1140;font-size:16.5px;font-weight:800;
+line-height:1.45;padding:13px 14px;border-radius:16px;border:2px solid #e0d6fb;text-align:left;min-height:56px;margin-top:6px;font-family:inherit;cursor:pointer}
+.dd-opt .dd-txt{flex:1;min-width:0}
+.dd-opt .dd-check{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:2.5px solid #b9a5ec;background:#ffffff;color:#ffffff;
+display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;line-height:1}
+.dd-opt:active{transform:scale(.99)}
+.dd-opt.on{background:#4c1d95;color:#ffffff;border-color:#4c1d95}
+.dd-opt.on .dd-check{background:#ffc21c;border-color:#ffc21c;color:#3a2400}
+.dd-opt:disabled{background:#eeebf5;color:#5f5780;border-color:#ddd6ee;cursor:default}
+.dd-opt:disabled .dd-check{border-color:#c9c2de;background:#eeebf5}
+@media(max-width:560px){.dd-overlay{align-items:flex-end;padding:0}
+.dd-sheet{width:100%;max-height:86vh;border-radius:26px 26px 0 0;border-left:none;border-right:none;border-bottom:none}
+.dd-opt{font-size:16px}}
+.setup-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.board-filters{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.field{min-width:0}
+@media(max-width:600px){.setup-grid{grid-template-columns:minmax(0,1fr)}.board-filters{grid-template-columns:minmax(0,1fr)}}
+.lr-mode span b{display:inline;font-size:inherit;margin:0;text-shadow:inherit}
 </style>
 </head>
 <body>
@@ -891,7 +937,7 @@ body.perf-smooth .hero-art,body.perf-smooth .listenbtn .lb-ico,body.perf-smooth 
   <circle cx="178" cy="140" r="11" fill="#ff4fa3" stroke="#fff" stroke-width="2.5"/>
   <circle cx="28" cy="104" r="9" fill="#2ee6ff" stroke="#fff" stroke-width="2.5"/>
 </svg>
-    <span class="verbadge">v3.2 · 听读修复版</span>
+    <span class="verbadge">v3.3 · 句子题回来版</span>
     <h1>七年级英语<span class="hl">单词</span><span class="hl2">大冒险</span></h1>
     <p>6 关 6 种玩法：集星星、找货、躲视野、拼词发电、赶列车、揪影子打 BOSS。</p>
   </div>
@@ -947,7 +993,7 @@ body.perf-smooth .hero-art,body.perf-smooth .listenbtn .lb-ico,body.perf-smooth 
   <p class="foot">词表来源：2024 新版人教版七年级英语——上册 Starter Unit 1–3、Unit 1–7 共 329 条，下册 Unit 1–8 共 465 条（含词性），公开词表核对整理，见
   <a href="https://www.vocabpark.com/cz/words/7a" target="_blank" rel="noopener">上册词表</a> 与
   <a href="https://www.vocabpark.com/cz/words/7b" target="_blank" rel="noopener">下册词表</a>（初中英语单词一站通）。
-  进度保存在这台设备的浏览器里。发音需联网：单词用在线词典真人音频，整句用在线整句语音，万一某条通道不通会自动换下一条（分段读、逐词读、设备语音），全不通会弹出重试按钮；没声音先检查手机媒体音量，家长设置里有测试发音（测的是整句）。背景音乐在首页右上角和游戏里都能开关，发音时它会自动变小声。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜已开通，头像会随成绩显示在同学能看到的榜单上，建议用卡通图，不要用真实照片。<br>版本 v3.2（听读修复版：句子题发音修好了——听句填空、跟读原音、慢速重播、第6关线索和主游戏句子题都能整句出声，失败会提示并能重试。v3.1 的流畅优化、六关玩法、线索推理和存档都不变）</p>
+  进度保存在这台设备的浏览器里。发音需联网：单词用在线词典真人音频，整句用在线整句语音，万一某条通道不通会自动换下一条（分段读、逐词读、设备语音），全不通会弹出重试按钮；没声音先检查手机媒体音量，家长设置里有测试发音（测的是整句）。背景音乐在首页右上角和游戏里都能开关，发音时它会自动变小声。听读训练的录音只在这台设备上播放，不会上传。头像图片会先裁小压缩再存，云排行榜已开通，头像会随成绩显示在同学能看到的榜单上，建议用卡通图，不要用真实照片。<br>版本 v3.3（句子题回来版：听读训练每轮都保证有句子题——听力 10 题里简单 3 道、中等 4 道、高难度 6 道听整句填空，跟读 8 条里 3/4/6 条整句，简单档用短句；所有下拉框改成页面自绘的高对比列表，白底深色大字、选中项深紫底白字，微信和学习机里都看得清。v3.2 的整句发音、v3.1 的流畅优化、六关玩法和存档都不变）</p>
 </div>
 
 <div id="gameScreen" class="hidden">
@@ -1616,6 +1662,7 @@ function renderBookSel(){
     toast(sel.value==="grade7-lower"?"📘 已切到七年级下册，465 个新词等你来战！":
           sel.value==="grade7-all"?"🌈 上下册混合，七年级全册一起练！":"📗 已切到七年级上册");
   };
+  enhanceSelect(sel,"📚 选课本");
 }
 function renderUnitSel(){
   if(!validSelUnit()){selUnit="all";save.selUnit="all";}
@@ -1633,6 +1680,7 @@ function renderUnitSel(){
     }
     selUnit=sel.value;save.selUnit=selUnit;persist();beep(820,.06,"sine",.05);
   };
+  enhanceSelect(sel,"🎯 选练习范围");
 }
 var DIFF_SHORT={easy:"敌人慢 · 时间宽裕",normal:"标准速度和时间",hard:"敌人快 · 没提示"};
 function renderDiffs(){
@@ -1729,12 +1777,83 @@ function renderHome(){
 }
 
 /* ================= 通用弹窗 ================= */
+/* ================= v3.3 自绘下拉框（全部 select 共用） =================
+   原生 select 留在页面里当数据和 onchange 的载体，只是藏起来；
+   孩子看到和点到的按钮、展开列表全是页面自己画的高对比样式，
+   微信/学习机怎么渲染系统选择器都不影响。选中后照常写 value 并派发 change，
+   原来的业务逻辑一行不用改。 */
+function syncSelect(sel){
+  if(!sel||!sel._ddBtn)return;
+  var o=sel.options[sel.selectedIndex];
+  sel._ddBtn.querySelector(".dd-val").textContent=o?o.textContent:"请选择";
+  sel._ddBtn.setAttribute("aria-label",(sel.dataset.ddTitle||"请选择")+"，现在选的是 "+(o?o.textContent:"无"));
+}
+function enhanceSelect(sel,title){
+  if(!sel)return;
+  if(title)sel.dataset.ddTitle=title;
+  if(sel._ddBtn){syncSelect(sel);return;}
+  sel.classList.add("dd-hidden");sel.setAttribute("aria-hidden","true");sel.tabIndex=-1;
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="dd-btn";btn.setAttribute("aria-haspopup","listbox");
+  btn.innerHTML='<span class="dd-val"></span><span class="dd-chev" aria-hidden="true">▼</span>';
+  sel.parentNode.insertBefore(btn,sel.nextSibling);
+  sel._ddBtn=btn;
+  btn.onclick=function(){openDropdown(sel);};
+  var lab=sel.id?document.querySelector('label[for="'+sel.id+'"]'):null;
+  if(lab)lab.onclick=function(e){e.preventDefault();openDropdown(sel);};
+  sel.addEventListener("change",function(){syncSelect(sel);});
+  syncSelect(sel);
+}
+function openDropdown(sel){
+  closeDropdown();
+  var ov=document.createElement("div");
+  ov.className="dd-overlay";ov.id="ddOverlay";
+  var rows="";
+  function optRow(o){
+    var on=o.selected&&!o.disabled;
+    return '<button type="button" class="dd-opt'+(on?" on":"")+'" data-v="'+esc(o.value)+'"'+(o.disabled?" disabled":"")+
+      ' role="option" aria-selected="'+(on?"true":"false")+'"><span class="dd-check">'+(on?"✓":"")+'</span>'+
+      '<span class="dd-txt">'+esc(o.textContent)+'</span></button>';
+  }
+  Array.prototype.forEach.call(sel.children,function(c){
+    if(c.tagName==="OPTGROUP"){
+      rows+='<div class="dd-group">'+esc(c.label)+'</div>';
+      Array.prototype.forEach.call(c.children,function(o){rows+=optRow(o);});
+    }else if(c.tagName==="OPTION")rows+=optRow(c);
+  });
+  ov.innerHTML='<div class="dd-sheet" role="dialog" aria-label="'+esc(sel.dataset.ddTitle||"请选择")+'">'+
+    '<div class="dd-head"><b>'+esc(sel.dataset.ddTitle||"请选择")+'</b>'+
+    '<button type="button" class="dd-close" aria-label="关掉">✕</button></div>'+
+    '<div class="dd-list" role="listbox">'+rows+'</div></div>';
+  document.body.appendChild(ov);
+  ov.querySelector(".dd-close").onclick=closeDropdown;
+  ov.onclick=function(e){if(e.target===ov)closeDropdown();};
+  ov._esc=function(e){if(e.key==="Escape")closeDropdown();};
+  document.addEventListener("keydown",ov._esc);
+  Array.prototype.forEach.call(ov.querySelectorAll(".dd-opt:not(:disabled)"),function(b){
+    b.onclick=function(){
+      var changed=sel.value!==b.dataset.v;
+      sel.value=b.dataset.v;
+      closeDropdown();
+      if(changed)sel.dispatchEvent(new Event("change",{bubbles:true}));
+      syncSelect(sel); /* 业务逻辑可能把值改回去（比如词表还空着），按钮要跟真实值走 */
+    };
+  });
+  var on=ov.querySelector(".dd-opt.on");
+  if(on)on.scrollIntoView({block:"center"});
+}
+function closeDropdown(){
+  var ov=document.getElementById("ddOverlay");
+  if(!ov)return;
+  if(ov._esc)document.removeEventListener("keydown",ov._esc);
+  ov.parentNode.removeChild(ov);
+}
 function openModal(html,wide){
   musicDuck("modal",true);
   $("modalRoot").innerHTML='<div class="overlay" id="overlay"><div class="modal'+(wide?" wide":"")+'">'+html+'</div></div>';
   return $("modalRoot").querySelector(".modal");
 }
-function closeModal(){$("modalRoot").innerHTML="";musicDuck("modal",false);musicDuck("playback",false);}
+function closeModal(){closeDropdown();$("modalRoot").innerHTML="";musicDuck("modal",false);musicDuck("playback",false);}
 function modalOpen(){return !!$("overlay");}
 
 /* ================= 错词本 ================= */
@@ -1930,6 +2049,7 @@ function openParentEditor(){
     save.perfMode=this.value;persist();PERF.warm=0;PERF.slowT=0;PERF.fastT=0;applyPerfClass();perfHint();
     toast("画面流畅度已保存，进游戏就生效");
   };
+  enhanceSelect(perfSel,"🎚️ 画面流畅度");
   m.querySelector("#resetAll").onclick=function(){
     if(this.dataset.arm!=="1"){this.dataset.arm="1";this.textContent="再点一次确认清空（不能恢复）";return;}
     var pin=save.pin,custom=save.custom,rewards=save.rewards,nick=save.nickname,ava=save.avatar,book=save.selBook,mus=save.musicOn;
@@ -2595,7 +2715,8 @@ function draw(){
       var ba=m.querySelector("#boardAll");
       if(ba)ba.onclick=function(){
         filter={book:"",scope:"all"};
-        m.querySelector("#boardBook").value="";m.querySelector("#boardScope").value="all";draw();
+        m.querySelector("#boardBook").value="";m.querySelector("#boardScope").value="all";
+        syncSelect(m.querySelector("#boardBook"));syncSelect(m.querySelector("#boardScope"));draw();
       };
       m.querySelector("#boardPlay").onclick=closeModal;
       return;
@@ -2616,6 +2737,8 @@ function draw(){
   }
   m.querySelector("#boardBook").onchange=function(){filter.book=this.value;boardShown=25;draw();};
   m.querySelector("#boardScope").onchange=function(){filter.scope=this.value;boardShown=25;draw();};
+  enhanceSelect(m.querySelector("#boardBook"),"📚 按册别看榜");
+  enhanceSelect(m.querySelector("#boardScope"),"🏆 选榜单");
   function load(){
     if(!cloud){allScores=save.localScores.slice();isCloudData=false;draw();return;}
     allScores=null;renderMine(null);
@@ -4670,9 +4793,15 @@ function lrPosKind(w){
 function lrSentenceWord(w){ /* 能自然塞进句子的词：单个小写词 + 词性明确 */
   return /^[a-z]{3,}$/.test(w.en)&&!!lrPosKind(w)&&!/pron|prep|adv/.test(w.pos||"");
 }
+/* 简单档的短句：句子照样有，只是短一点、词少一点，不拿长句吓人 */
+var LR_SENT_SHORT={
+ noun:["Look! The ___ is here.","I can see a ___.","Do you like the ___?","This ___ is nice.","I like this ___."],
+ adj:["It is very ___.","This is ___.","You look ___ today.","That is ___!"],
+ verb:["I can ___.","Let's ___!","We ___ every day.","She likes to ___."]};
 function lrMakeSentence(w){
   var kind=lrPosKind(w)||"noun";
-  var t=pick(kind==="adj"?LR_SENT_ADJ:kind==="verb"?LR_SENT_VERB:LR_SENT_NOUN);
+  var t=save.selDiff==="easy"?pick(LR_SENT_SHORT[kind]):
+        pick(kind==="adj"?LR_SENT_ADJ:kind==="verb"?LR_SENT_VERB:LR_SENT_NOUN);
   /* a/an 自动修正 */
   if(/^[aeiou]/.test(w.en))t=t.replace(" a ___"," an ___");
   return{template:t,full:t.replace("___",w.en)};
@@ -4697,22 +4826,53 @@ function openListenHome(){
   var d=DIFFS[save.selDiff],L=save.listen;
   var m=openModal('<button class="xbtn" id="mClose">✕</button><h2>🎧 听读训练</h2>'+
     '<p class="sub">不追影子、不扣生命，专门练耳朵和嘴巴。题目按你首页选的来：<b>'+esc(lrScopeText())+'</b> · '+d.icon+" "+diffName(d)+
-    '。'+(save.selDiff==="easy"?"简单档只听单词，慢慢来。":save.selDiff==="hard"?"高难度直接上句子，耳朵要跟上！":"中等档单词、短语和短句轮着来。")+'</p>'+
+    '。'+(save.selDiff==="easy"?"简单档的句子短一点，慢慢听，不着急。":save.selDiff==="hard"?"高难度句子占大头，耳朵要跟上！":"中等档单词、短语和句子轮着来。")+'</p>'+
     '<div class="lr-modes">'+
-    '<button class="lr-mode hear" id="lrHear"><span class="m-ico">👂</span><b>听力闯关</b><span>听发音选中文、选英文，听整句把空填上。听不清可以慢速重播。</span></button>'+
-    '<button class="lr-mode read" id="lrRead"><span class="m-ico">🎤</span><b>跟读练声</b><span>先听原音，再大声跟读。设备支持录音的话，还能录下来和原音比一比。</span></button></div>'+
+    '<button class="lr-mode hear" id="lrHear"><span class="m-ico">👂</span><b>听力闯关</b><span>一轮 10 题，里面有 <b>'+lrSentCount("hear")+' 道听整句填空</b>，其余听单词选中文、选英文。听不清可以慢速重播。</span></button>'+
+    '<button class="lr-mode read" id="lrRead"><span class="m-ico">🎤</span><b>跟读练声</b><span>一轮 8 条，<b>'+lrSentCount("read")+' 条是整句跟读</b>。先听原音，再大声跟读，设备支持录音还能录下来比一比。</span></button></div>'+
     '<div class="cluebox" style="font-size:13.5px">🏅 听读战绩：练过 <b>'+L.sessions+'</b> 轮 · 听力答对 <b>'+L.correct+" / "+L.answered+'</b> · 跟读 <b>'+L.read+'</b> 条 · 累计 <b>'+L.stars+' ⭐</b><br>'+
     '<span style="color:var(--muted)">练完一轮给金币和星星，听错的词会自动进错词本。想换册别或难度，关掉这里在首页选。</span></div>',true);
   m.querySelector("#mClose").onclick=closeModal;
   m.querySelector("#lrHear").onclick=function(){startListenSession("hear");};
   m.querySelector("#lrRead").onclick=function(){startListenSession("read");};
 }
+/* 每轮题型配比（sent=句子题）：听力 简单3/10 · 中等4/10 · 高难6/10；跟读 简单3/8 · 中等4/8 · 高难6/8 */
+var LR_PLANS={
+ hear:{
+  easy:["zh","en","sent","zh","en","sent","zh","en","sent","zh"],
+  normal:["zh","sent","en","phrase","sent","zh","sent","phrase","en","sent"],
+  hard:["sent","en","sent","zh","sent","phrase","sent","en","sent","sent"]},
+ read:{
+  easy:["word","word","sent","word","word","sent","word","sent"],
+  normal:["word","sent","phrase","sent","word","sent","phrase","sent"],
+  hard:["sent","sent","word","sent","sent","phrase","sent","sent"]}};
+function lrPlanOrder(plan){
+  /* 每轮重新洗顺序，但守两条：第一道句子在前 3 题里出现，同一种题不连着来 3 道 */
+  for(var a=0;a<80;a++){
+    var p=shuffle(plan);
+    if(p.slice(0,3).indexOf("sent")<0)continue;
+    var bad=false;
+    for(var i=2;i<p.length;i++)if(p[i]===p[i-1]&&p[i]===p[i-2]){bad=true;break;}
+    if(!bad)return p;
+  }
+  return plan.slice(); /* 原配比本身就满足上面两条，洗不出来就用它 */
+}
+function lrSentCount(mode){
+  return (LR_PLANS[mode][save.selDiff]||LR_PLANS[mode].normal).filter(function(t){return t==="sent";}).length;
+}
 function lrBuildItems(mode){
   var pool=lrPool(),diff=save.selDiff;
   var singles=pool.filter(function(w){return w.en.indexOf(" ")<0;});
   var phrases=pool.filter(function(w){return w.en.indexOf(" ")>=0;});
   var sentWords=pool.filter(lrSentenceWord);
-  if(sentWords.length<4)sentWords=selWords(save.selBook).filter(lrSentenceWord);
+  /* 句子词不够时一层层放宽（自定义词表、词少的单元），宁可换词也不能把句子题悄悄吞掉 */
+  function addSent(list){
+    var have={};sentWords.forEach(function(w){have[w.en.toLowerCase()]=1;});
+    list.forEach(function(w){if(!have[w.en.toLowerCase()]){have[w.en.toLowerCase()]=1;sentWords.push(w);}});
+  }
+  if(sentWords.length<6)addSent(pool.filter(function(w){return /^[a-z]{3,}$/.test(w.en);}));
+  if(sentWords.length<6)addSent(selWords(save.selBook).filter(lrSentenceWord));
+  if(!sentWords.length)sentWords=pool;
   if(singles.length<4)singles=pool;
   var used={},items=[];
   function take(list){
@@ -4720,26 +4880,20 @@ function lrBuildItems(mode){
     for(var i=0;i<c.length;i++)if(!used[c[i].en.toLowerCase()]){used[c[i].en.toLowerCase()]=1;return c[i];}
     return c[0];
   }
-  if(mode==="hear"){
-    /* 简单：全是单词听音；中等：词+短语+2句；高难度：句子占大头 */
-    var plan=diff==="easy"?["zh","en","zh","en","zh","en","zh","en"]:
-             diff==="hard"?["sent","en","sent","zh","sent","en","sent","sent"]:
-                           ["zh","en","phrase","sent","zh","phrase","sent","en"];
-    plan.forEach(function(t){
-      if(t==="sent"){var w=take(sentWords);items.push({type:"sent",word:w,sent:lrMakeSentence(w)});}
-      else if(t==="phrase"&&phrases.length)items.push({type:Math.random()<.5?"zh":"en",word:take(phrases)});
+  /* v3.3：句子题是硬指标，不是碰运气。旧版简单档一题句子都不出、中等档一轮才两句，
+     孩子很容易整轮只看到单词。现在听力一轮 10 题、跟读一轮 8 条，每个难度都保证有句子，
+     难度越高句子越多；顺序每轮重新洗，但第一道句子必须出现在前 3 题里。 */
+  var plan=lrPlanOrder(LR_PLANS[mode][diff]||LR_PLANS[mode].normal);
+  plan.forEach(function(t){
+    if(t==="sent"){var w=take(sentWords);items.push({type:"sent",word:w,sent:lrMakeSentence(w)});}
+    else if(mode==="hear"){
+      if(t==="phrase"&&phrases.length)items.push({type:Math.random()<.5?"zh":"en",word:take(phrases)});
       else items.push({type:t==="phrase"?"zh":t,word:take(singles)});
-    });
-  }else{
-    var rplan=diff==="easy"?["word","word","word","word","word","word"]:
-              diff==="hard"?["sent","sent","sent","sent","sent","sent"]:
-                            ["word","phrase","sent","word","phrase","sent"];
-    rplan.forEach(function(t){
-      if(t==="sent"){var w=take(sentWords);items.push({type:"sent",word:w,sent:lrMakeSentence(w)});}
-      else if(t==="phrase"&&phrases.length)items.push({type:"word",word:take(phrases)});
+    }else{
+      if(t==="phrase"&&phrases.length)items.push({type:"word",word:take(phrases)});
       else items.push({type:"word",word:take(singles)});
-    });
-  }
+    }
+  });
   return items;
 }
 var LR=null;
@@ -4749,9 +4903,13 @@ function startListenSession(mode){
   if(mode==="hear")lrHearQuestion();else lrReadItem();
 }
 function lrHeader(title){
+  var sentTotal=LR.items.filter(function(x){return x.type==="sent";}).length;
+  var sentSeen=LR.items.slice(0,LR.i+1).filter(function(x){return x.type==="sent";}).length;
   return '<button class="xbtn" id="mClose">✕</button><h2>'+title+'</h2>'+
     '<div class="lr-prog"><div class="bar"><i style="width:'+(LR.i/LR.items.length*100)+'%"></i></div>'+
-    '<b>'+(LR.i+1)+" / "+LR.items.length+' · 🪙 '+LR.coins+'</b></div>';
+    '<b>'+(LR.i+1)+" / "+LR.items.length+' · 🪙 '+LR.coins+'</b></div>'+
+    '<p class="sub" style="margin:-6px 0 10px;font-weight:800">💬 本轮句子题 '+sentSeen+" / "+sentTotal+
+    (LR.items[LR.i].type==="sent"?"，这道就是！":"")+'</p>';
 }
 function lrQuit(){
   lrStopRecording(true);
